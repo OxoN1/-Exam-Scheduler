@@ -1,0 +1,53 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\Toprak\\source\\repos\\SinavSistemi_1\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{A7E048E6-7812-4878-B3B3-307D3AA11133}|SinavSistemi_1\\SinavSistemi_1.csproj|c:\\users\\toprak\\source\\repos\\sinavsistemi_1\\sinavsistemi_1\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{A7E048E6-7812-4878-B3B3-307D3AA11133}|SinavSistemi_1\\SinavSistemi_1.csproj|solutionrelative:sinavsistemi_1\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A7E048E6-7812-4878-B3B3-307D3AA11133}|SinavSistemi_1\\SinavSistemi_1.csproj|C:\\Users\\Toprak\\source\\repos\\SinavSistemi_1\\sinavsistemi_1\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{A7E048E6-7812-4878-B3B3-307D3AA11133}|SinavSistemi_1\\SinavSistemi_1.csproj|solutionrelative:sinavsistemi_1\\form1.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 1,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Form1.cs",
+              "DocumentMoniker": "C:\\Users\\Toprak\\source\\repos\\SinavSistemi_1\\SinavSistemi_1\\Form1.cs",
+              "RelativeDocumentMoniker": "SinavSistemi_1\\Form1.cs",
+              "ToolTip": "C:\\Users\\Toprak\\source\\repos\\SinavSistemi_1\\SinavSistemi_1\\Form1.cs",
+              "RelativeToolTip": "SinavSistemi_1\\Form1.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAQwBoAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-06T18:08:16.462Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Form1.cs [Tasar\u0131m]",
+              "DocumentMoniker": "C:\\Users\\Toprak\\source\\repos\\SinavSistemi_1\\SinavSistemi_1\\Form1.cs",
+              "RelativeDocumentMoniker": "SinavSistemi_1\\Form1.cs",
+              "ToolTip": "C:\\Users\\Toprak\\source\\repos\\SinavSistemi_1\\SinavSistemi_1\\Form1.cs [Tasar\u0131m]",
+              "RelativeToolTip": "SinavSistemi_1\\Form1.cs [Tasar\u0131m]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-06T18:07:46.748Z",
+              "EditorCaption": " [Tasar\u0131m]"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
