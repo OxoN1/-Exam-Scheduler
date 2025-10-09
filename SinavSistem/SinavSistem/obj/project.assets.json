@@ -14,11 +14,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\Yuars\\Belgeler\\GitHub\\PracticeC\\C\\0Multicore\\vscode\\SinavSistem\\SinavSistem\\SinavSistem.csproj",
+      "projectUniqueName": "C:\\Users\\Yuars\\SinavSistemi\\SinavSistem\\SinavSistem\\SinavSistem.csproj",
       "projectName": "SinavSistem",
-      "projectPath": "C:\\Users\\Yuars\\Belgeler\\GitHub\\PracticeC\\C\\0Multicore\\vscode\\SinavSistem\\SinavSistem\\SinavSistem.csproj",
+      "projectPath": "C:\\Users\\Yuars\\SinavSistemi\\SinavSistem\\SinavSistem\\SinavSistem.csproj",
       "packagesPath": "C:\\Users\\Yuars\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\Yuars\\Belgeler\\GitHub\\PracticeC\\C\\0Multicore\\vscode\\SinavSistem\\SinavSistem\\obj\\",
+      "outputPath": "C:\\Users\\Yuars\\SinavSistemi\\SinavSistem\\SinavSistem\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
