@@ -61,6 +61,7 @@
             Controls.Add(button1);
             Name = "Form2";
             Text = "Sınav Sistemi Ana Menü";
+            Load += Form2_Load;
             ResumeLayout(false);
         }
 
