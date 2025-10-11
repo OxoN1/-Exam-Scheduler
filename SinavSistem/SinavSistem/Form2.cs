@@ -68,7 +68,7 @@ namespace SinavSistem
                         continue;
 
                     // "Sınıf" yazıyorsa aktif sınıfı güncelle
-                    if (colA.Contains("Sınıf"))
+                    if (colA.Contains("Sınıf")||colA.Contains("SEÇ"))
                     {
                         aktifSinif = colA;
                         continue;
@@ -78,9 +78,7 @@ namespace SinavSistem
                     if (colA.Contains("DERS KODU") || colB.Contains("DERSİN ADI"))
                         continue;
 
-                    // "Seçmeli" veya "Seçimlik" gibi ara başlıkları atla
-                    if (colA.ToUpper().Contains("SEÇMEL"))
-                        continue;
+                    
 
                     // Gerçek ders satırı (Ders kodu boş değilse)
                     if (!string.IsNullOrEmpty(colA))

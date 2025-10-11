@@ -31,6 +31,8 @@
             button1 = new Button();
             button2 = new Button();
             button3 = new Button();
+            listBox1 = new ListBox();
+            listBox2 = new ListBox();
             SuspendLayout();
             // 
             // button1
@@ -61,16 +63,37 @@
             button3.UseVisualStyleBackColor = true;
             button3.Click += button3_Click;
             // 
+            // listBox1
+            // 
+            listBox1.FormattingEnabled = true;
+            listBox1.ItemHeight = 25;
+            listBox1.Location = new Point(1039, 186);
+            listBox1.Name = "listBox1";
+            listBox1.Size = new Size(738, 304);
+            listBox1.TabIndex = 3;
+            // 
+            // listBox2
+            // 
+            listBox2.FormattingEnabled = true;
+            listBox2.ItemHeight = 25;
+            listBox2.Location = new Point(1039, 487);
+            listBox2.Name = "listBox2";
+            listBox2.Size = new Size(738, 304);
+            listBox2.TabIndex = 4;
+            // 
             // DersListesiYukle2
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1162, 779);
+            ClientSize = new Size(1825, 840);
+            Controls.Add(listBox2);
+            Controls.Add(listBox1);
             Controls.Add(button3);
             Controls.Add(button2);
             Controls.Add(button1);
             Name = "DersListesiYukle2";
             Text = "DersListesiYukle2";
+            Load += DersListesiYukle2_Load;
             ResumeLayout(false);
         }
 
@@ -79,5 +102,7 @@
         private Button button1;
         private Button button2;
         private Button button3;
+        private ListBox listBox1;
+        private ListBox listBox2;
     }
 }
