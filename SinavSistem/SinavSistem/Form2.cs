@@ -9,16 +9,17 @@ namespace SinavSistem
 {
     public partial class Form2 : Form
     {
-        public Form2()
+        private string _bolum;
+        public Form2(string bolum)
         {
             InitializeComponent();
             ExcelPackage.License.SetNonCommercialOrganization("KOU");
-
+            _bolum = bolum;
         }
 
         private void button1_Click(object sender, EventArgs e)
         {
-            DerslikEkle derslikEkleForm = new DerslikEkle();
+            DerslikEkle derslikEkleForm = new DerslikEkle(_bolum);
             derslikEkleForm.Show();
         }
 
@@ -68,7 +69,7 @@ namespace SinavSistem
                         continue;
 
                     // "Sınıf" yazıyorsa aktif sınıfı güncelle
-                    if (colA.Contains("Sınıf")||colA.Contains("SEÇ"))
+                    if (colA.Contains("Sınıf") || colA.Contains("SEÇ"))
                     {
                         aktifSinif = colA;
                         continue;
@@ -78,7 +79,7 @@ namespace SinavSistem
                     if (colA.Contains("DERS KODU") || colB.Contains("DERSİN ADI"))
                         continue;
 
-                    
+
 
                     // Gerçek ders satırı (Ders kodu boş değilse)
                     if (!string.IsNullOrEmpty(colA))
@@ -99,7 +100,21 @@ namespace SinavSistem
 
         private void Form2_Load(object sender, EventArgs e)
         {
+            if (_bolum.ToLower() == "admin")
+            {
+                button4.Visible = true;
+            }
+            else
+            {
+                button4.Visible = false;
+            }
 
+        }
+
+        private void button4_Click(object sender, EventArgs e)
+        {
+            Form3 eklemeFormu = new Form3();
+            eklemeFormu.ShowDialog();
         }
     }
 

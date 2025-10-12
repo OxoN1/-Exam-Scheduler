@@ -35,25 +35,29 @@
             // 
             // textBox1
             // 
-            textBox1.Location = new Point(678, 240);
+            textBox1.Location = new Point(475, 144);
+            textBox1.Margin = new Padding(2, 2, 2, 2);
             textBox1.Name = "textBox1";
             textBox1.PlaceholderText = "E-Posta";
-            textBox1.Size = new Size(334, 31);
+            textBox1.Size = new Size(235, 23);
             textBox1.TabIndex = 0;
             // 
             // textBox2
             // 
-            textBox2.Location = new Point(678, 321);
+            textBox2.Location = new Point(475, 193);
+            textBox2.Margin = new Padding(2, 2, 2, 2);
             textBox2.Name = "textBox2";
+            textBox2.PasswordChar = '*';
             textBox2.PlaceholderText = "Şifre";
-            textBox2.Size = new Size(334, 31);
+            textBox2.Size = new Size(235, 23);
             textBox2.TabIndex = 1;
             // 
             // button1
             // 
-            button1.Location = new Point(766, 409);
+            button1.Location = new Point(536, 245);
+            button1.Margin = new Padding(2, 2, 2, 2);
             button1.Name = "button1";
-            button1.Size = new Size(153, 57);
+            button1.Size = new Size(107, 34);
             button1.TabIndex = 2;
             button1.Text = "Giriş Yap";
             button1.UseVisualStyleBackColor = true;
@@ -61,12 +65,13 @@
             // 
             // Form1
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1680, 814);
+            ClientSize = new Size(1176, 488);
             Controls.Add(button1);
             Controls.Add(textBox2);
             Controls.Add(textBox1);
+            Margin = new Padding(2, 2, 2, 2);
             Name = "Form1";
             Text = "Giriş Ekranı";
             Load += Form1_Load;

@@ -30,13 +30,15 @@
         {
             button1 = new Button();
             button2 = new Button();
+            button4 = new Button();
             SuspendLayout();
             // 
             // button1
             // 
-            button1.Location = new Point(381, 241);
+            button1.Location = new Point(267, 145);
+            button1.Margin = new Padding(2, 2, 2, 2);
             button1.Name = "button1";
-            button1.Size = new Size(294, 395);
+            button1.Size = new Size(206, 237);
             button1.TabIndex = 0;
             button1.Text = "Derslik Ekle";
             button1.UseVisualStyleBackColor = true;
@@ -44,21 +46,35 @@
             // 
             // button2
             // 
-            button2.Location = new Point(835, 241);
+            button2.Location = new Point(584, 145);
+            button2.Margin = new Padding(2, 2, 2, 2);
             button2.Name = "button2";
-            button2.Size = new Size(294, 395);
+            button2.Size = new Size(206, 237);
             button2.TabIndex = 1;
             button2.Text = "Ders Listesi Yükle";
             button2.UseVisualStyleBackColor = true;
             button2.Click += button2_Click;
             // 
+            // button4
+            // 
+            button4.Location = new Point(267, 395);
+            button4.Margin = new Padding(2);
+            button4.Name = "button4";
+            button4.Size = new Size(523, 85);
+            button4.TabIndex = 3;
+            button4.Text = "Kordinatör Ekle";
+            button4.UseVisualStyleBackColor = true;
+            button4.Click += button4_Click;
+            // 
             // Form2
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(7F, 15F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1516, 845);
+            ClientSize = new Size(1061, 507);
+            Controls.Add(button4);
             Controls.Add(button2);
             Controls.Add(button1);
+            Margin = new Padding(2, 2, 2, 2);
             Name = "Form2";
             Text = "Sınav Sistemi Ana Menü";
             Load += Form2_Load;
@@ -69,5 +85,6 @@
 
         private Button button1;
         private Button button2;
+        private Button button4;
     }
 }
