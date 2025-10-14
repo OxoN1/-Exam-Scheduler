@@ -29,74 +29,49 @@
         private void InitializeComponent()
         {
             checkBox1 = new CheckBox();
-            textBox1 = new TextBox();
-            label1 = new Label();
             textBox2 = new TextBox();
             label2 = new Label();
-            button1 = new Button();
             button2 = new Button();
+            label1 = new Label();
+            textBox1 = new TextBox();
+            label3 = new Label();
+            textBox3 = new TextBox();
             SuspendLayout();
             // 
             // checkBox1
             // 
             checkBox1.AutoSize = true;
             checkBox1.CheckAlign = ContentAlignment.MiddleRight;
-            checkBox1.Location = new Point(176, 470);
+            checkBox1.Location = new Point(176, 236);
             checkBox1.Name = "checkBox1";
             checkBox1.Size = new Size(269, 29);
             checkBox1.TabIndex = 0;
             checkBox1.Text = "Aynı Zamanda Sınav Olmasın";
             checkBox1.TextAlign = ContentAlignment.TopLeft;
             checkBox1.UseVisualStyleBackColor = true;
-            // 
-            // textBox1
-            // 
-            textBox1.Location = new Point(356, 396);
-            textBox1.Name = "textBox1";
-            textBox1.Size = new Size(194, 31);
-            textBox1.TabIndex = 1;
-            textBox1.Text = "60";
-            textBox1.TextChanged += textBox1_TextChanged;
-            // 
-            // label1
-            // 
-            label1.AutoSize = true;
-            label1.Location = new Point(176, 392);
-            label1.Name = "label1";
-            label1.Size = new Size(174, 25);
-            label1.TabIndex = 2;
-            label1.Text = "Sınav Süresi (Dakika)";
+            checkBox1.CheckedChanged += checkBox1_CheckedChanged;
             // 
             // textBox2
             // 
-            textBox2.Location = new Point(380, 433);
+            textBox2.Location = new Point(383, 153);
             textBox2.Name = "textBox2";
             textBox2.Size = new Size(194, 31);
             textBox2.TabIndex = 3;
             textBox2.Text = "0";
+            textBox2.TextChanged += textBox2_TextChanged;
             // 
             // label2
             // 
             label2.AutoSize = true;
-            label2.Location = new Point(176, 433);
+            label2.Location = new Point(179, 156);
             label2.Name = "label2";
             label2.Size = new Size(198, 25);
             label2.TabIndex = 4;
             label2.Text = "Bekleme Süresi (Dakika)";
             // 
-            // button1
-            // 
-            button1.Location = new Point(176, 355);
-            button1.Name = "button1";
-            button1.Size = new Size(174, 34);
-            button1.TabIndex = 5;
-            button1.Text = "Ders Düzenleme";
-            button1.UseVisualStyleBackColor = true;
-            button1.Click += button1_Click;
-            // 
             // button2
             // 
-            button2.Location = new Point(176, 505);
+            button2.Location = new Point(176, 271);
             button2.Name = "button2";
             button2.Size = new Size(112, 34);
             button2.TabIndex = 6;
@@ -104,20 +79,59 @@
             button2.UseVisualStyleBackColor = true;
             button2.Click += button2_Click;
             // 
+            // label1
+            // 
+            label1.AutoSize = true;
+            label1.Location = new Point(179, 116);
+            label1.Name = "label1";
+            label1.Size = new Size(175, 25);
+            label1.TabIndex = 7;
+            label1.Text = "Sınav Başlangıç Saati";
+            label1.Click += label1_Click;
+            // 
+            // textBox1
+            // 
+            textBox1.Location = new Point(383, 116);
+            textBox1.Name = "textBox1";
+            textBox1.Size = new Size(194, 31);
+            textBox1.TabIndex = 8;
+            textBox1.Text = "8";
+            textBox1.TextChanged += this.textBox1_TextChanged;
+            // 
+            // label3
+            // 
+            label3.AutoSize = true;
+            label3.Location = new Point(179, 199);
+            label3.Name = "label3";
+            label3.Size = new Size(106, 25);
+            label3.TabIndex = 9;
+            label3.Text = "Sınav Süresi";
+            // 
+            // textBox3
+            // 
+            textBox3.Location = new Point(383, 193);
+            textBox3.Name = "textBox3";
+            textBox3.Size = new Size(194, 31);
+            textBox3.TabIndex = 10;
+            textBox3.Text = "60";
+            textBox3.TextChanged += textBox3_TextChanged;
+            // 
             // Kisitlar
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1120, 759);
+            ClientSize = new Size(1011, 587);
+            Controls.Add(textBox3);
+            Controls.Add(label3);
+            Controls.Add(textBox1);
+            Controls.Add(label1);
             Controls.Add(button2);
-            Controls.Add(button1);
             Controls.Add(label2);
             Controls.Add(textBox2);
-            Controls.Add(label1);
-            Controls.Add(textBox1);
             Controls.Add(checkBox1);
             Name = "Kisitlar";
             Text = "Kisitlar";
+            Load += Kisitlar_Load;
             ResumeLayout(false);
             PerformLayout();
         }
@@ -125,11 +139,12 @@
         #endregion
 
         private CheckBox checkBox1;
-        private TextBox textBox1;
-        private Label label1;
         private TextBox textBox2;
         private Label label2;
-        private Button button1;
         private Button button2;
+        private Label label1;
+        private TextBox textBox1;
+        private Label label3;
+        private TextBox textBox3;
     }
 }

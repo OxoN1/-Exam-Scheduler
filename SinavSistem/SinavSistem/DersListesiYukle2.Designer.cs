@@ -31,8 +31,6 @@
             button1 = new Button();
             button2 = new Button();
             button3 = new Button();
-            listBox1 = new ListBox();
-            listBox2 = new ListBox();
             SuspendLayout();
             // 
             // button1
@@ -41,8 +39,9 @@
             button1.Name = "button1";
             button1.Size = new Size(241, 320);
             button1.TabIndex = 0;
-            button1.Text = "Öğrenci Listesi Menü";
+            button1.Text = "Ders Listesi Görüntüle";
             button1.UseVisualStyleBackColor = true;
+            button1.Click += button1_Click;
             // 
             // button2
             // 
@@ -50,44 +49,25 @@
             button2.Name = "button2";
             button2.Size = new Size(241, 320);
             button2.TabIndex = 1;
-            button2.Text = "Ders Listesi Menü";
+            button2.Text = "Öğrenci Listesi Görüntüle";
             button2.UseVisualStyleBackColor = true;
+            button2.Click += button2_Click;
             // 
             // button3
             // 
-            button3.Location = new Point(759, 652);
+            button3.Location = new Point(510, 568);
             button3.Name = "button3";
-            button3.Size = new Size(129, 42);
+            button3.Size = new Size(125, 49);
             button3.TabIndex = 2;
             button3.Text = "İleri";
             button3.UseVisualStyleBackColor = true;
             button3.Click += button3_Click;
             // 
-            // listBox1
-            // 
-            listBox1.FormattingEnabled = true;
-            listBox1.ItemHeight = 25;
-            listBox1.Location = new Point(1039, 186);
-            listBox1.Name = "listBox1";
-            listBox1.Size = new Size(738, 304);
-            listBox1.TabIndex = 3;
-            // 
-            // listBox2
-            // 
-            listBox2.FormattingEnabled = true;
-            listBox2.ItemHeight = 25;
-            listBox2.Location = new Point(1039, 487);
-            listBox2.Name = "listBox2";
-            listBox2.Size = new Size(738, 304);
-            listBox2.TabIndex = 4;
-            // 
             // DersListesiYukle2
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1825, 840);
-            Controls.Add(listBox2);
-            Controls.Add(listBox1);
+            ClientSize = new Size(1175, 710);
             Controls.Add(button3);
             Controls.Add(button2);
             Controls.Add(button1);
@@ -102,7 +82,5 @@
         private Button button1;
         private Button button2;
         private Button button3;
-        private ListBox listBox1;
-        private ListBox listBox2;
     }
 }

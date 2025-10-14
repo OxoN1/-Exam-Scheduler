@@ -7,10 +7,10 @@
     <Compile Update="DerslikEkle.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="DersListesiYukle.cs">
+    <Compile Update="DersListesiYukle2.cs">
       <SubType>Form</SubType>
     </Compile>
-    <Compile Update="DersListesiYukle2.cs">
+    <Compile Update="dersmenu.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Form1.cs">
@@ -23,6 +23,9 @@
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="Kisitlar.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="ogrencimenu.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Update="ProgramGoruntuleme.cs">

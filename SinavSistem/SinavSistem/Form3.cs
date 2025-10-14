@@ -16,7 +16,7 @@ namespace SinavSistem
 {
     public partial class Form3 : Form
     {
-        string connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=freddyk123;";
+        string connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=12345;";
         public Form3()
         {
             InitializeComponent();
@@ -32,7 +32,7 @@ namespace SinavSistem
             comboBox1.Items.Add("Elektronik Müh.");
             comboBox1.Items.Add("İnşaat Müh.");
 
-            comboBox1.SelectedIndex = 0; 
+            comboBox1.SelectedIndex = 0;
         }
 
         private void button1_Click(object sender, EventArgs e)
@@ -79,6 +79,11 @@ namespace SinavSistem
                     MessageBox.Show("Hata: " + ex.Message);
                 }
             }
+        }
+
+        private void Form3_Load_1(object sender, EventArgs e)
+        {
+
         }
     }
 }
