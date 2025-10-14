@@ -36,13 +36,15 @@
             textBox1 = new TextBox();
             label3 = new Label();
             textBox3 = new TextBox();
+            label4 = new Label();
+            textBox4 = new TextBox();
             SuspendLayout();
             // 
             // checkBox1
             // 
             checkBox1.AutoSize = true;
             checkBox1.CheckAlign = ContentAlignment.MiddleRight;
-            checkBox1.Location = new Point(176, 236);
+            checkBox1.Location = new Point(179, 278);
             checkBox1.Name = "checkBox1";
             checkBox1.Size = new Size(269, 29);
             checkBox1.TabIndex = 0;
@@ -71,7 +73,7 @@
             // 
             // button2
             // 
-            button2.Location = new Point(176, 271);
+            button2.Location = new Point(173, 322);
             button2.Name = "button2";
             button2.Size = new Size(112, 34);
             button2.TabIndex = 6;
@@ -95,8 +97,8 @@
             textBox1.Name = "textBox1";
             textBox1.Size = new Size(194, 31);
             textBox1.TabIndex = 8;
-            textBox1.Text = "8";
-            textBox1.TextChanged += this.textBox1_TextChanged;
+            textBox1.Text = "08:00";
+            textBox1.TextChanged += textBox1_TextChanged;
             // 
             // label3
             // 
@@ -116,11 +118,31 @@
             textBox3.Text = "60";
             textBox3.TextChanged += textBox3_TextChanged;
             // 
+            // label4
+            // 
+            label4.AutoSize = true;
+            label4.Location = new Point(179, 236);
+            label4.Name = "label4";
+            label4.Size = new Size(134, 25);
+            label4.TabIndex = 11;
+            label4.Text = "Sınav Bitiş Saati";
+            // 
+            // textBox4
+            // 
+            textBox4.Location = new Point(383, 233);
+            textBox4.Name = "textBox4";
+            textBox4.Size = new Size(194, 31);
+            textBox4.TabIndex = 12;
+            textBox4.Text = "17:00";
+            textBox4.TextChanged += textBox4_TextChanged;
+            // 
             // Kisitlar
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(1011, 587);
+            Controls.Add(textBox4);
+            Controls.Add(label4);
             Controls.Add(textBox3);
             Controls.Add(label3);
             Controls.Add(textBox1);
@@ -146,5 +168,7 @@
         private TextBox textBox1;
         private Label label3;
         private TextBox textBox3;
+        private Label label4;
+        private TextBox textBox4;
     }
 }

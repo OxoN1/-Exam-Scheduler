@@ -32,6 +32,7 @@ namespace SinavSistem
             string bekleme = textBox2.Text;
             bool ayni = checkBox1.Checked;
             string sureText = textBox3.Text;
+            string bitis = textBox4.Text;
 
             // textBox3.Text geçerli bir sayı mı kontrol et
             if (!int.TryParse(sureText, out int sure))
@@ -47,7 +48,7 @@ namespace SinavSistem
             }
 
             // DersDuzenleme formunu aç ve değerleri aktar
-            DersDuzenleme dersDuzenlemeForm = new DersDuzenleme(_dersler, _ogrenciler, _bolum, baslangic, bekleme, ayni, sureText);
+            DersDuzenleme dersDuzenlemeForm = new DersDuzenleme(_dersler, _ogrenciler, _bolum, baslangic, bekleme, ayni, sureText, bitis);
             dersDuzenlemeForm.Show();
 
             this.Hide();
@@ -80,6 +81,11 @@ namespace SinavSistem
         }
 
         private void textBox3_TextChanged(object sender, EventArgs e)
+        {
+
+        }
+
+        private void textBox4_TextChanged(object sender, EventArgs e)
         {
 
         }

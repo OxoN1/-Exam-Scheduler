@@ -292,15 +292,22 @@ namespace SinavSistem
         public string Kod { get; set; }
         public string Ad { get; set; }
         public string OgretimElemani { get; set; }
-
-       
-
         public bool? SinavVarMi { get; set; } = true;
         public int? SinavSuresi { get; set; }
-        public string? SinavYeri {  get; set; }
         public DateTime? SinavZamani { get; set; }
 
+        public List<string> SinavYeriList { get; set; } = new List<string>();
+
+        public string SinavYeri
+        {
+            get => string.Join(", ", SinavYeriList);
+            set
+            {
+                    SinavYeriList = value.Split(',').Select(x => x.Trim()).ToList();
+            }
+        }
     }
+
 
     public class Ogrenci
     {
@@ -315,6 +322,8 @@ namespace SinavSistem
         public string BolumAdi { get; set; }
         public string DerslikKodu { get; set; }
         public string DerslikAdi { get; set; }
+
+        public int Kapasite { get; set; }
         public int KapasiteEn { get; set; }
         public int KapasiteBoy { get; set; }
     }

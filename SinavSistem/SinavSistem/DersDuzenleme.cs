@@ -1,6 +1,7 @@
 ﻿using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace SinavSistem
@@ -15,10 +16,11 @@ namespace SinavSistem
         private string _bekleme;
         private bool _ayni;
         private string _sure;
-        private DateTimePicker dtp = new DateTimePicker(); // global değişken (formun içine ekle)
+        private string _bitis;
+        private DateTimePicker dtp = new DateTimePicker(); // global değişken
         private Rectangle _dtpRectangle;
 
-        public DersDuzenleme(List<Ders> dersler, List<Ogrenci> ogrenciler, string bolum, string baslangic, string bekleme, bool ayni, string sure)
+        public DersDuzenleme(List<Ders> dersler, List<Ogrenci> ogrenciler, string bolum, string baslangic, string bekleme, bool ayni, string sure, string bitis)
         {
             InitializeComponent();
             _ogrenciler = ogrenciler;
@@ -28,10 +30,13 @@ namespace SinavSistem
             _bekleme = bekleme;
             _ayni = ayni;
             _sure = sure;
+            _bitis = bitis;
         }
 
         private void DersDuzenleme_Load(object sender, EventArgs e)
         {
+            dataGridView1.CellEndEdit += dataGridView1_CellEndEdit;
+
             dataGridView1.AutoGenerateColumns = false;
             dataGridView1.Columns.Clear();
 
@@ -44,27 +49,19 @@ namespace SinavSistem
             // --- Sınav bilgileri ---
             dataGridView1.Columns.Add(new DataGridViewCheckBoxColumn { HeaderText = "Sınav Var mı?", DataPropertyName = "SinavVarMi" });
             dataGridView1.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Süre (dk)", DataPropertyName = "SinavSuresi" });
+            dataGridView1.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Sınav Tarihi ve Saati", DataPropertyName = "SinavZamani" });
+            dataGridView1.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Derslik(ler)", DataPropertyName = "SinavYeri" });
 
-            // 🔹 Yeni: Sınav Tarihi + Saati tek bir DateTime olarak tutuluyor
-            dataGridView1.Columns.Add(new DataGridViewTextBoxColumn
+            // 🔹 Listeleme algoritması için veritabanından derslikleri ListBox1'e ekle
+            listBox1.Items.Clear();
+            var derslikler = GetDersliklerForBolum(_bolum);
+            foreach (var d in derslikler)
             {
-                HeaderText = "Sınav Tarihi ve Saati",
-                DataPropertyName = "SinavZamani"
-            });
-
-            // --- Derslik combobox kolon ---
-            var cbColumn = new DataGridViewComboBoxColumn
-            {
-                HeaderText = "Yer",
-                Name = "Yer",
-                DataSource = GetDersliklerForBolum(_bolum),
-                DisplayMember = "Display",
-                ValueMember = "Value",
-                FlatStyle = FlatStyle.Flat
-            };
-            dataGridView1.Columns.Add(cbColumn);
+                listBox1.Items.Add($"{d.DerslikKodu} - {d.DerslikAdi}");
+            }
 
 
+            // DataGridView'e dersleri yükle
             foreach (var ders in _dersler)
             {
                 int rowIndex = dataGridView1.Rows.Add(
@@ -79,73 +76,60 @@ namespace SinavSistem
                 );
             }
 
-
-
-
             // --- Hücre değişikliklerini dinle ---
             dataGridView1.CellValueChanged += DataGridView1_CellValueChanged;
 
-            // --- ComboBox edit değişikliğini yakala ---
-            dataGridView1.CurrentCellDirtyStateChanged += (s, ev) =>
-            {
-                if (dataGridView1.IsCurrentCellDirty)
-                    dataGridView1.CommitEdit(DataGridViewDataErrorContexts.Commit);
-            };
-
-            // --- 🔹 DateTimePicker hazırlığı ---
+            // --- Hücreye tıklanınca DateTimePicker göster ---
             dtp.Format = DateTimePickerFormat.Custom;
             dtp.CustomFormat = "dd.MM.yyyy HH:mm";
             dtp.Visible = false;
             dtp.ValueChanged += new EventHandler(dtp_ValueChanged);
             dataGridView1.Controls.Add(dtp);
-
-            // --- Hücreye tıklanınca DateTimePicker göster ---
             dataGridView1.CellClick += dataGridView1_CellClick;
         }
+
         private void DataGridView1_CellValueChanged(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;
 
             var ders = _dersler[e.RowIndex];
+            var columnName = dataGridView1.Columns[e.ColumnIndex].HeaderText;
             var cell = dataGridView1.Rows[e.RowIndex].Cells[e.ColumnIndex];
 
-            switch (cell.OwningColumn.DataPropertyName)
+            switch (columnName)
             {
-                case "SinavVarMi":
-                    ders.SinavVarMi = Convert.ToBoolean(cell.Value);
+                case "Sınav Var mı?":
+                    ders.SinavVarMi = Convert.ToBoolean(cell.Value ?? false);
                     break;
-                case "SinavSuresi":
+
+                case "Süre (dk)":
                     if (int.TryParse(cell.Value?.ToString(), out int sure))
                         ders.SinavSuresi = sure;
                     break;
-                case "SinavZamani":
-                    if (DateTime.TryParse(cell.Value?.ToString(), out DateTime dt))
-                        ders.SinavZamani = dt;
-                    else
-                        ders.SinavZamani = null;
+
+                case "Sınav Tarihi ve Saati":
+                    if (DateTime.TryParse(cell.Value?.ToString(), out DateTime tarih))
+                        ders.SinavZamani = tarih;
                     break;
-            }
 
-            if (cell.OwningColumn.Name == "Yer")
-            {
-                ders.SinavYeri = cell.Value?.ToString() ?? "";
-            }
-
-
-            if (cell.OwningColumn.Name == "Yer")
-            {
-                ders.SinavYeri = cell.Value?.ToString() ?? "";
+                case "Derslik(ler)":
+                    ders.SinavYeri = cell.Value?.ToString() ?? "";
+                    break;
             }
         }
 
-        // 🔹 Hücreye tıklanınca DateTimePicker göster
+
+
+
+
+
         private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
         {
-            if (e.RowIndex >= 0 && e.ColumnIndex == 6) // "Sınav Tarihi ve Saati" sütunu
+            if (e.RowIndex >= 0 && e.ColumnIndex == 6) // "Sınav Tarihi ve Saati"
             {
-                _dtpRectangle = dataGridView1.GetCellDisplayRectangle(e.ColumnIndex, e.RowIndex, true);
-                dtp.Size = new Size(_dtpRectangle.Width, _dtpRectangle.Height);
-                dtp.Location = new Point(_dtpRectangle.X, _dtpRectangle.Y);
+                var rect = dataGridView1.GetCellDisplayRectangle(e.ColumnIndex, e.RowIndex, true);
+                dtp.Size = new Size(rect.Width, rect.Height);
+                dtp.Location = new Point(rect.X, rect.Y);
                 dtp.Visible = true;
 
                 if (dataGridView1.CurrentCell.Value != null &&
@@ -164,26 +148,29 @@ namespace SinavSistem
             }
         }
 
-        // 🔹 DateTimePicker değeri değiştiğinde hücreye yaz
         private void dtp_ValueChanged(object sender, EventArgs e)
         {
+            if (dataGridView1.CurrentCell == null) return;
+
+            int rowIndex = dataGridView1.CurrentCell.RowIndex;
             dataGridView1.CurrentCell.Value = dtp.Value;
+            _dersler[rowIndex].SinavZamani = dtp.Value;
+
             dtp.Visible = false;
         }
 
-        private List<DerslikItem> GetDersliklerForBolum(string bolum)
+
+
+        private List<Derslik> GetDersliklerForBolum(string bolum)
         {
-            var list = new List<DerslikItem>
-            {
-                new DerslikItem { Display = "", Value = "" }
-            };
+            var list = new List<Derslik>();
 
             using (var conn = new MySqlConnection(connectionString))
             {
                 conn.Open();
                 string query = bolum.ToLower() == "admin"
-                    ? "SELECT derslik_kodu, derslik_adi FROM derslik"
-                    : "SELECT derslik_kodu, derslik_adi FROM derslik WHERE bolum_adi = @bolum";
+                    ? "SELECT bolum_adi, derslik_kodu, derslik_adi FROM derslik"
+                    : "SELECT bolum_adi, derslik_kodu, derslik_adi FROM derslik WHERE bolum_adi = @bolum";
 
                 using (var cmd = new MySqlCommand(query, conn))
                 {
@@ -194,12 +181,11 @@ namespace SinavSistem
                     {
                         while (reader.Read())
                         {
-                            string kod = reader["derslik_kodu"].ToString();
-                            string ad = reader["derslik_adi"].ToString();
-                            list.Add(new DerslikItem
+                            list.Add(new Derslik
                             {
-                                Display = $"{kod} - {ad}",
-                                Value = kod
+                                BolumAdi = reader["bolum_adi"].ToString(),
+                                DerslikKodu = reader["derslik_kodu"].ToString(),
+                                DerslikAdi = reader["derslik_adi"].ToString()
                             });
                         }
                     }
@@ -208,10 +194,6 @@ namespace SinavSistem
 
             return list;
         }
-        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
-        {
-            
-        }
 
 
         public class DerslikItem
@@ -219,12 +201,24 @@ namespace SinavSistem
             public string Display { get; set; }
             public string Value { get; set; }
         }
+        private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
 
         private void button1_Click(object sender, EventArgs e)
         {
-            ProgramGoruntuleme programGoruntulemeForm = new ProgramGoruntuleme(_dersler, _ogrenciler, _bolum, _baslangic, _bekleme, _ayni);
+            ProgramGoruntuleme programGoruntulemeForm =
+                new ProgramGoruntuleme(_dersler, _ogrenciler, _bolum, _baslangic, _bekleme, _ayni, _bitis);
             programGoruntulemeForm.Show();
             this.Hide();
         }
+        private void dataGridView1_CellEndEdit(object sender, DataGridViewCellEventArgs e)
+        {
+            DataGridView1_CellValueChanged(sender, e);
+        }
+
+
     }
 }

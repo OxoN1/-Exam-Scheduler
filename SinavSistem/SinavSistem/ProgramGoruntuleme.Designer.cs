@@ -49,14 +49,15 @@
             dataGridView1.Location = new Point(12, 12);
             dataGridView1.Name = "dataGridView1";
             dataGridView1.RowHeadersWidth = 62;
-            dataGridView1.Size = new Size(1432, 548);
+            dataGridView1.Size = new Size(1283, 548);
             dataGridView1.TabIndex = 1;
+            dataGridView1.CellContentClick += dataGridView1_CellContentClick;
             // 
             // ProgramGoruntuleme
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1456, 765);
+            ClientSize = new Size(1307, 765);
             Controls.Add(dataGridView1);
             Controls.Add(button1);
             Name = "ProgramGoruntuleme";
