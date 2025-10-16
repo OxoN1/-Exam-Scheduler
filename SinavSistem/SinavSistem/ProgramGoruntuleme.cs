@@ -3,6 +3,11 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows.Forms;
 using MySql.Data.MySqlClient;
+using OfficeOpenXml;
+using OfficeOpenXml.Style;
+using System.IO;
+using System.Drawing;
+
 
 namespace SinavSistem
 {
@@ -17,6 +22,12 @@ namespace SinavSistem
         public string _bitis { get; set; }
         public bool _ayni { get; set; }
 
+		private class RowInfo
+			{
+				public Ders Ders { get; set; }
+				public DateTime Baslangic { get; set; }
+			}
+
         public ProgramGoruntuleme(
             List<Ders> dersler,
             List<Ogrenci> ogrenciler,
@@ -27,6 +38,7 @@ namespace SinavSistem
             string bitis)
         {
             InitializeComponent();
+            
             _dersler = dersler;
             _ogrenciler = ogrenciler;
             _bolum = bolum;
@@ -40,13 +52,16 @@ namespace SinavSistem
         {
             dataGridView1.AutoGenerateColumns = false;
             dataGridView1.Columns.Clear();
+			dataGridView1.AllowUserToAddRows = false; // Yeni boş satır oluşmasını engelle
+			dataGridView1.MultiSelect = false;
+			dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
 
             // DataGridView kolonları
             dataGridView1.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Ders", DataPropertyName = "Ad", Width = 200 });
             dataGridView1.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Kod", DataPropertyName = "Kod", Width = 100 });
             dataGridView1.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Sınıf", DataPropertyName = "Sinif", Width = 80 });
             dataGridView1.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Öğr. Sayısı", DataPropertyName = "OgrenciSayisi", Width = 100 });
-            dataGridView1.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Derslikler", DataPropertyName = "SinavYeri", Width = 250 });
+			dataGridView1.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Derslikler", DataPropertyName = "SinavYeri", Width = 250 });
             dataGridView1.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Başlangıç", DataPropertyName = "SinavBaslangic", Width = 150 });
             dataGridView1.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Bitiş", DataPropertyName = "SinavBitis", Width = 150 });
             dataGridView1.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Durum", DataPropertyName = "Durum", Width = 120 });
@@ -70,7 +85,7 @@ namespace SinavSistem
                 return;
             }
 
-            // 1️⃣ Sınav tarihi belirlenmiş dersler
+			// 1️⃣ Sınav tarihi belirlenmiş dersler
             foreach (var ders in _dersler.Where(d => d.SinavVarMi != false && d.SinavZamani.HasValue))
             {
                 DateTime baslangic = ders.SinavZamani.Value;
@@ -79,16 +94,16 @@ namespace SinavSistem
 
                 // Akıllı derslik ataması
                 var atamaSonucu = AkilliDerslikAtama(ders, derslikler, baslangic);
-                GrideSatirEkle(ders, baslangic, bitis, atamaSonucu);
+				GrideSatirEkle(ders, baslangic, bitis, atamaSonucu);
             }
 
             // 2️⃣ Sınav saati belirlenmemiş dersler
-            var gruplar = _dersler
-                .Where(d => d.SinavVarMi != false && (!d.SinavZamani.HasValue || d.SinavZamani.Value == DateTime.MinValue))
-                .GroupBy(d => d.Sinif)
-                .ToDictionary(g => g.Key, g => new Queue<Ders>(g));
+			var gruplar = _dersler
+				.Where(d => d.SinavVarMi != false && (!d.SinavZamani.HasValue || d.SinavZamani.Value == DateTime.MinValue))
+				.GroupBy(d => string.IsNullOrWhiteSpace(d.Sinif) ? "(Sinif Yok)" : d.Sinif)
+				.ToDictionary(g => g.Key, g => new Queue<Ders>(g));
 
-            while (gruplar.Values.Any(q => q.Count > 0))
+			while (gruplar.Values.Any(q => q.Count > 0))
             {
                 foreach (var grup in gruplar.Values.ToList())
                 {
@@ -127,13 +142,17 @@ namespace SinavSistem
                     ders.SinavZamani = baslangic;
 
                     // Akıllı derslik ataması
-                    var atamaSonucu = AkilliDerslikAtama(ders, derslikler, baslangic);
-                    GrideSatirEkle(ders, baslangic, bitis, atamaSonucu);
+					var atamaSonucu = AkilliDerslikAtama(ders, derslikler, baslangic);
+					GrideSatirEkle(ders, baslangic, bitis, atamaSonucu);
 
                     currentTime = bitis.AddMinutes(int.Parse(_bekleme));
                     if (currentTime.TimeOfDay > gunSonu)
                         currentTime = currentTime.AddDays(1).Date + baslangicSaat;
-                }
+
+			// Tek tıklamada detay form aç (handler bir kez eklenir)
+			dataGridView1.CellClick -= dataGridView1_CellClick;
+			dataGridView1.CellClick += dataGridView1_CellClick;
+		}
             }
         }
 
@@ -144,48 +163,34 @@ namespace SinavSistem
         {
             var result = new DerslikAtamaResult();
 
-            // 🔍 DETAYLI TEST - Bu dersi kaç öğrenci alıyor?
-            int testSayac = 0;
-            var testOgrenciler = new List<string>();
-
-            foreach (var ogr in _ogrenciler)
+            // Ders kodu kontrolü
+            if (string.IsNullOrWhiteSpace(ders.Kod))
             {
-                if (ogr.AldigiDersler == null)
-                {
-                    continue;
-                }
-
-                foreach (var aldigi in ogr.AldigiDersler)
-                {
-                    if (aldigi != null && aldigi.Trim().Equals(ders.Kod?.Trim(), StringComparison.OrdinalIgnoreCase))
-                    {
-                        testSayac++;
-                        testOgrenciler.Add(ogr.OgrenciNo);
-                        break; // Bu öğrenci için yeter
-                    }
-                }
+                result.OgrenciSayisi = 0;
+                result.Durum = "⚠ Ders kodu yok";
+                ders.SinavYeriList = new List<string>();
+                return result;
             }
 
-            // İlk 3 ders için test sonucu göster
-            if (_dersler.IndexOf(ders) < 3)
-            {
-                string mesaj = $"TEST SONUCU\n\n" +
-                    $"Ders: {ders.Kod} - {ders.Ad}\n" +
-                    $"Bu dersi alan öğrenci: {testSayac}\n\n";
+			// BU DERSİ ALAN ÖĞRENCİLERİ BUL - SADECE KOD EŞLEŞMESİ (tam eşleşme)
+			List<Ogrenci> dersiAlanOgrenciler = new List<Ogrenci>();
 
-                if (testSayac > 0)
-                {
-                    mesaj += $"İlk 5 öğrenci:\n{string.Join(", ", testOgrenciler.Take(5))}";
-                }
-                else
-                {
-                    mesaj += "Hiçbir öğrenci bu dersi almıyor!";
-                }
+			string dersKod = ders.Kod ?? string.Empty;
 
-                MessageBox.Show(mesaj, "Test", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            }
+			foreach (var ogrenci in _ogrenciler)
+			{
+				if (ogrenci.AldigiDersler == null || ogrenci.AldigiDersler.Count == 0)
+					continue;
 
-            result.OgrenciSayisi = testSayac;
+				if (ogrenci.AldigiDersler.Contains(dersKod))
+				{
+					dersiAlanOgrenciler.Add(ogrenci);
+				}
+			}
+
+            result.OgrenciSayisi = dersiAlanOgrenciler.Count;
+
+			// Debug bildirimi kaldırıldı
 
             if (result.OgrenciSayisi == 0)
             {
@@ -354,7 +359,7 @@ namespace SinavSistem
             if (string.IsNullOrEmpty(derslikBilgisi))
                 derslikBilgisi = "-";
 
-            dataGridView1.Rows.Add(
+			dataGridView1.Rows.Add(
                 ders.Ad,
                 ders.Kod,
                 ders.Sinif,
@@ -365,14 +370,101 @@ namespace SinavSistem
                 atamaSonucu.Durum
             );
 
+			// Satıra referans bilgisi ekle (ders ve başlangıç saati)
+			var row = dataGridView1.Rows[dataGridView1.Rows.Count - 1];
+			row.Tag = new RowInfo { Ders = ders, Baslangic = baslangic };
+
             // Yetersiz kapasitesi olan satırları vurgula
             if (!atamaSonucu.YeterliKapasite)
             {
-                var row = dataGridView1.Rows[dataGridView1.Rows.Count - 1];
                 row.DefaultCellStyle.BackColor = System.Drawing.Color.LightCoral;
                 row.DefaultCellStyle.ForeColor = System.Drawing.Color.DarkRed;
             }
         }
+
+		private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
+		{
+			if (e.RowIndex < 0 || e.ColumnIndex < 0) return;
+			if (e.RowIndex >= dataGridView1.Rows.Count) return;
+			var column = dataGridView1.Columns[e.ColumnIndex];
+			if (!string.Equals(column.HeaderText, "Derslikler", StringComparison.OrdinalIgnoreCase)) return;
+
+			var row = dataGridView1.Rows[e.RowIndex];
+			var info = row.Tag as RowInfo;
+			if (info == null || info.Ders == null) return;
+			if (info.Ders.SinavYeriList == null || info.Ders.SinavYeriList.Count == 0) return; // Derslik yoksa form açma
+
+			var perRoom = HesaplaAtananOgrenciler(info.Ders, info.Baslangic);
+			if (perRoom == null || perRoom.Count == 0) return;
+
+			// Derslik detay haritası (KapasiteEn / KapasiteBoy için)
+			var tumDerslikler = GetDerslikler(_bolum);
+			var derslikHarita = tumDerslikler.ToDictionary(d => d.DerslikKodu, StringComparer.OrdinalIgnoreCase);
+
+			using (var form = new AtananOgrencilerForm(info.Ders, perRoom, _ogrenciler, derslikHarita))
+			{
+				form.ShowDialog(this);
+			}
+		}
+
+		// Dersliklere göre öğrenci atamasını sessizce yeniden hesapla
+		private Dictionary<string, List<string>> HesaplaAtananOgrenciler(Ders ders, DateTime sinavZamani)
+		{
+			// 1) Bu dersi alan öğrencileri topla (tam eşleşme)
+			var dersiAlanOgrenciler = new List<Ogrenci>();
+			string dersKod = ders.Kod ?? string.Empty;
+			foreach (var ogrenci in _ogrenciler)
+			{
+				if (ogrenci.AldigiDersler == null || ogrenci.AldigiDersler.Count == 0) continue;
+				if (ogrenci.AldigiDersler.Contains(dersKod)) dersiAlanOgrenciler.Add(ogrenci);
+			}
+
+			// Öğrencileri deterministik sırala
+			var siraliOgrenciler = dersiAlanOgrenciler
+				.OrderBy(o => o.Sinif)
+				.ThenBy(o => o.OgrenciNo)
+				.ToList();
+
+			// 2) Kullanılacak derslik listesi ve kapasiteleri
+			var tumDerslikler = GetDerslikler(_bolum);
+			var derslikKapasiteHaritasi = tumDerslikler.ToDictionary(d => d.DerslikKodu, d => d.Kapasite, StringComparer.OrdinalIgnoreCase);
+
+			List<string> seciliDerslikler;
+			if (ders.SinavYeriList != null && ders.SinavYeriList.Count > 0)
+			{
+				// Manuel/otomatik atanmış liste
+				seciliDerslikler = ders.SinavYeriList.Where(k => !string.IsNullOrWhiteSpace(k)).ToList();
+			}
+			else
+			{
+				// Atama yapılmamışsa kapasiteye göre en büyükten sırala (sessiz mod)
+				seciliDerslikler = tumDerslikler
+					.OrderByDescending(d => d.Kapasite)
+					.Select(d => d.DerslikKodu)
+					.ToList();
+			}
+
+			var sonuc = new Dictionary<string, List<string>>(StringComparer.OrdinalIgnoreCase);
+			int index = 0;
+			foreach (var kod in seciliDerslikler)
+			{
+				if (!derslikKapasiteHaritasi.TryGetValue(kod, out int kapasite) || kapasite <= 0)
+				{
+					sonuc[kod] = new List<string>();
+					continue;
+				}
+
+				var liste = new List<string>();
+				for (int i = 0; i < kapasite && index < siraliOgrenciler.Count; i++, index++)
+				{
+					liste.Add(siraliOgrenciler[index].OgrenciNo);
+				}
+				sonuc[kod] = liste;
+				if (index >= siraliOgrenciler.Count) break;
+			}
+
+			return sonuc;
+		}
 
         private DateTime GetNextMonday(DateTime start)
         {
@@ -391,18 +483,20 @@ namespace SinavSistem
 
                     // Admin ise tüm derslikleri getir, değilse sadece o bölümün dersliklerini
                     string query;
-                    if (bolum.Equals("admin", StringComparison.OrdinalIgnoreCase))
+						if (bolum.Equals("admin", StringComparison.OrdinalIgnoreCase))
                     {
-                        query = @"SELECT bolum_adi, derslik_kodu, derslik_adi, derslik_kapasitesi 
-                                FROM derslik 
-                                ORDER BY derslik_kapasitesi DESC";
+							query = @"SELECT bolum_adi, derslik_kodu, derslik_adi, derslik_kapasitesi,
+									enine_sira, boyuna_sira
+									FROM derslik
+									ORDER BY derslik_kapasitesi DESC";
                     }
                     else
                     {
-                        query = @"SELECT bolum_adi, derslik_kodu, derslik_adi, derslik_kapasitesi 
-                                FROM derslik 
-                                WHERE bolum_adi = @bolum 
-                                ORDER BY derslik_kapasitesi DESC";
+							query = @"SELECT bolum_adi, derslik_kodu, derslik_adi, derslik_kapasitesi,
+									enine_sira, boyuna_sira
+									FROM derslik
+									WHERE bolum_adi = @bolum
+									ORDER BY derslik_kapasitesi DESC";
                     }
 
                     using (var cmd = new MySqlCommand(query, conn))
@@ -414,16 +508,20 @@ namespace SinavSistem
 
                         using (var reader = cmd.ExecuteReader())
                         {
-                            while (reader.Read())
+								while (reader.Read())
                             {
-                                int kapasite = Convert.ToInt32(reader["derslik_kapasitesi"]);
+									int kapasite = Convert.ToInt32(reader["derslik_kapasitesi"]);
+									int kapasiteEn = reader["enine_sira"] == DBNull.Value ? 0 : Convert.ToInt32(reader["enine_sira"]);
+									int kapasiteBoy = reader["boyuna_sira"] == DBNull.Value ? 0 : Convert.ToInt32(reader["boyuna_sira"]);
 
                                 derslikler.Add(new Derslik
                                 {
                                     BolumAdi = reader["bolum_adi"].ToString(),
                                     DerslikKodu = reader["derslik_kodu"].ToString(),
                                     DerslikAdi = reader["derslik_adi"].ToString(),
-                                    Kapasite = kapasite
+										Kapasite = kapasite,
+										KapasiteEn = kapasiteEn,
+										KapasiteBoy = kapasiteBoy
                                 });
                             }
                         }
@@ -456,14 +554,179 @@ namespace SinavSistem
 
         private void button1_Click(object sender, EventArgs e)
         {
-            Close();
+            ExcelPackage.License.SetNonCommercialOrganization("KOU");
+
+            using (SaveFileDialog saveDialog = new SaveFileDialog())
+            {
+                saveDialog.Filter = "Excel Dosyası (*.xlsx)|*.xlsx";
+                saveDialog.FileName = "Sinav_Programi.xlsx";
+
+                if (saveDialog.ShowDialog() != DialogResult.OK)
+                    return;
+
+                using (ExcelPackage package = new ExcelPackage())
+                {
+                    var ws = package.Workbook.Worksheets.Add("Sınav Programı");
+
+                    // === BAŞLIK ===
+                    ws.Cells["A1:E1"].Merge = true;
+                    ws.Cells["A1"].Value = "BİLGİSAYAR MÜHENDİSLİĞİ BÖLÜMÜ SINAV PROGRAMI";
+                    ws.Cells["A1"].Style.Font.Size = 16;
+                    ws.Cells["A1"].Style.Font.Bold = true;
+                    ws.Cells["A1"].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                    ws.Cells["A1"].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                    ws.Cells["A1"].Style.Fill.PatternType = ExcelFillStyle.Solid;
+                    ws.Cells["A1"].Style.Fill.BackgroundColor.SetColor(Color.Orange);
+                    ws.Row(1).Height = 30;
+
+                    // === SÜTUN BAŞLIKLARI ===
+                    string[] headers = { "Tarih", "Sınav Saati", "Ders Adı", "Öğretim Elemanı", "Derslik" };
+                    for (int i = 0; i < headers.Length; i++)
+                    {
+                        ws.Cells[2, i + 1].Value = headers[i];
+                        ws.Cells[2, i + 1].Style.Font.Bold = true;
+                        ws.Cells[2, i + 1].Style.Fill.PatternType = ExcelFillStyle.Solid;
+                        ws.Cells[2, i + 1].Style.Fill.BackgroundColor.SetColor(Color.Orange);
+                        ws.Cells[2, i + 1].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                        ws.Cells[2, i + 1].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                        ws.Cells[2, i + 1].Style.Border.BorderAround(ExcelBorderStyle.Thin, Color.Black);
+                    }
+
+                    // === VERİLERİ TARİHE GÖRE GRUPLA ===
+                    var satirlar = new List<ExcelSatir>();
+
+                    for (int i = 0; i < dataGridView1.Rows.Count; i++)
+                    {
+                        var row = dataGridView1.Rows[i];
+                        var info = row.Tag as RowInfo;
+
+                        if (info?.Ders != null && info.Ders.SinavZamani.HasValue)
+                        {
+                            satirlar.Add(new ExcelSatir
+                            {
+                                Tarih = info.Baslangic.Date,
+                                Saat = info.Baslangic.ToString("HH.mm"),
+                                DersAdi = row.Cells[0].Value?.ToString() ?? "",
+                                OgretimElemani = info.Ders.OgretimElemani ?? "",
+                                Derslik = row.Cells[4].Value?.ToString() ?? ""
+                            });
+                        }
+                    }
+
+                    // Tarihe ve saate göre sırala
+                    satirlar = satirlar
+                        .OrderBy(s => s.Tarih)
+                        .ThenBy(s => s.Saat)
+                        .ToList();
+
+                    // === TARİH GRUPLARINI OLUŞTUR ===
+                    var tarihGruplari = satirlar.GroupBy(s => s.Tarih).ToList();
+                    int currentRow = 3;
+
+                    foreach (var grup in tarihGruplari)
+                    {
+                        int grupBaslangic = currentRow;
+                        string tarihText = grup.Key.ToString("dd.MM.yyyy");
+
+                        foreach (var satir in grup)
+                        {
+                            // Tarih sütunu (merge için şimdilik boş)
+                            ws.Cells[currentRow, 1].Value = "";
+
+                            // Sınav Saati
+                            ws.Cells[currentRow, 2].Value = satir.Saat;
+                            ws.Cells[currentRow, 2].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+
+                            // Ders Adı
+                            ws.Cells[currentRow, 3].Value = satir.DersAdi;
+
+                            // Öğretim Elemanı
+                            ws.Cells[currentRow, 4].Value = satir.OgretimElemani;
+
+                            // Derslik - Parantez içindeki bilgileri temizle
+                            string derslikTemiz = TemizleDerslikBilgisi(satir.Derslik);
+                            ws.Cells[currentRow, 5].Value = derslikTemiz;
+
+                            // Tüm hücrelere kenarlık
+                            for (int col = 1; col <= 5; col++)
+                            {
+                                ws.Cells[currentRow, col].Style.Border.BorderAround(ExcelBorderStyle.Thin, Color.Black);
+                                ws.Cells[currentRow, col].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                            }
+
+                            currentRow++;
+                        }
+
+                        // Tarih hücrelerini birleştir ve ortala
+                        if (grup.Count() > 1)
+                        {
+                            ws.Cells[grupBaslangic, 1, currentRow - 1, 1].Merge = true;
+                        }
+
+                        ws.Cells[grupBaslangic, 1].Value = tarihText;
+                        ws.Cells[grupBaslangic, 1].Style.HorizontalAlignment = ExcelHorizontalAlignment.Center;
+                        ws.Cells[grupBaslangic, 1].Style.VerticalAlignment = ExcelVerticalAlignment.Center;
+                        ws.Cells[grupBaslangic, 1].Style.Font.Bold = true;
+                        ws.Cells[grupBaslangic, 1].Style.Fill.PatternType = ExcelFillStyle.Solid;
+                        ws.Cells[grupBaslangic, 1].Style.Fill.BackgroundColor.SetColor(Color.LightYellow);
+                    }
+
+                    // === SÜTUN GENİŞLİKLERİ ===
+                    ws.Column(1).Width = 12;  // Tarih
+                    ws.Column(2).Width = 12;  // Sınav Saati
+                    ws.Column(3).Width = 40;  // Ders Adı
+                    ws.Column(4).Width = 30;  // Öğretim Elemanı
+                    ws.Column(5).Width = 25;  // Derslik
+
+                    // Tüm tabloya dış kenarlık
+                    ws.Cells[2, 1, currentRow - 1, 5]
+                        .Style.Border.BorderAround(ExcelBorderStyle.Medium, Color.Black);
+
+                    // Dosyayı kaydet
+                    FileInfo fi = new FileInfo(saveDialog.FileName);
+                    package.SaveAs(fi);
+
+                    MessageBox.Show("Excel dosyası başarıyla oluşturuldu!", "Başarılı", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                }
+            }
         }
+
+        // Yardımcı sınıf
+        private class ExcelSatir
+        {
+            public DateTime Tarih { get; set; }
+            public string Saat { get; set; }
+            public string DersAdi { get; set; }
+            public string OgretimElemani { get; set; }
+            public string Derslik { get; set; }
+        }
+
+        // Derslik bilgisinden parantez içindeki detayları temizle
+        private string TemizleDerslikBilgisi(string derslikBilgisi)
+        {
+            if (string.IsNullOrWhiteSpace(derslikBilgisi) || derslikBilgisi == "-")
+                return derslikBilgisi;
+
+            // "3001 (42/42), 3002 (16/42)" -> "3001-3002"
+            var derslikler = derslikBilgisi
+                .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
+                .Select(d => d.Trim())
+                .Select(d => {
+                    int parantezIndex = d.IndexOf('(');
+                    return parantezIndex > 0 ? d.Substring(0, parantezIndex).Trim() : d;
+                })
+                .Where(d => !string.IsNullOrWhiteSpace(d))
+                .ToList();
+
+            return string.Join("-", derslikler);
+        }
+
+
 
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
         }
 
-        // Yardımcı sınıflar
         private class DerslikAtamaResult
         {
             public int OgrenciSayisi { get; set; }

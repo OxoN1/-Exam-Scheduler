@@ -59,7 +59,7 @@
             textBox2.Name = "textBox2";
             textBox2.Size = new Size(194, 31);
             textBox2.TabIndex = 3;
-            textBox2.Text = "0";
+            textBox2.Text = "15";
             textBox2.TextChanged += textBox2_TextChanged;
             // 
             // label2
@@ -115,7 +115,7 @@
             textBox3.Name = "textBox3";
             textBox3.Size = new Size(194, 31);
             textBox3.TabIndex = 10;
-            textBox3.Text = "60";
+            textBox3.Text = "75";
             textBox3.TextChanged += textBox3_TextChanged;
             // 
             // label4

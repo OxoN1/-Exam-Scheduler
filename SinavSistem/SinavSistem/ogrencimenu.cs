@@ -36,6 +36,9 @@ namespace SinavSistem
             {
                 listBox1.Items.Add("Hiç öğrenci bulunamadı.");
             }
+
+			// Başlıkta toplam satır sayısını göster
+			this.Text = $"Öğrenci Menüsü - Toplam: {listBox1.Items.Count}";
         }
 
         private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
