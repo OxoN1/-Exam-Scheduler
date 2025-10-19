@@ -42,7 +42,7 @@ namespace SinavSistem
             this.Text = $"Öğrenci Menüsü - Toplam: {listBox1.Items.Count}";
         }
 
-        private string connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=freddyk123;";
+        private string connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=12345;";
 
         private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
         {

@@ -16,7 +16,7 @@ namespace SinavSistem
         private List<Ogrenci> _ogrenciler;
         private List<Ders> _dersler;
         private string _bolum;
-        private string connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=freddyk123;";
+        private string connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=12345;";
         public string _baslangic { get; set; }
         public string _bekleme { get; set; }
         public string _bitis { get; set; }

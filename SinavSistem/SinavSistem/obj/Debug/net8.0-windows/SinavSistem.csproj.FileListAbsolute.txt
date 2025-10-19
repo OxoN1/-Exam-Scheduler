@@ -139,3 +139,4 @@ C:\Users\Yuars\SinavSistemi\SinavSistem\SinavSistem\obj\Debug\net8.0-windows\Sin
 C:\Users\Toprak\Documents\GitHub\Yeni klasör\SinavSistemi\SinavSistem\SinavSistem\obj\Debug\net8.0-windows\SinavSistem.dersmenu.resources
 C:\Users\Toprak\Documents\GitHub\Yeni klasör\SinavSistemi\SinavSistem\SinavSistem\obj\Debug\net8.0-windows\SinavSistem.ogrencimenu.resources
 C:\Users\Toprak\Documents\GitHub\Yeni klasör\SinavSistemi\SinavSistem\SinavSistem\obj\Debug\net8.0-windows\SinavSistem.FormDerslikDuzenle.resources
+C:\Users\Yuars\SinavSistemi\SinavSistem\SinavSistem\obj\Debug\net8.0-windows\SinavSistem.FormDerslikDuzenle.resources
