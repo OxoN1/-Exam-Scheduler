@@ -36,53 +36,60 @@
             button1 = new Button();
             comboBox1 = new ComboBox();
             listBox1 = new ListBox();
+            button2 = new Button();
             SuspendLayout();
             // 
             // textBox2
             // 
-            textBox2.Location = new Point(247, 263);
+            textBox2.Location = new Point(198, 200);
+            textBox2.Margin = new Padding(2);
             textBox2.Name = "textBox2";
             textBox2.PlaceholderText = "Derslik Kodu";
-            textBox2.Size = new Size(325, 31);
+            textBox2.Size = new Size(261, 26);
             textBox2.TabIndex = 1;
             // 
             // textBox3
             // 
-            textBox3.Location = new Point(247, 308);
+            textBox3.Location = new Point(198, 234);
+            textBox3.Margin = new Padding(2);
             textBox3.Name = "textBox3";
             textBox3.PlaceholderText = "Derslik Adı";
-            textBox3.Size = new Size(325, 31);
+            textBox3.Size = new Size(261, 26);
             textBox3.TabIndex = 2;
             // 
             // textBox4
             // 
-            textBox4.Location = new Point(247, 353);
+            textBox4.Location = new Point(198, 324);
+            textBox4.Margin = new Padding(2);
             textBox4.Name = "textBox4";
-            textBox4.PlaceholderText = "Derslik Kapasitesi";
-            textBox4.Size = new Size(325, 31);
+            textBox4.PlaceholderText = "Sıra yapısı";
+            textBox4.Size = new Size(261, 26);
             textBox4.TabIndex = 3;
             // 
             // textBox5
             // 
-            textBox5.Location = new Point(247, 398);
+            textBox5.Location = new Point(198, 264);
+            textBox5.Margin = new Padding(2);
             textBox5.Name = "textBox5";
             textBox5.PlaceholderText = "Enine Sıra Sayısı";
-            textBox5.Size = new Size(325, 31);
+            textBox5.Size = new Size(261, 26);
             textBox5.TabIndex = 4;
             // 
             // textBox6
             // 
-            textBox6.Location = new Point(247, 443);
+            textBox6.Location = new Point(198, 294);
+            textBox6.Margin = new Padding(2);
             textBox6.Name = "textBox6";
             textBox6.PlaceholderText = "Boyuna Sıra Sayısı";
-            textBox6.Size = new Size(325, 31);
+            textBox6.Size = new Size(261, 26);
             textBox6.TabIndex = 5;
             // 
             // button1
             // 
-            button1.Location = new Point(461, 489);
+            button1.Location = new Point(370, 370);
+            button1.Margin = new Padding(2);
             button1.Name = "button1";
-            button1.Size = new Size(111, 42);
+            button1.Size = new Size(89, 32);
             button1.TabIndex = 7;
             button1.Text = "Kaydet";
             button1.UseVisualStyleBackColor = true;
@@ -91,27 +98,37 @@
             // comboBox1
             // 
             comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(247, 217);
-            comboBox1.Margin = new Padding(4, 5, 4, 5);
+            comboBox1.Location = new Point(198, 165);
+            comboBox1.Margin = new Padding(3, 4, 3, 4);
             comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(323, 33);
+            comboBox1.Size = new Size(259, 27);
             comboBox1.TabIndex = 8;
             // 
             // listBox1
             // 
             listBox1.FormattingEnabled = true;
-            listBox1.ItemHeight = 25;
-            listBox1.Location = new Point(620, 25);
-            listBox1.Margin = new Padding(4, 5, 4, 5);
+            listBox1.Location = new Point(496, 19);
+            listBox1.Margin = new Padding(3, 4, 3, 4);
             listBox1.Name = "listBox1";
-            listBox1.Size = new Size(795, 754);
+            listBox1.Size = new Size(637, 574);
             listBox1.TabIndex = 9;
+            // 
+            // button2
+            // 
+            button2.Location = new Point(370, 407);
+            button2.Name = "button2";
+            button2.Size = new Size(89, 32);
+            button2.TabIndex = 10;
+            button2.Text = "Düzenle";
+            button2.UseVisualStyleBackColor = true;
+            button2.Click += button2_Click;
             // 
             // DerslikEkle
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(8F, 19F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1434, 812);
+            ClientSize = new Size(1147, 617);
+            Controls.Add(button2);
             Controls.Add(listBox1);
             Controls.Add(comboBox1);
             Controls.Add(button1);
@@ -120,6 +137,7 @@
             Controls.Add(textBox4);
             Controls.Add(textBox3);
             Controls.Add(textBox2);
+            Margin = new Padding(2);
             Name = "DerslikEkle";
             Text = "DerslikEkle";
             Load += DerslikEkle_Load_1;
@@ -136,5 +154,6 @@
         private Button button1;
         private ComboBox comboBox1;
         private ListBox listBox1;
+        private Button button2;
     }
 }

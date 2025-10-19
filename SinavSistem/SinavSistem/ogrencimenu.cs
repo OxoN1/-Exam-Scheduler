@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Windows.Forms;
+using MySql.Data.MySqlClient;
 
 namespace SinavSistem
 {
@@ -37,22 +38,22 @@ namespace SinavSistem
                 listBox1.Items.Add("Hiç öğrenci bulunamadı.");
             }
 
-			// Başlıkta toplam satır sayısını göster
-			this.Text = $"Öğrenci Menüsü - Toplam: {listBox1.Items.Count}";
+            // Başlıkta toplam satır sayısını göster
+            this.Text = $"Öğrenci Menüsü - Toplam: {listBox1.Items.Count}";
         }
+
+        private string connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=freddyk123;";
 
         private void listBox1_SelectedIndexChanged(object sender, EventArgs e)
         {
             if (listBox1.SelectedIndex == -1)
                 return;
 
-            // Eğer liste boş uyarı metnini gösteriyorsa işlem yapma
             if (listBox1.SelectedItem.ToString().StartsWith("Hiç öğrenci"))
                 return;
 
             listBox2.Items.Clear();
 
-            // Seçilen öğrenci nesnesini bul
             var secilenOgrenci = _ogrenciler[listBox1.SelectedIndex];
 
             if (secilenOgrenci.AldigiDersler == null || secilenOgrenci.AldigiDersler.Count == 0)
@@ -61,11 +62,61 @@ namespace SinavSistem
                 return;
             }
 
-            // Öğrencinin aldığı dersleri listBox2’ye ekle
-            foreach (var ders in secilenOgrenci.AldigiDersler)
+            using (var conn = new MySqlConnection(connectionString))
             {
-                listBox2.Items.Add(ders);
+                conn.Open();
+
+                foreach (var kod in secilenOgrenci.AldigiDersler)
+                {
+                    // dersKod bir string mi yoksa Ders objesi mi kontrol et
+                    string query = "SELECT ad FROM dersler WHERE kod = @kod";
+                    using (var cmd = new MySqlCommand(query, conn))
+                    {
+                        cmd.Parameters.AddWithValue("@kod", kod);
+                        var dersAdi = cmd.ExecuteScalar() as string;
+                        if (!string.IsNullOrEmpty(dersAdi))
+                        {
+                            listBox2.Items.Add($"{kod} - {dersAdi}");
+                        }
+                        else
+                        {
+                            listBox2.Items.Add($"{kod} - İsim bulunamadı");
+                        }
+                    }
+                }
             }
+        }
+
+        private void AraOgrenci()
+        {
+            string arananNo = textBox1.Text.Trim();
+
+            listBox1.Items.Clear();
+
+            var bulunanlar = _ogrenciler
+                .Where(o => o.OgrenciNo.Contains(arananNo))
+                .ToList();
+
+            if (bulunanlar.Count == 0)
+            {
+                listBox1.Items.Add("Öğrenci bulunamadı.");
+            }
+            else
+            {
+                foreach (var ogrenci in bulunanlar)
+                {
+                    listBox1.Items.Add($"{ogrenci.AdSoyad} ({ogrenci.OgrenciNo})");
+                }
+            }
+
+   
+            this.Text = $"Öğrenci Menüsü - Toplam: {listBox1.Items.Count}";
+        }
+
+
+        private void button1_Click(object sender, EventArgs e)
+        {
+            AraOgrenci();
         }
     }
 }

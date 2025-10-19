@@ -83,7 +83,6 @@ C:\Users\Toprak\Documents\GitHub\Yeni klasör\SinavSistemi\SinavSistem\SinavSist
 C:\Users\Toprak\Documents\GitHub\Yeni klasör\SinavSistemi\SinavSistem\SinavSistem\obj\Debug\net8.0-windows\SinavSistem.csproj.AssemblyReference.cache
 C:\Users\Toprak\Documents\GitHub\Yeni klasör\SinavSistemi\SinavSistem\SinavSistem\obj\Debug\net8.0-windows\SinavSistem.DersDuzenleme.resources
 C:\Users\Toprak\Documents\GitHub\Yeni klasör\SinavSistemi\SinavSistem\SinavSistem\obj\Debug\net8.0-windows\SinavSistem.DerslikEkle.resources
-C:\Users\Toprak\Documents\GitHub\Yeni klasör\SinavSistemi\SinavSistem\SinavSistem\obj\Debug\net8.0-windows\SinavSistem.DersListesiYukle.resources
 C:\Users\Toprak\Documents\GitHub\Yeni klasör\SinavSistemi\SinavSistem\SinavSistem\obj\Debug\net8.0-windows\SinavSistem.DersListesiYukle2.resources
 C:\Users\Toprak\Documents\GitHub\Yeni klasör\SinavSistemi\SinavSistem\SinavSistem\obj\Debug\net8.0-windows\SinavSistem.Form1.resources
 C:\Users\Toprak\Documents\GitHub\Yeni klasör\SinavSistemi\SinavSistem\SinavSistem\obj\Debug\net8.0-windows\SinavSistem.Form2.resources
@@ -137,3 +136,6 @@ C:\Users\Yuars\SinavSistemi\SinavSistem\SinavSistem\bin\Debug\net8.0-windows\run
 C:\Users\Yuars\SinavSistemi\SinavSistem\SinavSistem\obj\Debug\net8.0-windows\SinavSistem.Form3.resources
 C:\Users\Yuars\SinavSistemi\SinavSistem\SinavSistem\obj\Debug\net8.0-windows\SinavSistem.dersmenu.resources
 C:\Users\Yuars\SinavSistemi\SinavSistem\SinavSistem\obj\Debug\net8.0-windows\SinavSistem.ogrencimenu.resources
+C:\Users\Toprak\Documents\GitHub\Yeni klasör\SinavSistemi\SinavSistem\SinavSistem\obj\Debug\net8.0-windows\SinavSistem.dersmenu.resources
+C:\Users\Toprak\Documents\GitHub\Yeni klasör\SinavSistemi\SinavSistem\SinavSistem\obj\Debug\net8.0-windows\SinavSistem.ogrencimenu.resources
+C:\Users\Toprak\Documents\GitHub\Yeni klasör\SinavSistemi\SinavSistem\SinavSistem\obj\Debug\net8.0-windows\SinavSistem.FormDerslikDuzenle.resources

@@ -17,7 +17,7 @@ namespace SinavSistem
     public partial class DerslikEkle : Form
     {
         private string _bolum;
-        string connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=12345;";
+        string connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=freddyk123;";
         public DerslikEkle(string bolum)
         {
             InitializeComponent();
@@ -85,17 +85,43 @@ namespace SinavSistem
             }
         }
 
+        private void button2_Click(object sender, EventArgs e)
+        {
+            if (listBox1.SelectedItem == null)
+            {
+                MessageBox.Show("Lütfen bir derslik seçin!");
+                return;
+            }
+
+            string seciliSatir = listBox1.SelectedItem.ToString();
+            string derslikKodu = null;
+            var parts = seciliSatir.Split(',');
+            foreach (var p in parts)
+            {
+                if (p.Contains("Kod:"))
+                {
+                    derslikKodu = p.Replace("Kod:", "").Trim();
+                    break;
+                }
+            }
+
+            FormDerslikDuzenle duzenleForm = new FormDerslikDuzenle(derslikKodu , _bolum);
+            duzenleForm.ShowDialog();
+
+            GuncelleDerslikListesi();
+        }
+
 
         private void button1_Click(object sender, EventArgs e)
         {
             string bolum = comboBox1.SelectedItem.ToString();
             string derslikkodu = textBox2.Text.Trim();
             string derslikadi = textBox3.Text.Trim();
-            string kapasite = textBox4.Text.Trim();
+            string sirayapisi = textBox4.Text.Trim();
             string enine = textBox5.Text.Trim();
             string boyuna = textBox6.Text.Trim();
 
-            if (derslikkodu == "" || derslikadi == "" || kapasite == "" || enine == "" || boyuna == "")
+            if (derslikkodu == "" || derslikadi == "" || sirayapisi == "" || enine == "" || boyuna == "")
             {
                 MessageBox.Show("Lütfen tüm alanları doldurun!");
                 return;
@@ -107,16 +133,23 @@ namespace SinavSistem
                 {
                     conn.Open();
 
-                    string query = "INSERT INTO derslik (bolum_adi, derslik_kodu, derslik_adi, derslik_kapasitesi, enine_sira, boyuna_sira)VALUES (@bolum_adi, @derslik_kodu, @derslik_adi, @derslik_kapasitesi, @enine_sira, @boyuna_sira)";
+                    string query = "INSERT INTO derslik (bolum_adi, derslik_kodu, derslik_adi, derslik_kapasitesi, enine_sira, boyuna_sira ,sira_yapisi)VALUES (@bolum_adi, @derslik_kodu, @derslik_adi, @derslik_kapasitesi, @enine_sira, @boyuna_sira,@sira_yapisi)";
+
+                    int enineInt = int.TryParse(enine, out int a) ? a : 0;
+                    int boyunaInt = int.TryParse(boyuna, out int b) ? b : 0;
+                    int sirayapisiInt = int.TryParse(sirayapisi, out int s) ? s : 0;
+
+                    int kapasite = (int)(enineInt * boyunaInt * Math.Ceiling(sirayapisiInt / 2.0));
 
                     using (MySqlCommand cmd = new MySqlCommand(query, conn))
                     {
                         cmd.Parameters.AddWithValue("@bolum_adi", bolum);
                         cmd.Parameters.AddWithValue("@derslik_kodu", derslikkodu);
                         cmd.Parameters.AddWithValue("@derslik_adi", derslikadi);
-                        cmd.Parameters.AddWithValue("@derslik_kapasitesi", Convert.ToInt32(kapasite));
+                        cmd.Parameters.AddWithValue("@derslik_kapasitesi", kapasite);
                         cmd.Parameters.AddWithValue("@enine_sira", Convert.ToInt32(enine));
                         cmd.Parameters.AddWithValue("@boyuna_sira", Convert.ToInt32(boyuna));
+                        cmd.Parameters.AddWithValue("@sira_yapisi", Convert.ToInt32(sirayapisi));
 
                         int rowsAffected = cmd.ExecuteNonQuery();
 

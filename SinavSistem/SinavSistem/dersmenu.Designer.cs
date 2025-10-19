@@ -28,24 +28,37 @@
         /// </summary>
         private void InitializeComponent()
         {
+            listBox2 = new ListBox();
             listBox1 = new ListBox();
             SuspendLayout();
+            // 
+            // listBox2
+            // 
+            listBox2.FormattingEnabled = true;
+            listBox2.Location = new Point(631, 56);
+            listBox2.Margin = new Padding(2);
+            listBox2.Name = "listBox2";
+            listBox2.Size = new Size(390, 403);
+            listBox2.TabIndex = 3;
             // 
             // listBox1
             // 
             listBox1.FormattingEnabled = true;
-            listBox1.ItemHeight = 25;
-            listBox1.Location = new Point(12, 12);
+            listBox1.Location = new Point(62, 56);
+            listBox1.Margin = new Padding(2);
             listBox1.Name = "listBox1";
-            listBox1.Size = new Size(984, 629);
-            listBox1.TabIndex = 0;
+            listBox1.Size = new Size(508, 403);
+            listBox1.TabIndex = 2;
+            listBox1.SelectedIndexChanged += listBox1_SelectedIndexChanged;
             // 
             // dersmenu
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(8F, 19F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1008, 667);
+            ClientSize = new Size(1110, 479);
+            Controls.Add(listBox2);
             Controls.Add(listBox1);
+            Margin = new Padding(2);
             Name = "dersmenu";
             Text = "dersmenu";
             Load += dersmenu_Load;
@@ -54,6 +67,7 @@
 
         #endregion
 
+        private ListBox listBox2;
         private ListBox listBox1;
     }
 }
