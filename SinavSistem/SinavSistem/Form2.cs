@@ -160,9 +160,12 @@ namespace SinavSistem
         private void VeritabaninaKaydetOgrenciler()
         {
             string seciliBolum = GetSeciliBolum();
+            List<string> eklenemeyenOgrenciler = new List<string>();
+
             using (var conn = new MySqlConnection(connectionString))
             {
                 conn.Open();
+                // Sadece seçili bölümdeki öğrenciler silinir
                 using (var cmdDelete = new MySqlCommand("DELETE FROM ogrenciler WHERE bolum = @bolum", conn))
                 {
                     cmdDelete.Parameters.AddWithValue("@bolum", seciliBolum);
@@ -170,10 +173,25 @@ namespace SinavSistem
                 }
                 foreach (var ogr in ogrenciler)
                 {
+                    // Aynı öğrenci başka bir bölümde var mı kontrol et
+                    string checkQuery = @"SELECT COUNT(*) FROM ogrenciler WHERE ogrenciNo = @ogrenciNo AND bolum <> @bolum";
+                    using (var checkCmd = new MySqlCommand(checkQuery, conn))
+                    {
+                        checkCmd.Parameters.AddWithValue("@ogrenciNo", ogr.OgrenciNo);
+                        checkCmd.Parameters.AddWithValue("@bolum", seciliBolum);
+                        long count = (long)checkCmd.ExecuteScalar();
+                        if (count > 0)
+                        {
+                            eklenemeyenOgrenciler.Add(ogr.OgrenciNo);
+                            continue; // Başka bölümde varsa ekleme
+                        }
+                    }
+
                     foreach (var dersKod in ogr.AldigiDersler)
                     {
                         string insertQuery = @"
-                    INSERT INTO ogrenciler (ogrenciNo, adSoyad, sinif, ders, bolum)VALUES (@ogrenciNo, @adSoyad, @sinif, @ders, @bolum)";
+                    INSERT INTO ogrenciler (ogrenciNo, adSoyad, sinif, ders, bolum)
+                    VALUES (@ogrenciNo, @adSoyad, @sinif, @ders, @bolum)";
                         using (var cmd = new MySqlCommand(insertQuery, conn))
                         {
                             cmd.Parameters.AddWithValue("@ogrenciNo", ogr.OgrenciNo);
@@ -185,6 +203,17 @@ namespace SinavSistem
                         }
                     }
                 }
+            }
+
+            if (eklenemeyenOgrenciler.Count > 0)
+            {
+                MessageBox.Show(
+                    "Aşağıdaki öğrenci numaraları başka bir bölümde kayıtlı olduğu için eklenmedi:\n" +
+                    string.Join(", ", eklenemeyenOgrenciler),
+                    "Uyarı",
+                    MessageBoxButtons.OK,
+                    MessageBoxIcon.Warning
+                );
             }
         }
 

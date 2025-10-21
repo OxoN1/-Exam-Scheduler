@@ -123,7 +123,7 @@ namespace SinavSistem
                     {
                         cmd.Parameters.AddWithValue("@kod", kod);
                         var dersAdi = cmd.ExecuteScalar() as string;
-                        string satir = $"{kod}\t{secilenOgrenci.Bolum}";
+                        string satir = $"{kod}";
                         if (!string.IsNullOrEmpty(dersAdi))
                         {
                             satir += $"\t{dersAdi}";

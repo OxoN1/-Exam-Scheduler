@@ -113,21 +113,16 @@ namespace SinavSistem
 
             // Seçilen kodu bul
             string secilenKod = _listBox1IndexToKod[listBox1.SelectedIndex];
-            // O koda ait tüm bölümleri bul
-            var bolumler = _kodToBolumler[secilenKod];
 
             using (var conn = new MySqlConnection(connectionString))
             {
                 conn.Open();
 
-                // Bölümleri parametre olarak ekle
-                string bolumParams = string.Join(",", bolumler.Select((b, i) => $"@bolum{i}"));
-                string query = $"SELECT ogrenciNo, adSoyad, bolum FROM ogrenciler WHERE FIND_IN_SET(@kod, ders) AND bolum IN ({bolumParams})";
+                // Sadece ders koduna göre filtrele
+                string query = "SELECT ogrenciNo, adSoyad, bolum FROM ogrenciler WHERE FIND_IN_SET(@kod, ders)";
                 using (var cmd = new MySqlCommand(query, conn))
                 {
                     cmd.Parameters.AddWithValue("@kod", secilenKod);
-                    for (int i = 0; i < bolumler.Count; i++)
-                        cmd.Parameters.AddWithValue($"@bolum{i}", bolumler[i]);
 
                     using (var reader = cmd.ExecuteReader())
                     {
