@@ -42,8 +42,7 @@
               "RelativeToolTip": "SinavSistem\\DersListesiYukle2.cs",
               "ViewState": "AgIAABgAAAAAAAAAAAAcwC0AAAA5AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-21T07:36:30.273Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-21T07:36:30.273Z"
             },
             {
               "$type": "Document",
@@ -55,8 +54,7 @@
               "RelativeToolTip": "SinavSistem\\dersmenu.cs",
               "ViewState": "AgIAAGcAAAAAAAAAAAAQwHIAAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-21T07:13:35.205Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-10-21T07:13:35.205Z"
             },
             {
               "$type": "Document",
@@ -64,8 +62,8 @@
               "Title": "ogrencimenu.cs",
               "DocumentMoniker": "C:\\Users\\Toprak\\Documents\\GitHub\\Yeni klas\u00F6r\\SinavSistemi\\SinavSistem\\SinavSistem\\ogrencimenu.cs",
               "RelativeDocumentMoniker": "SinavSistem\\ogrencimenu.cs",
-              "ToolTip": "C:\\Users\\Toprak\\Documents\\GitHub\\Yeni klas\u00F6r\\SinavSistemi\\SinavSistem\\SinavSistem\\ogrencimenu.cs*",
-              "RelativeToolTip": "SinavSistem\\ogrencimenu.cs*",
+              "ToolTip": "C:\\Users\\Toprak\\Documents\\GitHub\\Yeni klas\u00F6r\\SinavSistemi\\SinavSistem\\SinavSistem\\ogrencimenu.cs",
+              "RelativeToolTip": "SinavSistem\\ogrencimenu.cs",
               "ViewState": "AgIAAGYAAAAAAAAAAAAAAH0AAAAwAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-10-21T07:02:23.013Z",
@@ -93,8 +91,7 @@
               "ToolTip": "C:\\Users\\Toprak\\Documents\\GitHub\\Yeni klas\u00F6r\\SinavSistemi\\SinavSistem\\SinavSistem\\Form2.cs [Tasar\u0131m]",
               "RelativeToolTip": "SinavSistem\\Form2.cs [Tasar\u0131m]",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-19T16:32:48.346Z",
-              "EditorCaption": " [Tasar\u0131m]"
+              "WhenOpened": "2025-10-19T16:32:48.346Z"
             }
           ]
         }
