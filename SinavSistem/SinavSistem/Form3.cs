@@ -16,7 +16,7 @@ namespace SinavSistem
 {
     public partial class Form3 : Form
     {
-        string connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=12345;";
+        string connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=freddyk123;";
         public Form3()
         {
             InitializeComponent();

@@ -37,13 +37,13 @@ namespace SinavSistem
 
         private void button2_Click(object sender, EventArgs e)
         {
-            ogrencimenu ogrencimenuForm = new ogrencimenu(_dersler,_ogrenciler,_bolum);
+            ogrencimenu ogrencimenuForm = new ogrencimenu(_bolum);
             ogrencimenuForm.Show();
         }
         
         private void button1_Click(object sender, EventArgs e)
         {
-            dersmenu dersmenuForm = new dersmenu(_dersler,_bolum);
+            dersmenu dersmenuForm = new dersmenu(_bolum);
             dersmenuForm.Show();
         }
     }

@@ -14,7 +14,7 @@ namespace SinavSistem
         private string _bolum;
         private List<Ders> dersler = new List<Ders>();
         private List<Ogrenci> ogrenciler = new List<Ogrenci>();
-        private string connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=12345;";
+        private string connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=freddyk123;";
 
         public Form2(string bolum)
         {
@@ -86,7 +86,8 @@ namespace SinavSistem
                             Sinif = aktifSinif,
                             Kod = colA,
                             Ad = colB,
-                            OgretimElemani = colC
+                            OgretimElemani = colC,
+                            Bolum = _bolum
                         });
                     }
                 }
@@ -99,28 +100,57 @@ namespace SinavSistem
         {
             button4.Visible = _bolum.ToLower() == "admin";
 
-            // 🔽 Form açıldığında veritabanından listeyi geri yükle
+            // Sadece admin ise combobox göster ve doldur
+            if (_bolum.ToLower() == "admin")
+            {
+                comboBox1.Visible = true;
+                comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
+                comboBox1.Items.Clear();
+                comboBox1.Items.Add("Bilgisayar Müh.");
+                comboBox1.Items.Add("Yazılım Müh.");
+                comboBox1.Items.Add("Elektrik Müh.");
+                comboBox1.Items.Add("Elektronik Müh.");
+                comboBox1.Items.Add("İnşaat Müh.");
+                comboBox1.SelectedIndex = 0;
+            }
+            else
+            {
+                comboBox1.Visible = false;
+            }
+
             dersler = VeritabanindanDersleriGetir();
             ogrenciler = VeritabanindanOgrencileriGetir();
         }
 
+        // Seçili bölümü almak için yardımcı fonksiyon
+        private string GetSeciliBolum()
+        {
+            if (_bolum.ToLower() == "admin" && comboBox1.SelectedItem != null)
+                return comboBox1.SelectedItem.ToString();
+            return _bolum;
+        }
+
         private void VeritabaninaKaydetDersler()
         {
+            string seciliBolum = GetSeciliBolum();
             using (var conn = new MySqlConnection(connectionString))
             {
                 conn.Open();
-                using (var cmdDelete = new MySqlCommand("TRUNCATE TABLE dersler", conn))
+                using (var cmdDelete = new MySqlCommand("DELETE FROM dersler WHERE bolum = @bolum", conn))
+                {
+                    cmdDelete.Parameters.AddWithValue("@bolum", seciliBolum);
                     cmdDelete.ExecuteNonQuery();
-
+                }
                 foreach (var ders in dersler)
                 {
-                    string insertQuery = "INSERT INTO dersler (sinif, kod, ad, ogretimElemani) VALUES (@sinif, @kod, @ad, @ogretimElemani)";
+                    string insertQuery = "INSERT INTO dersler (sinif, kod, ad, ogretimElemani, bolum) VALUES (@sinif, @kod, @ad, @ogretimElemani, @bolum)";
                     using (var cmd = new MySqlCommand(insertQuery, conn))
                     {
                         cmd.Parameters.AddWithValue("@sinif", ders.Sinif);
                         cmd.Parameters.AddWithValue("@kod", ders.Kod);
                         cmd.Parameters.AddWithValue("@ad", ders.Ad);
                         cmd.Parameters.AddWithValue("@ogretimElemani", ders.OgretimElemani);
+                        cmd.Parameters.AddWithValue("@bolum", seciliBolum);
                         cmd.ExecuteNonQuery();
                     }
                 }
@@ -129,23 +159,28 @@ namespace SinavSistem
 
         private void VeritabaninaKaydetOgrenciler()
         {
+            string seciliBolum = GetSeciliBolum();
             using (var conn = new MySqlConnection(connectionString))
             {
                 conn.Open();
-                using (var cmdDelete = new MySqlCommand("TRUNCATE TABLE ogrenciler", conn))
+                using (var cmdDelete = new MySqlCommand("DELETE FROM ogrenciler WHERE bolum = @bolum", conn))
+                {
+                    cmdDelete.Parameters.AddWithValue("@bolum", seciliBolum);
                     cmdDelete.ExecuteNonQuery();
-
+                }
                 foreach (var ogr in ogrenciler)
                 {
                     foreach (var dersKod in ogr.AldigiDersler)
                     {
-                        string insertQuery = "INSERT INTO ogrenciler (ogrenciNo, adSoyad, sinif, ders) VALUES (@ogrenciNo, @adSoyad, @sinif, @ders)";
+                        string insertQuery = @"
+                    INSERT INTO ogrenciler (ogrenciNo, adSoyad, sinif, ders, bolum)VALUES (@ogrenciNo, @adSoyad, @sinif, @ders, @bolum)";
                         using (var cmd = new MySqlCommand(insertQuery, conn))
                         {
                             cmd.Parameters.AddWithValue("@ogrenciNo", ogr.OgrenciNo);
                             cmd.Parameters.AddWithValue("@adSoyad", ogr.AdSoyad);
                             cmd.Parameters.AddWithValue("@sinif", ogr.Sinif);
                             cmd.Parameters.AddWithValue("@ders", dersKod);
+                            cmd.Parameters.AddWithValue("@bolum", seciliBolum);
                             cmd.ExecuteNonQuery();
                         }
                     }
@@ -179,7 +214,6 @@ namespace SinavSistem
             return list;
         }
 
-        
         private List<Ogrenci> VeritabanindanOgrencileriGetir()
         {
             var list = new List<Ogrenci>();
@@ -261,7 +295,8 @@ namespace SinavSistem
                             {
                                 OgrenciNo = ogrNo,
                                 AdSoyad = adSoyad,
-                                Sinif = sinif
+                                Sinif = sinif,
+                                Bolum = GetSeciliBolum()
                             };
                             ogrenciler.Add(ogrenci);
                         }
@@ -292,6 +327,7 @@ namespace SinavSistem
         public string Kod { get; set; }
         public string Ad { get; set; }
         public string OgretimElemani { get; set; }
+        public string Bolum { get; set; }
         public bool? SinavVarMi { get; set; } = true;
         public int? SinavSuresi { get; set; }
         public DateTime? SinavZamani { get; set; }
@@ -314,6 +350,7 @@ namespace SinavSistem
         public string OgrenciNo { get; set; }
         public string AdSoyad { get; set; }
         public string Sinif { get; set; }
+        public string Bolum { get; set; }
         public List<string> AldigiDersler { get; set; } = new List<string>();
     }
 
