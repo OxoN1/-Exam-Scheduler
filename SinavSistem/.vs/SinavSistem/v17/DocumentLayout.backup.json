@@ -1,10 +1,18 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\Yuars\\SinavSistemi\\SinavSistem\\",
+  "WorkspaceRootPath": "C:\\Users\\Toprak\\Documents\\GitHub\\Yeni klas\u00F6r\\SinavSistemi\\SinavSistem\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{09E6BF99-F834-4283-8BFE-231B7BCAFC44}|SinavSistem\\SinavSistem.csproj|c:\\users\\yuars\\sinavsistemi\\sinavsistem\\sinavsistem\\programgoruntuleme.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{09E6BF99-F834-4283-8BFE-231B7BCAFC44}|SinavSistem\\SinavSistem.csproj|solutionrelative:sinavsistem\\programgoruntuleme.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+      "AbsoluteMoniker": "D:0:0:{09E6BF99-F834-4283-8BFE-231B7BCAFC44}|SinavSistem\\SinavSistem.csproj|c:\\users\\toprak\\documents\\github\\yeni klas\u00F6r\\sinavsistemi\\sinavsistem\\sinavsistem\\atananogrencilerform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09E6BF99-F834-4283-8BFE-231B7BCAFC44}|SinavSistem\\SinavSistem.csproj|solutionrelative:sinavsistem\\atananogrencilerform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09E6BF99-F834-4283-8BFE-231B7BCAFC44}|SinavSistem\\SinavSistem.csproj|c:\\users\\toprak\\documents\\github\\yeni klas\u00F6r\\sinavsistemi\\sinavsistem\\sinavsistem\\atananogrencilerform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
+      "RelativeMoniker": "D:0:0:{09E6BF99-F834-4283-8BFE-231B7BCAFC44}|SinavSistem\\SinavSistem.csproj|solutionrelative:sinavsistem\\atananogrencilerform.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{09E6BF99-F834-4283-8BFE-231B7BCAFC44}|SinavSistem\\SinavSistem.csproj|c:\\users\\toprak\\documents\\github\\yeni klas\u00F6r\\sinavsistemi\\sinavsistem\\sinavsistem\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{09E6BF99-F834-4283-8BFE-231B7BCAFC44}|SinavSistem\\SinavSistem.csproj|solutionrelative:sinavsistem\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -14,19 +22,45 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "ProgramGoruntuleme.cs [Tasar\u0131m]",
-              "DocumentMoniker": "C:\\Users\\Yuars\\SinavSistemi\\SinavSistem\\SinavSistem\\ProgramGoruntuleme.cs",
-              "RelativeDocumentMoniker": "SinavSistem\\ProgramGoruntuleme.cs",
-              "ToolTip": "C:\\Users\\Yuars\\SinavSistemi\\SinavSistem\\SinavSistem\\ProgramGoruntuleme.cs [Tasar\u0131m]",
-              "RelativeToolTip": "SinavSistem\\ProgramGoruntuleme.cs [Tasar\u0131m]",
+              "DocumentIndex": 2,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\Toprak\\Documents\\GitHub\\Yeni klas\u00F6r\\SinavSistemi\\SinavSistem\\SinavSistem\\Program.cs",
+              "RelativeDocumentMoniker": "SinavSistem\\Program.cs",
+              "ToolTip": "C:\\Users\\Toprak\\Documents\\GitHub\\Yeni klas\u00F6r\\SinavSistemi\\SinavSistem\\SinavSistem\\Program.cs",
+              "RelativeToolTip": "SinavSistem\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA0AAABEAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-22T12:51:04.596Z",
+              "WhenOpened": "2025-10-22T15:29:42.847Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AtananOgrencilerForm.cs [Tasar\u0131m]",
+              "DocumentMoniker": "C:\\Users\\Toprak\\Documents\\GitHub\\Yeni klas\u00F6r\\SinavSistemi\\SinavSistem\\SinavSistem\\AtananOgrencilerForm.cs",
+              "RelativeDocumentMoniker": "SinavSistem\\AtananOgrencilerForm.cs",
+              "ToolTip": "C:\\Users\\Toprak\\Documents\\GitHub\\Yeni klas\u00F6r\\SinavSistemi\\SinavSistem\\SinavSistem\\AtananOgrencilerForm.cs [Tasar\u0131m]*",
+              "RelativeToolTip": "SinavSistem\\AtananOgrencilerForm.cs [Tasar\u0131m]*",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-22T13:57:26.478Z",
               "EditorCaption": " [Tasar\u0131m]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "AtananOgrencilerForm.cs",
+              "DocumentMoniker": "C:\\Users\\Toprak\\Documents\\GitHub\\Yeni klas\u00F6r\\SinavSistemi\\SinavSistem\\SinavSistem\\AtananOgrencilerForm.cs",
+              "RelativeDocumentMoniker": "SinavSistem\\AtananOgrencilerForm.cs",
+              "ToolTip": "C:\\Users\\Toprak\\Documents\\GitHub\\Yeni klas\u00F6r\\SinavSistemi\\SinavSistem\\SinavSistem\\AtananOgrencilerForm.cs*",
+              "RelativeToolTip": "SinavSistem\\AtananOgrencilerForm.cs*",
+              "ViewState": "AgIAAC8CAAAAAAAAAAAiwKsBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-10-22T13:57:25.466Z",
+              "EditorCaption": ""
             }
           ]
         }

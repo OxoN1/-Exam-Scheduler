@@ -1,9 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Drawing;
+using System.IO;
 using System.Linq;
 using System.Windows.Forms;
-using OfficeOpenXml;
+using MySql.Data.MySqlClient;
+using PdfSharp.Drawing;
+using PdfSharp.Pdf;
 
 namespace SinavSistem
 {
@@ -13,6 +16,8 @@ namespace SinavSistem
 		private readonly Dictionary<string, List<string>> _perRoomStudentNumbers; // derslikKodu -> ogrNo listesi
 		private readonly List<Ogrenci> _tumOgrenciler;
 		private readonly Dictionary<string, Derslik> _derslikHarita; // derslikKodu -> Derslik
+		private readonly Dictionary<string, int> _derslikSiraYapisi; // derslikKodu -> sira_yapisi (bir sırada kaç kişi)
+		private readonly string _connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=freddyk123;";
 		private TabControl _tab;
 
 		public AtananOgrencilerForm(
@@ -25,10 +30,11 @@ namespace SinavSistem
 			_perRoomStudentNumbers = perRoomStudentNumbers ?? new Dictionary<string, List<string>>();
 			_tumOgrenciler = tumOgrenciler ?? new List<Ogrenci>();
 			_derslikHarita = derslikHarita ?? new Dictionary<string, Derslik>(StringComparer.OrdinalIgnoreCase);
+			_derslikSiraYapisi = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
 
 			Text = $"{_ders.Kod} - {_ders.Ad} | Atanan Öğrenciler";
 			StartPosition = FormStartPosition.CenterParent;
-			Size = new Size(700, 500);
+			Size = new Size(1000, 800);
 
 			InitializeUI();
 		}
@@ -43,7 +49,7 @@ namespace SinavSistem
 
 			var exportButton = new Button
 			{
-				Text = "Excel indir",
+				Text = "PDF indir",
 				Dock = DockStyle.Bottom,
 				Height = 36
 			};
@@ -73,158 +79,218 @@ namespace SinavSistem
 				var derslikKodu = kv.Key;
 				var ogrenciNolari = kv.Value ?? new List<string>();
 
+				// Eğer haritada yoksa veritabanından dene
+				TryEnsureDerslikFromDb(derslikKodu);
+
 				var page = new TabPage($"{derslikKodu} ({ogrenciNolari.Count})");
 
 				// Oturma düzeni paneli
-				var panel = new Panel { Dock = DockStyle.Fill, AutoScroll = true, BackColor = Color.White };
-				page.Controls.Add(panel);
+				var container = new Panel { Dock = DockStyle.Fill, AutoScroll = true, BackColor = Color.White };
+				page.Controls.Add(container);
 
 				// Derslik boyutlarını al (öncelik: KapasiteEn/KapasiteBoy)
-				int kolon = 0;
-				int satir = 0;
+				int enineSira = 0; // kaç "bench" yatayda
+				int boyunaSira = 0; // kaç sıra (ön-arka)
+				int siraYapisi = 1; // bir sırada kaç kişi (bench başına koltuk sayısı)
+				int kapasite = 0;
+
 				if (_derslikHarita.TryGetValue(derslikKodu, out var derslik))
 				{
-					kolon = Math.Max(0, derslik.KapasiteEn);
-					satir = Math.Max(0, derslik.KapasiteBoy);
+					enineSira = Math.Max(0, derslik.KapasiteEn);
+					boyunaSira = Math.Max(0, derslik.KapasiteBoy);
+					kapasite = Math.Max(0, derslik.Kapasite);
 				}
+				if (_derslikSiraYapisi.TryGetValue(derslikKodu, out var sy))
+					siraYapisi = Math.Max(1, sy);
 
-				// Eğer En/Boy verisi gelmemişse (0), Kapasite'ye göre en yakın ızgara tahmini yap
-				if (kolon <= 0 || satir <= 0)
+				// Eğer enine/boyuna verilmemişse kapasite ve sira_yapisi'na göre tahmin yap
+				int benchesCount = Math.Max(1, enineSira);
+				int rowsCount = Math.Max(1, boyunaSira);
+				if (enineSira <= 0 || boyunaSira <= 0)
 				{
-					int kapasite = (_derslikHarita.TryGetValue(derslikKodu, out var d2) ? Math.Max(0, d2.Kapasite) : 0);
 					if (kapasite > 0)
 					{
-						int c = (int)Math.Ceiling(Math.Sqrt(kapasite));
-						int r = (int)Math.Ceiling((double)kapasite / c);
-						kolon = (kolon <= 0 ? c : kolon);
-						satir = (satir <= 0 ? r : satir);
+						int benchesPerRow = (int)Math.Ceiling(Math.Sqrt((double)kapasite / Math.Max(1, siraYapisi)));
+						benchesCount = Math.Max(1, benchesPerRow);
+						int totalCols = benchesCount * Math.Max(1, siraYapisi);
+						rowsCount = (int)Math.Ceiling((double)kapasite / totalCols);
 					}
 					else
 					{
-						// Son çare, küçük bir ızgara
-						kolon = (kolon <= 0 ? 5 : kolon);
-						satir = (satir <= 0 ? 10 : satir);
+						benchesCount = Math.Max(3, enineSira == 0 ? 3 : enineSira);
+						rowsCount = Math.Max(5, boyunaSira == 0 ? 5 : boyunaSira);
 					}
 				}
 
-				int toplamKoltuk = Math.Max(1, kolon * satir);
+				int seatsPerBench = Math.Max(1, siraYapisi);
+				int totalColsLogical = benchesCount * seatsPerBench;
+				int toplamKoltuk = Math.Max(1, totalColsLogical * rowsCount);
+
 				var ogrNoList = ogrenciNolari.ToList();
-				// Kopyayı azaltmak için karıştır: satır/sütunda ardışık numaralar olmasın diye
 				ShuffleDeterministic(ogrNoList, derslikKodu);
 
-				// Her koltukta kaç öğrenci olmalı?
-				// Dersliğin toplam kapasitesi sıra sayısından büyükse 2'li oturma (sağ/sol), aksi halde tekli
-				int derslikToplamKapasite = (derslik != null ? Math.Max(0, derslik.Kapasite) : 0);
-				int perSeatSlots = (derslikToplamKapasite > toplamKoltuk) ? 2 : 1;
-				perSeatSlots = Math.Min(2, Math.Max(1, perSeatSlots));
-
-				// Parite öncelikli dağıtım: tek satırda tek sütun, çift satırda çift sütun önce
-				var seatOrder = new List<(int r, int c)>(toplamKoltuk);
-				// 1. geçiş: (r%2)==(c%2)
-				for (int r = 0; r < satir; r++)
+				// Tüm dolu olacak pozisyonların listesi (row, bench, pos)
+				var targetPositions = new List<(int row, int bench, int pos)>();
+				var benchPositionsCache = new Dictionary<int, List<int>>();
+				for (int b = 0; b < benchesCount; b++)
 				{
-					for (int c = 0; c < kolon; c++)
-					{
-						if ((r % 2) == (c % 2)) seatOrder.Add((r, c));
-					}
+					benchPositionsCache[b] = GetPositionsForBench(seatsPerBench);
 				}
-				// 2. geçiş: kalan koltuklar
-				for (int r = 0; r < satir; r++)
+				for (int r = 0; r < rowsCount; r++)
 				{
-					for (int c = 0; c < kolon; c++)
+					for (int b = 0; b < benchesCount; b++)
 					{
-						if (!seatOrder.Contains((r, c))) seatOrder.Add((r, c));
+						foreach (var p in benchPositionsCache[b])
+							targetPositions.Add((r, b, p));
 					}
 				}
 
-				var leftAssign = new Dictionary<(int r, int c), string>();
-				var rightAssign = new Dictionary<(int r, int c), string>();
-
-				int idx = 0;
-				foreach (var seat in seatOrder)
+				// Öğrencileri targetPositions sırasına göre ata (deterministik karışık liste kullanılıyor)
+				var assign = new Dictionary<(int row, int bench, int pos), string>();
+				int index = 0;
+				foreach (var pos in targetPositions)
 				{
-					if (idx >= ogrNoList.Count) break;
-					leftAssign[seat] = ogrNoList[idx++];
-				}
-				if (perSeatSlots > 1 && idx < ogrNoList.Count)
-				{
-					foreach (var seat in seatOrder)
-					{
-						if (idx >= ogrNoList.Count) break;
-						rightAssign[seat] = ogrNoList[idx++];
-					}
+					if (index >= ogrNoList.Count) break;
+					assign[pos] = ogrNoList[index++];
 				}
 
-				// Görsel ölçüler (biraz daha büyüt)
-				int seatWidth = 200;
-				int seatHeight = 125;
-				int padding = 16;
-				int innerPadding = 8;
+				// Görsel: büyük masa paneli (ekranda gösterme)
+				int seatSize = 140;
+				int seatGap = 20;
+				int benchGapExtra = 60;
 
-				for (int r = 0; r < satir; r++)
+				int totalVisualCols = benchesCount * seatsPerBench + (benchesCount - 1);
+				int visualWidth = totalVisualCols * seatSize + (totalVisualCols + 1) * seatGap + (benchesCount - 1) * (benchGapExtra - seatGap);
+				int visualHeight = rowsCount * seatSize + (rowsCount + 1) * seatGap;
+
+				var tablePanel = new Panel
 				{
-					for (int c = 0; c < kolon; c++)
+					Width = Math.Max(visualWidth, 1100),
+					Height = Math.Max(visualHeight, 700),
+					Left = 20,
+					Top = 20,
+					BackColor = Color.FromArgb(235, 236, 240),
+					BorderStyle = BorderStyle.FixedSingle,
+					AutoScroll = false
+				};
+
+				tablePanel.Left = Math.Max(20, (container.ClientSize.Width - tablePanel.Width) / 2);
+				container.Controls.Add(tablePanel);
+
+				for (int r = 0; r < rowsCount; r++)
+				{
+					for (int b = 0; b < benchesCount; b++)
 					{
-						int thisSeatCount = perSeatSlots;
-
-						var seat = new Panel
+						int benchVisualColStart = b * (seatsPerBench + 1);
+						for (int p = 0; p < seatsPerBench; p++)
 						{
-							BorderStyle = BorderStyle.FixedSingle,
-							BackColor = Color.FromArgb(248, 250, 252),
-							Width = seatWidth,
-							Height = seatHeight,
-							Left = padding + c * (seatWidth + padding),
-							Top = padding + r * (seatHeight + padding)
-						};
+							int visualColIndex = benchVisualColStart + p;
+							int x = seatGap + visualColIndex * (seatSize + seatGap) + b * (benchGapExtra - seatGap);
+							int y = seatGap + r * (seatSize + seatGap);
 
-						// Koltuk başlığı (sıra-sütun)
-						var header = new Label
-						{
-							Text = $"{r + 1}-{c + 1}",
-							AutoSize = false,
-							Font = new Font(FontFamily.GenericSansSerif, 8, FontStyle.Bold),
-							Dock = DockStyle.Top,
-							Height = 16,
-							TextAlign = ContentAlignment.MiddleCenter
-						};
-						seat.Controls.Add(header);
-
-						// Öğrenci bölmeleri
-						if (thisSeatCount <= 1)
-						{
-							if (leftAssign.TryGetValue((r, c), out var ogrNo))
+							var seatBox = new Panel
 							{
-								var label = CreateStudentLabel(ogrNo);
-								label.Dock = DockStyle.Fill;
-								seat.Controls.Add(label);
+								Width = seatSize,
+								Height = seatSize,
+								Left = x,
+								Top = y,
+								BackColor = Color.White,
+								BorderStyle = BorderStyle.FixedSingle,
+							};
+
+							var head = new Label
+							{
+								AutoSize = false,
+								Height = 24,
+								Dock = DockStyle.Top,
+								TextAlign = ContentAlignment.MiddleCenter,
+								Font = new Font(FontFamily.GenericSansSerif, 11, FontStyle.Bold),
+								Text = $"{r + 1}-{b + 1}.{p + 1}"
+							};
+							seatBox.Controls.Add(head);
+
+							if (assign.TryGetValue((r, b, p), out var ogrNo))
+							{
+								var lbl = new Label
+								{
+									AutoSize = false,
+									Dock = DockStyle.Fill,
+									TextAlign = ContentAlignment.MiddleCenter,
+									Font = new Font(FontFamily.GenericSansSerif, 12),
+									Text = _tumOgrenciler.FirstOrDefault(o => string.Equals(o.OgrenciNo, ogrNo, StringComparison.OrdinalIgnoreCase)) is var o && o != null ? $"{o.AdSoyad}\n{ogrNo}" : ogrNo
+								};
+								seatBox.Controls.Add(lbl);
 							}
+							else
+							{
+								var lbl = new Label
+								{
+									AutoSize = false,
+									Dock = DockStyle.Fill,
+									TextAlign = ContentAlignment.MiddleCenter,
+									Text = "",
+									ForeColor = Color.Gray
+								};
+								seatBox.Controls.Add(lbl);
+							}
+
+							tablePanel.Controls.Add(seatBox);
 						}
-						else
-						{
-							var leftPanel = new Panel { Dock = DockStyle.Left, Width = (seatWidth - innerPadding) / 2 };
-							var rightPanel = new Panel { Dock = DockStyle.Fill };
-							seat.Controls.Add(rightPanel);
-							seat.Controls.Add(leftPanel);
-
-							if (leftAssign.TryGetValue((r, c), out var ogrNoL))
-							{
-								var label = CreateStudentLabel(ogrNoL);
-								label.Dock = DockStyle.Fill;
-								leftPanel.Controls.Add(label);
-							}
-							if (rightAssign.TryGetValue((r, c), out var ogrNoR))
-							{
-								var label = CreateStudentLabel(ogrNoR);
-								label.Dock = DockStyle.Fill;
-								rightPanel.Controls.Add(label);
-							}
-						}
-
-						panel.Controls.Add(seat);
 					}
 				}
 
+				// NOT: artık masa başlığı altında açıklama yok (kullanıcı isteği)
 				_tab.TabPages.Add(page);
+			}
+		}
+
+		// Veritabanından derslik bilgisini çek ve haritaya / siraYapisi sözlüküne ekle
+		private void TryEnsureDerslikFromDb(string derslikKodu)
+		{
+			if (string.IsNullOrWhiteSpace(derslikKodu)) return;
+			if (_derslikHarita.ContainsKey(derslikKodu) && _derslikSiraYapisi.ContainsKey(derslikKodu)) return;
+
+			try
+			{
+				using (var conn = new MySqlConnection(_connectionString))
+				{
+					conn.Open();
+					string query = @"SELECT derslik_kodu, derslik_adi, derslik_kapasitesi, enine_sira, boyuna_sira, sira_yapisi
+									 FROM derslik
+									 WHERE derslik_kodu = @kod
+									 LIMIT 1";
+					using (var cmd = new MySqlCommand(query, conn))
+					{
+						cmd.Parameters.AddWithValue("@kod", derslikKodu);
+						using (var reader = cmd.ExecuteReader())
+						{
+							if (reader.Read())
+							{
+								var kod = reader["derslik_kodu"]?.ToString();
+								var ad = reader["derslik_adi"]?.ToString();
+								int kapasite = reader["derslik_kapasitesi"] == DBNull.Value ? 0 : Convert.ToInt32(reader["derslik_kapasitesi"]);
+								int enine = reader["enine_sira"] == DBNull.Value ? 0 : Convert.ToInt32(reader["enine_sira"]);
+								int boyuna = reader["boyuna_sira"] == DBNull.Value ? 0 : Convert.ToInt32(reader["boyuna_sira"]);
+								int siraYapisi = reader["sira_yapisi"] == DBNull.Value ? 1 : Convert.ToInt32(reader["sira_yapisi"]);
+
+								var derslik = new Derslik
+								{
+									DerslikKodu = kod ?? derslikKodu,
+									DerslikAdi = ad ?? string.Empty,
+									Kapasite = kapasite,
+									KapasiteEn = enine,
+									KapasiteBoy = boyuna
+								};
+								_derslikHarita[derslikKodu] = derslik;
+								_derslikSiraYapisi[derslikKodu] = Math.Max(1, siraYapisi);
+							}
+						}
+					}
+				}
+			}
+			catch (Exception ex)
+			{
+				System.Diagnostics.Debug.WriteLine($"Derslik DB okunamadı ({derslikKodu}): {ex.Message}");
 			}
 		}
 
@@ -232,11 +298,9 @@ namespace SinavSistem
 		{
 			try
 			{
-				using (var fbd = new FolderBrowserDialog { Description = "Excel çıktılarının kaydedileceği klasörü seçin" })
+				using (var fbd = new FolderBrowserDialog { Description = "PDF çıktılarının kaydedileceği klasörü seçin" })
 				{
 					if (fbd.ShowDialog(this) != DialogResult.OK) return;
-
-					ExcelPackage.License.SetNonCommercialOrganization("KOU");
 
 					foreach (var kv in _perRoomStudentNumbers)
 					{
@@ -245,173 +309,175 @@ namespace SinavSistem
 						string safeDers = SanitizeFileName(_ders.Kod ?? "DERS");
 						var ogrNoListOriginal = (kv.Value ?? new List<string>()).ToList();
 
-						int kolon = 0, satir = 0, kapasite = 0;
+						// DB'den info al (gerekirse)
+						TryEnsureDerslikFromDb(derslikKodu);
+
+						int enineSira = 0, boyunaSira = 0, kapasite = 0, siraYapisi = 1;
 						if (_derslikHarita.TryGetValue(derslikKodu, out var derslik))
 						{
-							kolon = Math.Max(0, derslik.KapasiteEn);
-							satir = Math.Max(0, derslik.KapasiteBoy);
+							enineSira = Math.Max(0, derslik.KapasiteEn);
+							boyunaSira = Math.Max(0, derslik.KapasiteBoy);
 							kapasite = Math.Max(0, derslik.Kapasite);
 						}
-						if (kolon <= 0 || satir <= 0)
+						if (_derslikSiraYapisi.TryGetValue(derslikKodu, out var sy)) siraYapisi = Math.Max(1, sy);
+
+						int benchesCount = Math.Max(1, enineSira);
+						int rowsCount = Math.Max(1, boyunaSira);
+						if (enineSira <= 0 || boyunaSira <= 0)
 						{
 							if (kapasite > 0)
 							{
-								int c = (int)Math.Ceiling(Math.Sqrt(kapasite));
-								int r = (int)Math.Ceiling((double)kapasite / c);
-								kolon = (kolon <= 0 ? c : kolon);
-								satir = (satir <= 0 ? r : satir);
+								int benchesPerRow = (int)Math.Ceiling(Math.Sqrt((double)kapasite / Math.Max(1, siraYapisi)));
+								benchesCount = Math.Max(1, benchesPerRow);
+								int totalCols = benchesCount * Math.Max(1, siraYapisi);
+								rowsCount = (int)Math.Ceiling((double)kapasite / totalCols);
 							}
-							else { kolon = (kolon <= 0 ? 5 : kolon); satir = (satir <= 0 ? 10 : satir); }
+							else
+							{
+								benchesCount = Math.Max(3, siraYapisi * 2);
+								rowsCount = 10;
+							}
 						}
 
-						int toplamKoltuk = Math.Max(1, kolon * satir);
+						int seatsPerBench = Math.Max(1, siraYapisi);
+						int totalColsLogical = benchesCount * seatsPerBench;
+						int toplamKoltuk = Math.Max(1, totalColsLogical * rowsCount);
+
 						var ogrNoList = ogrNoListOriginal.ToList();
 						ShuffleDeterministic(ogrNoList, derslikKodu);
-						int perSeatSlots = (kapasite > toplamKoltuk) ? 2 : 1;
-						perSeatSlots = Math.Min(2, Math.Max(1, perSeatSlots));
 
-						// Parite öncelikli seat order
-						var seatOrder = new List<(int r, int c)>(toplamKoltuk);
-						for (int r = 0; r < satir; r++)
-							for (int c = 0; c < kolon; c++)
-								if ((r % 2) == (c % 2)) seatOrder.Add((r, c));
-						for (int r = 0; r < satir; r++)
-							for (int c = 0; c < kolon; c++)
-								if (!seatOrder.Contains((r, c))) seatOrder.Add((r, c));
+						// benchPositionsCache oluştur
+						Dictionary<int, List<int>> benchPositionsCache = new Dictionary<int, List<int>>();
+						for (int b = 0; b < benchesCount; b++)
+						{
+							benchPositionsCache[b] = GetPositionsForBench(seatsPerBench);
+						}
 
-						var leftAssign = new Dictionary<(int r, int c), string>();
-						var rightAssign = new Dictionary<(int r, int c), string>();
+						// hedef pozisyon listesi oluştur ve ata
+						var targetPositions = new List<(int row, int bench, int pos)>();
+						for (int r = 0; r < rowsCount; r++)
+							for (int b = 0; b < benchesCount; b++)
+								foreach (var p in benchPositionsCache[b])
+									targetPositions.Add((r, b, p));
+
+						var assign = new Dictionary<(int row, int bench, int pos), string>();
 						int idx = 0;
-						foreach (var seat in seatOrder)
+						foreach (var pos in targetPositions)
 						{
 							if (idx >= ogrNoList.Count) break;
-							leftAssign[seat] = ogrNoList[idx++];
-						}
-						if (perSeatSlots > 1 && idx < ogrNoList.Count)
-						{
-							foreach (var seat in seatOrder)
-							{
-								if (idx >= ogrNoList.Count) break;
-								rightAssign[seat] = ogrNoList[idx++];
-							}
+							assign[pos] = ogrNoList[idx++];
 						}
 
-						using (var package = new ExcelPackage())
+						// PDF oluştur
+						using (var doc = new PdfDocument())
 						{
-							string sheetName = TruncateForWorksheetName(safeDerslik);
-							if (string.IsNullOrWhiteSpace(sheetName)) sheetName = "Derslik";
-							var ws = package.Workbook.Worksheets.Add(sheetName);
-							// Üst bilgi: Ders Kodu ve Derslik Kodu
-							ws.Cells[1, 1].Value = "Ders Kodu";
-							ws.Cells[1, 2].Value = _ders.Kod ?? string.Empty;
-							ws.Cells[2, 1].Value = "Derslik Kodu";
-							ws.Cells[2, 2].Value = derslikKodu;
-							ws.Cells[1, 1, 2, 1].Style.Font.Bold = true;
+							var page = doc.AddPage();
+							page.Orientation = PdfSharp.PageOrientation.Landscape;
+							var gfx = XGraphics.FromPdfPage(page);
 
-							// Görsel ızgara: her koltuk 1 (tekli) ya da 2 (çiftli) hücre genişliğinde, arada 1 boşluk sütunu
-							int seatCols = (perSeatSlots > 1 ? 2 : 1);
-							int spacer = 1;
-							int totalCols = kolon * (seatCols + spacer);
-							int startRow = 4; // 1-2: başlıklar, 3: boş satır, 4..: ızgara
+							const double margin = 40;
+							double availW = page.Width.Point - 2 * margin;
+							double availH = page.Height.Point - 2 * margin;
 
-							// Sütun genişlikleri
-							for (int col = 1; col <= totalCols; col++)
+							// PDF için layout hesaplama (bench gap daha geniş)
+							double pdfBenchGapExtra = 20;
+							double pdfSeatGap = 8;
+
+							int colsCount = benchesCount * seatsPerBench;
+							double totalBenchGaps = (benchesCount - 1) * pdfBenchGapExtra;
+							double totalSeatGaps = (colsCount + 1) * pdfSeatGap;
+							double boxW = (availW - totalBenchGaps - totalSeatGaps) / Math.Max(1, colsCount);
+							double boxH = (availH - (rowsCount + 1) * pdfSeatGap) / Math.Max(1, rowsCount);
+							double boxSize = Math.Max(20, Math.Min(boxW, boxH)); // minimum okunabilir boyut
+
+							// table background
+							var tableRect = new XRect(margin, margin, availW, availH);
+							gfx.DrawRectangle(XBrushes.LightGray, tableRect);
+
+							// fontlar
+							var headFont = new XFont("Arial", Math.Max(8, boxSize * 0.12), XFontStyleEx.Bold);
+							var titleFont = new XFont("Arial", 14, XFontStyleEx.Bold);
+
+							// yardımcı: font yüksekliği almak için güvenli çağrı kullanacağız
+							double headFontHeight = GetFontHeight(headFont, gfx);
+
+							for (int r = 0; r < rowsCount; r++)
 							{
-								bool isSpacer = (col % (seatCols + spacer)) == 0;
-								ws.Column(col).Width = isSpacer ? 2 : (seatCols == 2 ? 18 : 22);
-							}
-
-							// Satır yükseklikleri
-							for (int r = 0; r < satir; r++) ws.Row(startRow + r).Height = (seatCols == 2 ? 28 : 30);
-
-							// Hücre doldurma yardımcıları
-							void StyleSeat(int r1, int c1, int r2, int c2)
-							{
-								var range = ws.Cells[r1, c1, r2, c2];
-								range.Style.HorizontalAlignment = OfficeOpenXml.Style.ExcelHorizontalAlignment.Center;
-								range.Style.VerticalAlignment = OfficeOpenXml.Style.ExcelVerticalAlignment.Center;
-								range.Style.WrapText = true;
-								range.Style.Border.Top.Style = OfficeOpenXml.Style.ExcelBorderStyle.Thin;
-								range.Style.Border.Left.Style = OfficeOpenXml.Style.ExcelBorderStyle.Thin;
-								range.Style.Border.Right.Style = OfficeOpenXml.Style.ExcelBorderStyle.Thin;
-								range.Style.Border.Bottom.Style = OfficeOpenXml.Style.ExcelBorderStyle.Thin;
-							}
-
-							int GetColStart(int seatC)
-							{
-								return 1 + seatC * (seatCols + spacer);
-							}
-
-							for (int r = 0; r < satir; r++)
-							{
-								for (int c = 0; c < kolon; c++)
+								for (int b = 0; b < benchesCount; b++)
 								{
-									int colStart = GetColStart(c);
-									if (perSeatSlots == 1)
+									for (int p = 0; p < seatsPerBench; p++)
 									{
-										string text = "";
-										if (leftAssign.TryGetValue((r, c), out var no))
+										int visualColIndex = b * seatsPerBench + p;
+										double x = margin + pdfSeatGap + visualColIndex * (boxSize + pdfSeatGap) + b * pdfBenchGapExtra;
+										double y = margin + pdfSeatGap + r * (boxSize + pdfSeatGap);
+
+										var seatRect = new XRect(x, y, boxSize, boxSize);
+										gfx.DrawRectangle(XPens.Black, XBrushes.White, seatRect);
+
+										// başlık küçük
+										string headText = $"{r + 1}-{b + 1}.";
+										gfx.DrawString(headText, headFont, XBrushes.Black,
+											new XRect(x + 2, y + 2, boxSize - 4, headFontHeight), XStringFormats.TopCenter);
+
+										// içerik
+										if (assign.TryGetValue((r, b, p), out var no))
 										{
 											var o = _tumOgrenciler.FirstOrDefault(x => string.Equals(x.OgrenciNo, no, StringComparison.OrdinalIgnoreCase));
-											text = string.IsNullOrWhiteSpace(o?.AdSoyad) ? no : ($"{o.AdSoyad}\n{no}");
-										}
-										ws.Cells[startRow + r, colStart].Value = text;
-										StyleSeat(startRow + r, colStart, startRow + r, colStart);
-									}
-									else
-									{
-										// Sol
-										string leftText = "";
-										if (leftAssign.TryGetValue((r, c), out var noL))
-										{
-											var o = _tumOgrenciler.FirstOrDefault(x => string.Equals(x.OgrenciNo, noL, StringComparison.OrdinalIgnoreCase));
-											leftText = string.IsNullOrWhiteSpace(o?.AdSoyad) ? noL : ($"{o.AdSoyad}\n{noL}");
-										}
-										ws.Cells[startRow + r, colStart].Value = leftText;
-										StyleSeat(startRow + r, colStart, startRow + r, colStart);
+											string nameLine = o != null && !string.IsNullOrWhiteSpace(o.AdSoyad) ? $"{o.AdSoyad}\n{no}" : no;
 
-										// Sağ
-										string rightText = "";
-										if (rightAssign.TryGetValue((r, c), out var noR))
-										{
-											var o = _tumOgrenciler.FirstOrDefault(x => string.Equals(x.OgrenciNo, noR, StringComparison.OrdinalIgnoreCase));
-											rightText = string.IsNullOrWhiteSpace(o?.AdSoyad) ? noR : ($"{o.AdSoyad}\n{noR}");
+											var lines = nameLine.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries);
+											double textAreaTop = y + headFontHeight + 4;
+											double textAreaHeight = boxSize - headFontHeight - 8;
+											double fontSize = Math.Max(6, Math.Min(boxSize * 0.14, 12));
+											XFont currentFont = new XFont("Arial", fontSize, XFontStyleEx.Regular);
+
+											double lineHeight = GetFontHeight(currentFont, gfx);
+
+											while (lineHeight * lines.Length > textAreaHeight && fontSize > 4)
+											{
+												fontSize *= 0.9;
+												currentFont = new XFont("Arial", fontSize, XFontStyleEx.Regular);
+												lineHeight = GetFontHeight(currentFont, gfx);
+											}
+
+											double totalLinesHeight = lineHeight * lines.Length;
+											double startY = textAreaTop + Math.Max(0, (textAreaHeight - totalLinesHeight) / 2.0);
+
+											for (int li = 0; li < lines.Length; li++)
+											{
+												gfx.DrawString(lines[li].Trim(), currentFont, XBrushes.Black,
+													new XRect(x + 4, startY + li * lineHeight, boxSize - 8, lineHeight), XStringFormats.Center);
+											}
 										}
-										ws.Cells[startRow + r, colStart + 1].Value = rightText;
-										StyleSeat(startRow + r, colStart + 1, startRow + r, colStart + 1);
 									}
 								}
-								string fileName = $"{safeDers}_{safeDerslik}_OturmaDuzeni.xlsx";
-								string fullPath = System.IO.Path.Combine(fbd.SelectedPath, fileName);
-								package.SaveAs(new System.IO.FileInfo(fullPath));
 							}
+
+							// Üst bilgilendirme
+							gfx.DrawString($"{_ders.Kod} - {_ders.Ad}  |  Derslik: {derslikKodu}", titleFont, XBrushes.Black, new XRect(margin, 10, page.Width.Point - 2 * margin, 24), XStringFormats.TopLeft);
+
+							// Dosyayı kaydet
+							string fileName = $"{safeDers}_{safeDerslik}_OturmaDuzeni.pdf";
+							string fullPath = Path.Combine(fbd.SelectedPath, fileName);
+							doc.Save(fullPath);
 						}
 					}
 				}
+
+				MessageBox.Show(this, "PDF dosyaları oluşturuldu.", "Tamam", MessageBoxButtons.OK, MessageBoxIcon.Information);
 			}
 			catch (Exception ex)
 			{
-				MessageBox.Show(this, $"Excel dışa aktarım hatası:\n{ex.Message}", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
+				MessageBox.Show(this, $"PDF dışa aktarım hatası:\n{ex.Message}", "Hata", MessageBoxButtons.OK, MessageBoxIcon.Error);
 			}
 		}
 
 		private static string SanitizeFileName(string name)
 		{
 			if (string.IsNullOrWhiteSpace(name)) return "";
-			var invalid = System.IO.Path.GetInvalidFileNameChars();
+			var invalid = Path.GetInvalidFileNameChars();
 			var safe = new string(name.Select(ch => invalid.Contains(ch) ? '_' : ch).ToArray());
 			return safe.Trim();
-		}
-
-		private static string TruncateForWorksheetName(string name)
-		{
-			if (string.IsNullOrEmpty(name)) return name;
-			// Excel sheet name max 31 chars and cannot contain: : \\/ ? * [ ]
-			string cleaned = name;
-			char[] forbidden = new[] { ':', '\\', '/', '?', '*', '[', ']' };
-			cleaned = new string(cleaned.Select(ch => forbidden.Contains(ch) ? '-' : ch).ToArray());
-			if (cleaned.Length > 31) cleaned = cleaned.Substring(0, 31);
-			return cleaned;
 		}
 
 		// Seed'i derslik kodundan türeterek deterministik ama karışık bir sıralama yap
@@ -435,6 +501,7 @@ namespace SinavSistem
 				list[j] = a;
 			}
 		}
+
 		private Label CreateStudentLabel(string ogrNo)
 		{
 			var ogr = _tumOgrenciler.FirstOrDefault(o => string.Equals(o.OgrenciNo, ogrNo, StringComparison.OrdinalIgnoreCase));
@@ -448,6 +515,75 @@ namespace SinavSistem
 				Text = string.IsNullOrWhiteSpace(adSoyad) ? ogrNo : $"{adSoyad}\n{ogrNo}"
 			};
 			return lbl;
+		}
+
+		// Her bench için kaç koltuğun dolu olacağını belirler (örn: 2->1,3->2,4->2)
+		private int DetermineOccupiedCount(int seats)
+		{
+			return Math.Min(seats, (int)Math.Ceiling(seats / 2.0));
+		}
+
+		// Bench içindeki dolu pozisyonları döndürür.
+		// Özel durum: 4'lü sıralarda kesinlikle dolu-boş-dolu-boş olacak şekilde [0,2] döndürülür.
+		private List<int> GetPositionsForBench(int seats)
+		{
+			var positions = new List<int>();
+			int occ = DetermineOccupiedCount(seats);
+			if (occ <= 0) return positions;
+			if (occ >= seats)
+			{
+				for (int i = 0; i < seats; i++) positions.Add(i);
+				return positions;
+			}
+
+			// Özel kural: 4'lü sıra -> dolu-boş-dolu-boş
+			if (seats == 4 && occ == 2)
+			{
+				positions.Add(0);
+				positions.Add(2);
+				return positions;
+			}
+
+			// Genel: eşit aralıkla dağılım (s+1)/(occ+1) kuralı
+			for (int i = 0; i < occ; i++)
+			{
+				double raw = (double)(i + 1) * (seats + 1) / (occ + 1);
+				int pos = Math.Max(0, Math.Min(seats - 1, (int)Math.Round(raw) - 1));
+				if (!positions.Contains(pos)) positions.Add(pos);
+			}
+
+			// Eğer yuvarlama sebebiyle pozisyonlar eksikse kenarlardan doldur
+			for (int i = 0; positions.Count < occ && i < seats; i++)
+			{
+				if (!positions.Contains(i)) positions.Add(i);
+			}
+
+			positions.Sort();
+			return positions;
+		}
+
+		// Güvenli font yüksekliği alıcı
+		private double GetFontHeight(XFont font, XGraphics gfx)
+		{
+			if (font == null) return 0;
+			try
+			{
+				// Öncelikle XGraphics ile olan overload'ı dene
+				return font.GetHeight(gfx);
+			}
+			catch
+			{
+				try
+				{
+					// Fallback: parametresiz GetHeight
+					return font.GetHeight();
+				}
+				catch
+				{
+					// Son çare: font.Size ile yaklaşık yükseklik (satır yüksekliği ≈ 1.2 * pointSize)
+					return Math.Max(1.0, font.Size * 1.2);
+				}
+			}
 		}
 	}
 }

@@ -1,6 +1,7 @@
 using System;
 using System.Windows.Forms;
 using OfficeOpenXml;
+using PdfSharp.Fonts;
 
 namespace SinavSistem
 {
@@ -9,6 +10,8 @@ namespace SinavSistem
         [STAThread]
         static void Main()
         {
+            
+            GlobalFontSettings.FontResolver = new PdfFontResolver();
 
             ApplicationConfiguration.Initialize();
             Application.Run(new Form1());

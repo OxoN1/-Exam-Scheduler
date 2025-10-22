@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SinavSistem")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fbbdfc4fbd0ea81eb2dc8b38aee9d50fc716d9cf")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+717cc039111ac634f21f3e067ca681ce8900f092")]
 [assembly: System.Reflection.AssemblyProductAttribute("SinavSistem")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SinavSistem")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

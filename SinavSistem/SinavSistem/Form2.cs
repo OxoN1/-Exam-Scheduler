@@ -14,7 +14,7 @@ namespace SinavSistem
         private string _bolum;
         private List<Ders> dersler = new List<Ders>();
         private List<Ogrenci> ogrenciler = new List<Ogrenci>();
-        private string connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=12345;";
+        private string connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=freddyk123;";
 
         public Form2(string bolum)
         {

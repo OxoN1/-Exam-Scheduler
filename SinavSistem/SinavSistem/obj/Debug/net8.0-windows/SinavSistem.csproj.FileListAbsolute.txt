@@ -142,3 +142,17 @@ C:\Users\Toprak\Documents\GitHub\Yeni klasör\SinavSistemi\SinavSistem\SinavSist
 C:\Users\Yuars\SinavSistemi\SinavSistem\SinavSistem\obj\Debug\net8.0-windows\SinavSistem.FormDerslikDuzenle.resources
 C:\Users\Toprak\Documents\GitHub\Yeni klasör\SinavSistemi\SinavSistem\SinavSistem\obj\Debug\net8.0-windows\SinavSistem.AtananOgrencilerForm.resources
 C:\Users\Yuars\SinavSistemi\SinavSistem\SinavSistem\obj\Debug\net8.0-windows\SinavSistem.AtananOgrencilerForm.resources
+C:\Users\Toprak\Documents\GitHub\Yeni klasör\SinavSistemi\SinavSistem\SinavSistem\bin\Debug\net8.0-windows\Microsoft.Extensions.DependencyInjection.dll
+C:\Users\Toprak\Documents\GitHub\Yeni klasör\SinavSistemi\SinavSistem\SinavSistem\bin\Debug\net8.0-windows\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\Toprak\Documents\GitHub\Yeni klasör\SinavSistemi\SinavSistem\SinavSistem\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.dll
+C:\Users\Toprak\Documents\GitHub\Yeni klasör\SinavSistemi\SinavSistem\SinavSistem\bin\Debug\net8.0-windows\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\Toprak\Documents\GitHub\Yeni klasör\SinavSistemi\SinavSistem\SinavSistem\bin\Debug\net8.0-windows\Microsoft.Extensions.Options.dll
+C:\Users\Toprak\Documents\GitHub\Yeni klasör\SinavSistemi\SinavSistem\SinavSistem\bin\Debug\net8.0-windows\PdfSharp.BarCodes.dll
+C:\Users\Toprak\Documents\GitHub\Yeni klasör\SinavSistemi\SinavSistem\SinavSistem\bin\Debug\net8.0-windows\PdfSharp.Charting.dll
+C:\Users\Toprak\Documents\GitHub\Yeni klasör\SinavSistemi\SinavSistem\SinavSistem\bin\Debug\net8.0-windows\PdfSharp.Cryptography.dll
+C:\Users\Toprak\Documents\GitHub\Yeni klasör\SinavSistemi\SinavSistem\SinavSistem\bin\Debug\net8.0-windows\PdfSharp.Quality.dll
+C:\Users\Toprak\Documents\GitHub\Yeni klasör\SinavSistemi\SinavSistem\SinavSistem\bin\Debug\net8.0-windows\PdfSharp.Shared.dll
+C:\Users\Toprak\Documents\GitHub\Yeni klasör\SinavSistemi\SinavSistem\SinavSistem\bin\Debug\net8.0-windows\PdfSharp.Snippets.dll
+C:\Users\Toprak\Documents\GitHub\Yeni klasör\SinavSistemi\SinavSistem\SinavSistem\bin\Debug\net8.0-windows\PdfSharp.System.dll
+C:\Users\Toprak\Documents\GitHub\Yeni klasör\SinavSistemi\SinavSistem\SinavSistem\bin\Debug\net8.0-windows\PdfSharp.WPFonts.dll
+C:\Users\Toprak\Documents\GitHub\Yeni klasör\SinavSistemi\SinavSistem\SinavSistem\bin\Debug\net8.0-windows\PdfSharp.dll

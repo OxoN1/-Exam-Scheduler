@@ -11,6 +11,7 @@
   <ItemGroup>
     <PackageReference Include="EPPlus" Version="8.2.1" />
     <PackageReference Include="MySql.Data" Version="9.4.0" />
+    <PackageReference Include="PDFsharp" Version="6.2.2" />
   </ItemGroup>
 
 </Project>
