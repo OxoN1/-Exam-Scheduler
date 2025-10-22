@@ -23,7 +23,34 @@ namespace SinavSistem
 
         private void DersListesiYukle2_Load(object sender, EventArgs e)
         {
-           
+            // Form boyutlandırma olaylarını ayarla
+            this.Resize += DersListesiYukle2_Resize;
+            ArrangeControls();
+        }
+
+        private void DersListesiYukle2_Resize(object sender, EventArgs e)
+        {
+            ArrangeControls();
+        }
+
+        private void ArrangeControls()
+        {
+            // Form boyutuna göre kontrolleri yeniden düzenle
+            int padding = 50;
+            int buttonWidth = 200;
+            int buttonHeight = 300;
+            int spacing = 50;
+
+            // Sol buton
+            button1.Location = new Point(padding, (this.ClientSize.Height - buttonHeight) / 2);
+            button1.Size = new Size(buttonWidth, buttonHeight);
+
+            // Sağ buton
+            button2.Location = new Point(this.ClientSize.Width - buttonWidth - padding, (this.ClientSize.Height - buttonHeight) / 2);
+            button2.Size = new Size(buttonWidth, buttonHeight);
+
+            // Alt buton
+            button3.Location = new Point((this.ClientSize.Width - button3.Width) / 2, this.ClientSize.Height - 80);
         }
 
         

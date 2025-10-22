@@ -141,3 +141,4 @@ C:\Users\Toprak\Documents\GitHub\Yeni klasör\SinavSistemi\SinavSistem\SinavSist
 C:\Users\Toprak\Documents\GitHub\Yeni klasör\SinavSistemi\SinavSistem\SinavSistem\obj\Debug\net8.0-windows\SinavSistem.FormDerslikDuzenle.resources
 C:\Users\Yuars\SinavSistemi\SinavSistem\SinavSistem\obj\Debug\net8.0-windows\SinavSistem.FormDerslikDuzenle.resources
 C:\Users\Toprak\Documents\GitHub\Yeni klasör\SinavSistemi\SinavSistem\SinavSistem\obj\Debug\net8.0-windows\SinavSistem.AtananOgrencilerForm.resources
+C:\Users\Yuars\SinavSistemi\SinavSistem\SinavSistem\obj\Debug\net8.0-windows\SinavSistem.AtananOgrencilerForm.resources

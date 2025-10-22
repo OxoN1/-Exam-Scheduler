@@ -35,6 +35,7 @@
             // 
             // button1
             // 
+            button1.Anchor = AnchorStyles.Bottom;
             button1.Location = new Point(90, 566);
             button1.Name = "button1";
             button1.Size = new Size(173, 97);
@@ -45,6 +46,7 @@
             // 
             // dataGridView1
             // 
+            dataGridView1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             dataGridView1.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             dataGridView1.Location = new Point(12, 12);
             dataGridView1.Name = "dataGridView1";
@@ -60,8 +62,10 @@
             ClientSize = new Size(1307, 765);
             Controls.Add(dataGridView1);
             Controls.Add(button1);
+            MinimumSize = new Size(1000, 600);
             Name = "ProgramGoruntuleme";
-            Text = "ProgramGoruntuleme";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Sınav Programı Görüntüleme";
             Load += ProgramGoruntuleme_Load;
             ((System.ComponentModel.ISupportInitialize)dataGridView1).EndInit();
             ResumeLayout(false);

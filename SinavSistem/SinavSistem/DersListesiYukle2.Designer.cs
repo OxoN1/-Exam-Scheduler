@@ -35,6 +35,7 @@
             // 
             // button1
             // 
+            button1.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             button1.Location = new Point(266, 186);
             button1.Name = "button1";
             button1.Size = new Size(241, 320);
@@ -45,6 +46,7 @@
             // 
             // button2
             // 
+            button2.Anchor = AnchorStyles.Top | AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             button2.Location = new Point(647, 186);
             button2.Name = "button2";
             button2.Size = new Size(241, 320);
@@ -55,6 +57,7 @@
             // 
             // button3
             // 
+            button3.Anchor = AnchorStyles.Bottom | AnchorStyles.Left | AnchorStyles.Right;
             button3.Location = new Point(510, 568);
             button3.Name = "button3";
             button3.Size = new Size(125, 49);
@@ -71,8 +74,10 @@
             Controls.Add(button3);
             Controls.Add(button2);
             Controls.Add(button1);
+            MinimumSize = new Size(800, 500);
             Name = "DersListesiYukle2";
-            Text = "DersListesiYukle2";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Ders ve Öğrenci Listesi Yönetimi";
             Load += DersListesiYukle2_Load;
             ResumeLayout(false);
         }

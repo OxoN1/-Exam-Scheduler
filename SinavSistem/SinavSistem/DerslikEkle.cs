@@ -17,7 +17,7 @@ namespace SinavSistem
     public partial class DerslikEkle : Form
     {
         private string _bolum;
-        string connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=freddyk123;";
+        string connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=12345;";
         public DerslikEkle(string bolum)
         {
             InitializeComponent();

@@ -4,7 +4,7 @@ namespace SinavSistem
 {
     public partial class Form1 : Form
     {
-        string connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=freddyk123;";
+        string connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=12345;";
 
         public Form1()
         {
@@ -18,7 +18,7 @@ namespace SinavSistem
 
             if (email == "" || sifre == "")
             {
-                MessageBox.Show("Lütfen e-posta ve þifre giriniz!");
+                MessageBox.Show("Lï¿½tfen e-posta ve ï¿½ifre giriniz!");
                 return;
             }
 
@@ -44,7 +44,7 @@ namespace SinavSistem
                     }
                     else
                     {
-                        MessageBox.Show("E-posta veya þifre hatalý!");
+                        MessageBox.Show("E-posta veya ï¿½ifre hatalï¿½!");
                     }
 
                     reader.Close();
@@ -59,7 +59,25 @@ namespace SinavSistem
 
         private void Form1_Load(object sender, EventArgs e)
         {
+            // Form boyutlandÄ±rma olaylarÄ±nÄ± ayarla
+            this.Resize += Form1_Resize;
+            CenterControls();
+        }
 
+        private void Form1_Resize(object sender, EventArgs e)
+        {
+            CenterControls();
+        }
+
+        private void CenterControls()
+        {
+            // Kontrolleri formun ortasÄ±na yerleÅŸtir
+            int centerX = (this.ClientSize.Width - textBox1.Width) / 2;
+            int centerY = (this.ClientSize.Height - 120) / 2; // 120 = toplam yÃ¼kseklik
+
+            textBox1.Location = new Point(centerX, centerY);
+            textBox2.Location = new Point(centerX, centerY + 50);
+            button1.Location = new Point(centerX + (textBox1.Width - button1.Width) / 2, centerY + 100);
         }
 
         private void textBox1_TextChanged(object sender, EventArgs e)

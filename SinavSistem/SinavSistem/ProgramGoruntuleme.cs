@@ -16,7 +16,7 @@ namespace SinavSistem
         private List<Ogrenci> _ogrenciler;
         private List<Ders> _dersler;
         private string _bolum;
-        private string connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=freddyk123;";
+        private string connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=12345;";
         public string _baslangic { get; set; }
         public string _bekleme { get; set; }
         public string _bitis { get; set; }
@@ -55,6 +55,9 @@ namespace SinavSistem
 			dataGridView1.AllowUserToAddRows = false; // Yeni boş satır oluşmasını engelle
 			dataGridView1.MultiSelect = false;
 			dataGridView1.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
+			
+			// Form boyutlandırma olaylarını ayarla
+			this.Resize += ProgramGoruntuleme_Resize;
 
             // DataGridView kolonları
             dataGridView1.Columns.Add(new DataGridViewTextBoxColumn { HeaderText = "Ders", DataPropertyName = "Ad", Width = 200 });
@@ -214,11 +217,25 @@ namespace SinavSistem
                 .Select(kod => kod.Trim())
                 .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
-            // Kullanılabilir derslikleri filtrele ve kapasiteye göre sırala
+            // Kullanılabilir derslikleri filtrele ve öncelikli sırala
             var kullanilabilirDerslikler = tumDerslikler
                 .Where(dl => !kullanilanDerslikKodlari.Contains(dl.DerslikKodu))
-                .OrderByDescending(dl => dl.Kapasite)
+                .OrderByDescending(dl => dl.BolumAdi == ders.Bolum) // Önce aynı bölümün derslikleri
+                .ThenByDescending(dl => dl.Kapasite) // Sonra kapasiteye göre
                 .ToList();
+
+            // Debug: Ders bölümü ve derslik önceliklerini göster
+            var ayniBolumDerslikler = kullanilabilirDerslikler.Where(dl => dl.BolumAdi == ders.Bolum).ToList();
+            var farkliBolumDerslikler = kullanilabilirDerslikler.Where(dl => dl.BolumAdi != ders.Bolum).ToList();
+            
+            if (ayniBolumDerslikler.Any())
+            {
+                System.Diagnostics.Debug.WriteLine($"Ders: {ders.Kod} ({ders.Bolum}) - Aynı bölüm derslikleri: {string.Join(", ", ayniBolumDerslikler.Select(dl => $"{dl.DerslikAdi} ({dl.DerslikKodu})"))}");
+            }
+            if (farkliBolumDerslikler.Any())
+            {
+                System.Diagnostics.Debug.WriteLine($"Ders: {ders.Kod} ({ders.Bolum}) - Farklı bölüm derslikleri: {string.Join(", ", farkliBolumDerslikler.Select(dl => $"{dl.DerslikAdi} ({dl.DerslikKodu})"))}");
+            }
 
             // Eğer hiç kullanılabilir derslik yoksa
             if (kullanilabilirDerslikler.Count == 0)
@@ -271,10 +288,16 @@ namespace SinavSistem
                     }
                 }
 
-                // Manuel atamada eksik varsa otomatik tamamla
+                // Manuel atamada eksik varsa otomatik tamamla (öncelikli sıralama ile)
                 if (kalanOgrenci > 0)
                 {
-                    foreach (var derslik in kullanilabilirDerslikler)
+                    // Önce aynı bölümün dersliklerini, sonra diğerlerini dene
+                    var oncelikliDerslikler = kullanilabilirDerslikler
+                        .OrderByDescending(dl => dl.BolumAdi == ders.Bolum)
+                        .ThenByDescending(dl => dl.Kapasite)
+                        .ToList();
+
+                    foreach (var derslik in oncelikliDerslikler)
                     {
                         if (kalanOgrenci <= 0) break;
                         if (atananDerslikler.Any(a => a.Equals(derslik.DerslikKodu, StringComparison.OrdinalIgnoreCase)))
@@ -299,7 +322,8 @@ namespace SinavSistem
             }
             else
             {
-                // Manuel atama yok, tamamen otomatik ata
+                // Manuel atama yok, tamamen otomatik ata (öncelikli sıralama ile)
+                // Kullanılabilir derslikler zaten öncelikli sıralanmış durumda
                 foreach (var derslik in kullanilabilirDerslikler)
                 {
                     if (kalanOgrenci <= 0) break;
@@ -334,7 +358,7 @@ namespace SinavSistem
                     $"Toplam Öğrenci: {result.OgrenciSayisi}\n" +
                     $"Atanan Kapasite: {result.ToplamAtananKapasite}\n" +
                     $"Yetersiz: {kalanOgrenci} öğrenci için yer yok!\n\n" +
-                    $"Atanan Derslikler:\n{string.Join("\n", result.AtananDerslikDetay.Select(d => $"  • {d.DerslikKodu}: {d.AtananOgrenci}/{d.Kapasite}"))}\n\n" +
+                    $"Atanan Derslikler:\n{string.Join("\n", result.AtananDerslikDetay.Select(d => $"  • {d.DerslikAdi} ({d.DerslikKodu}): {d.AtananOgrenci}/{d.Kapasite}"))}\n\n" +
                     $"Lütfen ek derslik ekleyin veya sınav saatini değiştirin.",
                     "Kapasite Yetersiz",
                     MessageBoxButtons.OK,
@@ -351,10 +375,10 @@ namespace SinavSistem
 
         private void GrideSatirEkle(Ders ders, DateTime baslangic, DateTime bitis, DerslikAtamaResult atamaSonucu)
         {
-            // Derslik detaylarını formatla
+            // Derslik detaylarını formatla (derslik adı ile)
             string derslikBilgisi = string.Join(", ",
                 atamaSonucu.AtananDerslikDetay.Select(d =>
-                    $"{d.DerslikKodu} ({d.AtananOgrenci}/{d.Kapasite})"));
+                    $"{d.DerslikAdi} ({d.AtananOgrenci}/{d.Kapasite})"));
 
             if (string.IsNullOrEmpty(derslikBilgisi))
                 derslikBilgisi = "-";
@@ -701,13 +725,13 @@ namespace SinavSistem
             public string Derslik { get; set; }
         }
 
-        // Derslik bilgisinden parantez içindeki detayları temizle
+        // Derslik bilgisinden parantez içindeki detayları temizle ve derslik adına çevir
         private string TemizleDerslikBilgisi(string derslikBilgisi)
         {
             if (string.IsNullOrWhiteSpace(derslikBilgisi) || derslikBilgisi == "-")
                 return derslikBilgisi;
 
-            // "3001 (42/42), 3002 (16/42)" -> "3001-3002"
+            // "Derslik Adı (42/42), Derslik Adı2 (16/42)" -> "Derslik Adı-Derslik Adı2"
             var derslikler = derslikBilgisi
                 .Split(new[] { ',' }, StringSplitOptions.RemoveEmptyEntries)
                 .Select(d => d.Trim())
@@ -725,6 +749,15 @@ namespace SinavSistem
 
         private void dataGridView1_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
+        }
+
+        private void ProgramGoruntuleme_Resize(object sender, EventArgs e)
+        {
+            // DataGridView'i form boyutuna göre ayarla
+            dataGridView1.Size = new Size(this.ClientSize.Width - 24, this.ClientSize.Height - 100);
+            
+            // Excel İndir butonunu alt kısımda ortala
+            button1.Location = new Point(20, this.ClientSize.Height - 80);
         }
 
         private class DerslikAtamaResult

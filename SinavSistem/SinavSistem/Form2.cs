@@ -14,7 +14,7 @@ namespace SinavSistem
         private string _bolum;
         private List<Ders> dersler = new List<Ders>();
         private List<Ogrenci> ogrenciler = new List<Ogrenci>();
-        private string connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=freddyk123;";
+        private string connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=12345;";
 
         public Form2(string bolum)
         {
@@ -81,19 +81,52 @@ namespace SinavSistem
 
                     if (!string.IsNullOrEmpty(colA))
                     {
+                        // Veritabanından bölüm bilgisini al
+                        string bolum = VeritabanindanDersBolumunuGetir(colA);
+                        
                         okunanDersler.Add(new Ders
                         {
                             Sinif = aktifSinif,
                             Kod = colA,
                             Ad = colB,
                             OgretimElemani = colC,
-                            Bolum = _bolum
+                            Bolum = bolum
                         });
                     }
                 }
             }
 
             return okunanDersler;
+        }
+
+        private string VeritabanindanDersBolumunuGetir(string dersKodu)
+        {
+            using (var conn = new MySqlConnection(connectionString))
+            {
+                conn.Open();
+                string query = "SELECT bolum FROM dersler WHERE kod = @kod LIMIT 1";
+                using (var cmd = new MySqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@kod", dersKodu);
+                    var result = cmd.ExecuteScalar();
+                    return result?.ToString() ?? _bolum; // Eğer bulunamazsa _bolum kullan
+                }
+            }
+        }
+
+        private string VeritabanindanOgrenciBolumunuGetir(string ogrenciNo)
+        {
+            using (var conn = new MySqlConnection(connectionString))
+            {
+                conn.Open();
+                string query = "SELECT bolum FROM ogrenciler WHERE ogrenciNo = @ogrenciNo LIMIT 1";
+                using (var cmd = new MySqlCommand(query, conn))
+                {
+                    cmd.Parameters.AddWithValue("@ogrenciNo", ogrenciNo);
+                    var result = cmd.ExecuteScalar();
+                    return result?.ToString() ?? _bolum; // Eğer bulunamazsa _bolum kullan
+                }
+            }
         }
 
         private void Form2_Load(object sender, EventArgs e)
@@ -118,8 +151,54 @@ namespace SinavSistem
                 comboBox1.Visible = false;
             }
 
+            // Form boyutlandırma olaylarını ayarla
+            this.Resize += Form2_Resize;
+            this.Load += Form2_LoadComplete;
+
             dersler = VeritabanindanDersleriGetir();
             ogrenciler = VeritabanindanOgrencileriGetir();
+        }
+
+        private void Form2_LoadComplete(object sender, EventArgs e)
+        {
+            ArrangeControls();
+        }
+
+        private void Form2_Resize(object sender, EventArgs e)
+        {
+            ArrangeControls();
+        }
+
+        private void ArrangeControls()
+        {
+            // Form boyutuna göre kontrolleri yeniden düzenle
+            int padding = 20;
+            int buttonWidth = 250;
+            int buttonHeight = 100;
+            int spacing = 20;
+
+            // Sol sütun (Derslik Menü ve Kordinatör Ekle)
+            button1.Location = new Point(padding, padding + 100);
+            button1.Size = new Size(buttonWidth, this.ClientSize.Height - 200 - padding);
+
+            button4.Location = new Point(padding, this.ClientSize.Height - buttonHeight - padding);
+            button4.Size = new Size(buttonWidth, buttonHeight);
+
+            // Sağ sütun (Diğer butonlar)
+            int rightColumnX = this.ClientSize.Width - buttonWidth - padding;
+            int rightColumnY = padding + 100;
+
+            comboBox1.Location = new Point(rightColumnX, padding + 50);
+            comboBox1.Size = new Size(buttonWidth, 30);
+
+            button2.Location = new Point(rightColumnX, rightColumnY);
+            button2.Size = new Size(buttonWidth, buttonHeight);
+
+            button3.Location = new Point(rightColumnX, rightColumnY + buttonHeight + spacing);
+            button3.Size = new Size(buttonWidth, buttonHeight);
+
+            button5.Location = new Point(rightColumnX, this.ClientSize.Height - buttonHeight - padding);
+            button5.Size = new Size(buttonWidth, buttonHeight);
         }
 
         // Seçili bölümü almak için yardımcı fonksiyon
@@ -224,7 +303,7 @@ namespace SinavSistem
             using (var conn = new MySqlConnection(connectionString))
             {
                 conn.Open();
-                string query = "SELECT sinif, kod, ad, ogretimElemani FROM dersler";
+                string query = "SELECT sinif, kod, ad, ogretimElemani, bolum FROM dersler";
                 using (var cmd = new MySqlCommand(query, conn))
                 using (var reader = cmd.ExecuteReader())
                 {
@@ -235,7 +314,8 @@ namespace SinavSistem
                             Sinif = reader["sinif"].ToString(),
                             Kod = reader["kod"].ToString(),
                             Ad = reader["ad"].ToString(),
-                            OgretimElemani = reader["ogretimElemani"].ToString()
+                            OgretimElemani = reader["ogretimElemani"].ToString(),
+                            Bolum = reader["bolum"].ToString()
                         });
                     }
                 }
@@ -249,7 +329,7 @@ namespace SinavSistem
             using (var conn = new MySqlConnection(connectionString))
             {
                 conn.Open();
-                string query = "SELECT ogrenciNo, adSoyad, sinif, ders FROM ogrenciler";
+                string query = "SELECT ogrenciNo, adSoyad, sinif, ders, bolum FROM ogrenciler";
                 using (var cmd = new MySqlCommand(query, conn))
                 using (var reader = cmd.ExecuteReader())
                 {
@@ -259,6 +339,7 @@ namespace SinavSistem
                         string adSoyad = reader["adSoyad"].ToString();
                         string sinif = reader["sinif"].ToString();
                         string dersKod = reader["ders"].ToString();
+                        string bolum = reader["bolum"].ToString();
 
                         var ogr = list.FirstOrDefault(o => o.OgrenciNo == ogrNo);
                         if (ogr == null)
@@ -267,7 +348,8 @@ namespace SinavSistem
                             {
                                 OgrenciNo = ogrNo,
                                 AdSoyad = adSoyad,
-                                Sinif = sinif
+                                Sinif = sinif,
+                                Bolum = bolum
                             };
                             list.Add(ogr);
                         }
@@ -320,12 +402,15 @@ namespace SinavSistem
                         var ogrenci = ogrenciler.FirstOrDefault(o => o.OgrenciNo == ogrNo);
                         if (ogrenci == null)
                         {
+                            // Veritabanından öğrenci bölüm bilgisini al
+                            string bolum = VeritabanindanOgrenciBolumunuGetir(ogrNo);
+                            
                             ogrenci = new Ogrenci
                             {
                                 OgrenciNo = ogrNo,
                                 AdSoyad = adSoyad,
                                 Sinif = sinif,
-                                Bolum = GetSeciliBolum()
+                                Bolum = bolum
                             };
                             ogrenciler.Add(ogrenci);
                         }
@@ -347,6 +432,11 @@ namespace SinavSistem
         {
             DersListesiYukle2 dersListesi2Form = new DersListesiYukle2(dersler, ogrenciler, _bolum);
             dersListesi2Form.Show();
+        }
+
+        private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)
+        {
+
         }
     }
 

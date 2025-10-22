@@ -35,6 +35,7 @@
             // 
             // textBox1
             // 
+            textBox1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             textBox1.Location = new Point(475, 144);
             textBox1.Margin = new Padding(2, 2, 2, 2);
             textBox1.Name = "textBox1";
@@ -44,6 +45,7 @@
             // 
             // textBox2
             // 
+            textBox2.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             textBox2.Location = new Point(475, 193);
             textBox2.Margin = new Padding(2, 2, 2, 2);
             textBox2.Name = "textBox2";
@@ -54,6 +56,7 @@
             // 
             // button1
             // 
+            button1.Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right;
             button1.Location = new Point(536, 245);
             button1.Margin = new Padding(2, 2, 2, 2);
             button1.Name = "button1";
@@ -72,8 +75,10 @@
             Controls.Add(textBox2);
             Controls.Add(textBox1);
             Margin = new Padding(2, 2, 2, 2);
+            MinimumSize = new Size(800, 400);
             Name = "Form1";
-            Text = "Giriş Ekranı";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Sınav Sistemi - Giriş Ekranı";
             Load += Form1_Load;
             ResumeLayout(false);
             PerformLayout();
