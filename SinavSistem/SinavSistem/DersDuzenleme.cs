@@ -17,10 +17,12 @@ namespace SinavSistem
         private bool _ayni;
         private string _sure;
         private string _bitis;
+        private string _sinavTur; // Yeni alan
         private DateTimePicker dtp = new DateTimePicker(); // global değişken
         private Rectangle _dtpRectangle;
 
-        public DersDuzenleme(List<Ders> dersler, List<Ogrenci> ogrenciler, string bolum, string baslangic, string bekleme, bool ayni, string sure, string bitis)
+        // Yapıcıya sinavTur parametresi eklendi
+        public DersDuzenleme(List<Ders> dersler, List<Ogrenci> ogrenciler, string bolum, string baslangic, string bekleme, bool ayni, string sure, string bitis, string sinavTur)
         {
             InitializeComponent();
             _ogrenciler = ogrenciler;
@@ -31,6 +33,7 @@ namespace SinavSistem
             _ayni = ayni;
             _sure = sure;
             _bitis = bitis;
+            _sinavTur = sinavTur;
         }
 
         private void DersDuzenleme_Load(object sender, EventArgs e)
@@ -118,11 +121,6 @@ namespace SinavSistem
             }
         }
 
-
-
-
-
-
         private void dataGridView1_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex >= 0 && e.ColumnIndex == 6) // "Sınav Tarihi ve Saati"
@@ -209,8 +207,9 @@ namespace SinavSistem
 
         private void button1_Click(object sender, EventArgs e)
         {
+            // ProgramGoruntuleme yapıcı şimdi sinavTur parametresini bekliyor
             ProgramGoruntuleme programGoruntulemeForm =
-                new ProgramGoruntuleme(_dersler, _ogrenciler, _bolum, _baslangic, _bekleme, _ayni, _bitis);
+                new ProgramGoruntuleme(_dersler, _ogrenciler, _bolum, _baslangic, _bekleme, _ayni, _bitis, _sinavTur);
             programGoruntulemeForm.Show();
             this.Hide();
         }

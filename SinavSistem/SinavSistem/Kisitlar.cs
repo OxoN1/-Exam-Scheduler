@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Drawing;
 using System.Windows.Forms;
 
 namespace SinavSistem
@@ -16,6 +17,15 @@ namespace SinavSistem
             _dersler = dersler;
             _ogrenciler = ogrenciler;
             _bolum = bolum;
+
+            // Var olan designer öğesi comboBox1 kullanılsın.
+            if (comboBox1 != null)
+            {
+                comboBox1.DropDownStyle = ComboBoxStyle.DropDownList;
+                comboBox1.Items.Clear();
+                comboBox1.Items.AddRange(new object[] { "Vize", "Final", "Bütünleme" });
+                comboBox1.SelectedIndex = 0;
+            }
         }
 
         private void Kisitlar_Load(object sender, EventArgs e)
@@ -47,8 +57,13 @@ namespace SinavSistem
                 ders.SinavSuresi = sure;
             }
 
-            // DersDuzenleme formunu aç ve değerleri aktar
-            DersDuzenleme dersDuzenlemeForm = new DersDuzenleme(_dersler, _ogrenciler, _bolum, baslangic, bekleme, ayni, sureText, bitis);
+            // Seçilen sınav türü (designer combobox kullanılıyor)
+            string sinavTur = "Vize";
+            if (comboBox1 != null && comboBox1.SelectedItem != null)
+                sinavTur = comboBox1.SelectedItem.ToString();
+
+            // DersDuzenleme formunu aç ve değerleri aktar (yeni parametre sinavTur eklendi)
+            DersDuzenleme dersDuzenlemeForm = new DersDuzenleme(_dersler, _ogrenciler, _bolum, baslangic, bekleme, ayni, sureText, bitis, sinavTur);
             dersDuzenlemeForm.Show();
 
             this.Hide();
