@@ -16,7 +16,7 @@ namespace SinavSistem
         private List<Ogrenci> _ogrenciler;
         private List<Ders> _dersler;
         private string _bolum;
-        private string connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=freddyk123;";
+        private string connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=12345;";
         public string _baslangic { get; set; }
         public string _bekleme { get; set; }
         public string _bitis { get; set; }
@@ -114,12 +114,25 @@ namespace SinavSistem
 
             while (gruplar.Values.Any(q => q.Count > 0))
             {
-                foreach (var grup in gruplar.Values.ToList())
+                int sure = 60; // Varsayılan süre
+                string sonIslenenSinif = null; // Son işlenen sınıfı takip et
+                
+                foreach (var kvp in gruplar.ToList())
                 {
+                    string sinif = kvp.Key;
+                    var grup = kvp.Value;
+                    
                     if (grup.Count == 0) continue;
 
+                    // Aynı saatte aynı sınıfın arka arkaya gelmesini engelle (_ayni=false durumunda)
+                    if (!_ayni && sonIslenenSinif != null && sinif == sonIslenenSinif)
+                    {
+                        continue; // Bu dersi atla, başka gruptan ders varsa onu al
+                    }
+
                     Ders ders = grup.Dequeue();
-                    int sure = ders.SinavSuresi ?? 60;
+                    string buSinif = sinif; // Bu sınıfı not et
+                    sure = ders.SinavSuresi ?? 60;
                     DateTime baslangic = currentTime;
                     DateTime bitis = baslangic.AddMinutes(sure);
 
@@ -130,20 +143,23 @@ namespace SinavSistem
                         bitis = baslangic.AddMinutes(sure);
                     }
 
-                    // Çakışma kontrolü
-                    while (bloklar.Any(b => (baslangic < b.Item2 && bitis > b.Item1)))
+                    // Çakışma kontrolü - sadece _ayni true ise (checkbox işaretli ise)
+                    if (_ayni)
                     {
-                        baslangic = bloklar
-                            .Where(b => baslangic < b.Item2)
-                            .Max(b => b.Item2)
-                            .AddMinutes(int.Parse(_bekleme));
-
-                        bitis = baslangic.AddMinutes(sure);
-
-                        if (bitis.TimeOfDay > gunSonu)
+                        while (bloklar.Any(b => (baslangic < b.Item2 && bitis > b.Item1)))
                         {
-                            baslangic = baslangic.AddDays(1).Date + baslangicSaat;
+                            baslangic = bloklar
+                                .Where(b => baslangic < b.Item2)
+                                .Max(b => b.Item2)
+                                .AddMinutes(int.Parse(_bekleme));
+
                             bitis = baslangic.AddMinutes(sure);
+
+                            if (bitis.TimeOfDay > gunSonu)
+                            {
+                                baslangic = baslangic.AddDays(1).Date + baslangicSaat;
+                                bitis = baslangic.AddMinutes(sure);
+                            }
                         }
                     }
 
@@ -152,15 +168,53 @@ namespace SinavSistem
 
                     // Akıllı derslik ataması
                     var atamaSonucu = AkilliDerslikAtama(ders, derslikler, baslangic);
+                    
+                    // Derslik kalmadıysa veya kapasite yetersizse, dersi tekrar kuyruğa geri ekle ve bu saati atla
+                    bool derslikYetersiz = atamaSonucu.Durum == "⚠ Derslik yok" || atamaSonucu.Durum.StartsWith("⚠ Yetersiz");
+                    
+                    if (derslikYetersiz && !_ayni)
+                    {
+                        // _ayni false ise: Tüm derslikler dolana kadar aynı saatte yerleştir, dolunca sonraki saate geç
+                        grup.Enqueue(ders);
+                        bloklar.RemoveAt(bloklar.Count - 1);
+                        ders.SinavZamani = null;
+                        ders.SinavYeriList = null; // Derslik listesini temizle ki sonraki seferde doğru kontrol edilebilsin
+                        break;
+                    }
+                    else if (derslikYetersiz && _ayni)
+                    {
+                        // _ayni true ise: Kapasite yetersizliğinde sonraki saate geç
+                        grup.Enqueue(ders);
+                        bloklar.RemoveAt(bloklar.Count - 1);
+                        ders.SinavZamani = null;
+                        ders.SinavYeriList = null; // Derslik listesini temizle ki sonraki seferde doğru kontrol edilebilsin
+                        continue;
+                    }
+                    
                     GrideSatirEkle(ders, baslangic, bitis, atamaSonucu);
+                    sonIslenenSinif = buSinif; // Başarıyla yerleştirildi, sınıfı işaretle
 
-                    currentTime = bitis.AddMinutes(int.Parse(_bekleme));
-                    if (currentTime.TimeOfDay > gunSonu)
-                        currentTime = currentTime.AddDays(1).Date + baslangicSaat;
+                    // currentTime'ı sadece _ayni true ise güncelle (çakışma kontrolü varsa)
+                    // _ayni false ise aynı saatte birden fazla sınav yerleştirilebilir
+                    if (_ayni)
+                    {
+                        currentTime = bitis.AddMinutes(int.Parse(_bekleme));
+                        if (currentTime.TimeOfDay > gunSonu)
+                            currentTime = currentTime.AddDays(1).Date + baslangicSaat;
+                    }
 
                     // Tek tıklamada detay form aç (handler bir kez eklenir)
                     dataGridView1.CellClick -= dataGridView1_CellClick;
                     dataGridView1.CellClick += dataGridView1_CellClick;
+                }
+                
+                // _ayni false ise (çakışma kontrolü kapalı), tüm gruplar için aynı zamanı kullan
+                // Derslik kalmadıysa veya normal ilerleme varsa sonraki zaman dilimine geç
+                if (!_ayni)
+                {
+                    currentTime = currentTime.AddMinutes(sure + int.Parse(_bekleme));
+                    if (currentTime.TimeOfDay > gunSonu)
+                        currentTime = currentTime.AddDays(1).Date + baslangicSaat;
                 }
             }
         }
@@ -225,7 +279,7 @@ namespace SinavSistem
 
             // Kullanılabilir derslikleri filtrele ve öncelikli sırala
             var kullanilabilirDerslikler = tumDerslikler
-                .Where(dl => !kullanilanDerslikKodlari.Contains(dl.DerslikKodu))
+                .Where(dl => !kullanilanDerslikKodlari.Contains(dl.DerslikKodu?.Trim() ?? ""))
                 .OrderByDescending(dl => dl.BolumAdi == ders.Bolum) // Önce aynı bölümün derslikleri
                 .ThenByDescending(dl => dl.Kapasite) // Sonra kapasiteye göre
                 .ToList();
@@ -250,15 +304,7 @@ namespace SinavSistem
                 result.YeterliKapasite = false;
                 ders.SinavYeriList = new List<string>();
 
-                MessageBox.Show(
-                    $"UYARI: {ders.Kod} - {ders.Ad}\n\n" +
-                    $"Bu saat için kullanılabilir derslik kalmadı!\n" +
-                    $"Sınav Saati: {sinavZamani:dd.MM.yyyy HH:mm}\n\n" +
-                    $"Lütfen sınav saatini değiştirin veya paralel sınav sayısını azaltın.",
-                    "Derslik Bulunamadı",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
-
+                // Uyarı vermeden sessizce döndür, sonraki saatte tekrar denesin
                 return result;
             }
 
@@ -358,17 +404,8 @@ namespace SinavSistem
             {
                 result.Durum = $"⚠ Yetersiz ({kalanOgrenci})";
                 result.YeterliKapasite = false;
-
-                MessageBox.Show(
-                    $"UYARI: {ders.Kod} - {ders.Ad}\n\n" +
-                    $"Toplam Öğrenci: {result.OgrenciSayisi}\n" +
-                    $"Atanan Kapasite: {result.ToplamAtananKapasite}\n" +
-                    $"Yetersiz: {kalanOgrenci} öğrenci için yer yok!\n\n" +
-                    $"Atanan Derslikler:\n{string.Join("\n", result.AtananDerslikDetay.Select(d => $"  • {d.DerslikAdi} ({d.DerslikKodu}): {d.AtananOgrenci}/{d.Kapasite}"))}\n\n" +
-                    $"Lütfen ek derslik ekleyin veya sınav saatini değiştirin.",
-                    "Kapasite Yetersiz",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Warning);
+                
+                // Uyarı vermeden devam et, mevcut kapasite kadar yerleştir
             }
             else
             {
@@ -431,7 +468,9 @@ namespace SinavSistem
 
             // Derslik detay haritası (KapasiteEn / KapasiteBoy için)
             var tumDerslikler = GetDerslikler(_bolum);
-            var derslikHarita = tumDerslikler.ToDictionary(d => d.DerslikKodu, StringComparer.OrdinalIgnoreCase);
+            var derslikHarita = tumDerslikler
+                .GroupBy(d => d.DerslikKodu, StringComparer.OrdinalIgnoreCase)
+                .ToDictionary(g => g.Key, g => g.First(), StringComparer.OrdinalIgnoreCase);
 
             using (var form = new AtananOgrencilerForm(info.Ders, perRoom, _ogrenciler, derslikHarita))
             {
@@ -459,7 +498,9 @@ namespace SinavSistem
 
             // 2) Kullanılacak derslik listesi ve kapasiteleri
             var tumDerslikler = GetDerslikler(_bolum);
-            var derslikKapasiteHaritasi = tumDerslikler.ToDictionary(d => d.DerslikKodu, d => d.Kapasite, StringComparer.OrdinalIgnoreCase);
+            var derslikKapasiteHaritasi = tumDerslikler
+                .GroupBy(d => d.DerslikKodu, StringComparer.OrdinalIgnoreCase)
+                .ToDictionary(g => g.Key, g => g.First().Kapasite, StringComparer.OrdinalIgnoreCase);
 
             List<string> seciliDerslikler;
             if (ders.SinavYeriList != null && ders.SinavYeriList.Count > 0)
@@ -538,10 +579,20 @@ namespace SinavSistem
                             cmd.Parameters.AddWithValue("@bolum", bolum);
                         }
 
+                        var eklenenKodlar = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+
                         using (var reader = cmd.ExecuteReader())
                         {
                             while (reader.Read())
                             {
+                                string derslikKodu = reader["derslik_kodu"].ToString();
+                                
+                                // Derslik kodu zaten eklenmişse atla (duplicate kontrolü)
+                                if (eklenenKodlar.Contains(derslikKodu))
+                                    continue;
+                                
+                                eklenenKodlar.Add(derslikKodu);
+                                
                                 int kapasite = Convert.ToInt32(reader["derslik_kapasitesi"]);
                                 int kapasiteEn = reader["enine_sira"] == DBNull.Value ? 0 : Convert.ToInt32(reader["enine_sira"]);
                                 int kapasiteBoy = reader["boyuna_sira"] == DBNull.Value ? 0 : Convert.ToInt32(reader["boyuna_sira"]);
@@ -549,7 +600,7 @@ namespace SinavSistem
                                 derslikler.Add(new Derslik
                                 {
                                     BolumAdi = reader["bolum_adi"].ToString(),
-                                    DerslikKodu = reader["derslik_kodu"].ToString(),
+                                    DerslikKodu = derslikKodu,
                                     DerslikAdi = reader["derslik_adi"].ToString(),
                                     Kapasite = kapasite,
                                     KapasiteEn = kapasiteEn,

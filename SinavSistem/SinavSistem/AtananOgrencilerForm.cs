@@ -17,7 +17,7 @@ namespace SinavSistem
 		private readonly List<Ogrenci> _tumOgrenciler;
 		private readonly Dictionary<string, Derslik> _derslikHarita; // derslikKodu -> Derslik
 		private readonly Dictionary<string, int> _derslikSiraYapisi; // derslikKodu -> sira_yapisi (bir sırada kaç kişi)
-		private readonly string _connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=freddyk123;";
+		private readonly string _connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=12345;";
 		private TabControl _tab;
 
 		public AtananOgrencilerForm(

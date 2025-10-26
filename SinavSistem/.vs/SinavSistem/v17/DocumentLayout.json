@@ -1,87 +1,12 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\Toprak\\Documents\\GitHub\\Yeni klas\u00F6r\\SinavSistemi\\SinavSistem\\",
-  "Documents": [
-    {
-      "AbsoluteMoniker": "D:0:0:{09E6BF99-F834-4283-8BFE-231B7BCAFC44}|SinavSistem\\SinavSistem.csproj|c:\\users\\toprak\\documents\\github\\yeni klas\u00F6r\\sinavsistemi\\sinavsistem\\sinavsistem\\kisitlar.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{09E6BF99-F834-4283-8BFE-231B7BCAFC44}|SinavSistem\\SinavSistem.csproj|solutionrelative:sinavsistem\\kisitlar.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09E6BF99-F834-4283-8BFE-231B7BCAFC44}|SinavSistem\\SinavSistem.csproj|c:\\users\\toprak\\documents\\github\\yeni klas\u00F6r\\sinavsistemi\\sinavsistem\\sinavsistem\\kisitlar.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{09E6BF99-F834-4283-8BFE-231B7BCAFC44}|SinavSistem\\SinavSistem.csproj|solutionrelative:sinavsistem\\kisitlar.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09E6BF99-F834-4283-8BFE-231B7BCAFC44}|SinavSistem\\SinavSistem.csproj|c:\\users\\toprak\\documents\\github\\yeni klas\u00F6r\\sinavsistemi\\sinavsistem\\sinavsistem\\dersduzenleme.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{09E6BF99-F834-4283-8BFE-231B7BCAFC44}|SinavSistem\\SinavSistem.csproj|solutionrelative:sinavsistem\\dersduzenleme.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09E6BF99-F834-4283-8BFE-231B7BCAFC44}|SinavSistem\\SinavSistem.csproj|c:\\users\\toprak\\documents\\github\\yeni klas\u00F6r\\sinavsistemi\\sinavsistem\\sinavsistem\\programgoruntuleme.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{09E6BF99-F834-4283-8BFE-231B7BCAFC44}|SinavSistem\\SinavSistem.csproj|solutionrelative:sinavsistem\\programgoruntuleme.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    }
-  ],
+  "WorkspaceRootPath": "C:\\Users\\Yuars\\SinavSistemi\\SinavSistem\\",
+  "Documents": [],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": [
-        {
-          "DockedWidth": 200,
-          "SelectedChildIndex": 3,
-          "Children": [
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "Kisitlar.cs [Tasar\u0131m]",
-              "DocumentMoniker": "C:\\Users\\Toprak\\Documents\\GitHub\\Yeni klas\u00F6r\\SinavSistemi\\SinavSistem\\SinavSistem\\Kisitlar.cs",
-              "RelativeDocumentMoniker": "SinavSistem\\Kisitlar.cs",
-              "ToolTip": "C:\\Users\\Toprak\\Documents\\GitHub\\Yeni klas\u00F6r\\SinavSistemi\\SinavSistem\\SinavSistem\\Kisitlar.cs [Tasar\u0131m]",
-              "RelativeToolTip": "SinavSistem\\Kisitlar.cs [Tasar\u0131m]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T09:51:38.04Z",
-              "EditorCaption": " [Tasar\u0131m]"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "ProgramGoruntuleme.cs",
-              "DocumentMoniker": "C:\\Users\\Toprak\\Documents\\GitHub\\Yeni klas\u00F6r\\SinavSistemi\\SinavSistem\\SinavSistem\\ProgramGoruntuleme.cs",
-              "RelativeDocumentMoniker": "SinavSistem\\ProgramGoruntuleme.cs",
-              "ToolTip": "C:\\Users\\Toprak\\Documents\\GitHub\\Yeni klas\u00F6r\\SinavSistemi\\SinavSistem\\SinavSistem\\ProgramGoruntuleme.cs",
-              "RelativeToolTip": "SinavSistem\\ProgramGoruntuleme.cs",
-              "ViewState": "AgIAAPYCAAAAAAAAAAAYwAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T09:43:58.913Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "DersDuzenleme.cs",
-              "DocumentMoniker": "C:\\Users\\Toprak\\Documents\\GitHub\\Yeni klas\u00F6r\\SinavSistemi\\SinavSistem\\SinavSistem\\DersDuzenleme.cs",
-              "RelativeDocumentMoniker": "SinavSistem\\DersDuzenleme.cs",
-              "ToolTip": "C:\\Users\\Toprak\\Documents\\GitHub\\Yeni klas\u00F6r\\SinavSistemi\\SinavSistem\\SinavSistem\\DersDuzenleme.cs",
-              "RelativeToolTip": "SinavSistem\\DersDuzenleme.cs",
-              "ViewState": "AgIAAMcAAAAAAAAAAAAiwAAAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T09:43:08.319Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Kisitlar.cs",
-              "DocumentMoniker": "C:\\Users\\Toprak\\Documents\\GitHub\\Yeni klas\u00F6r\\SinavSistemi\\SinavSistem\\SinavSistem\\Kisitlar.cs",
-              "RelativeDocumentMoniker": "SinavSistem\\Kisitlar.cs",
-              "ToolTip": "C:\\Users\\Toprak\\Documents\\GitHub\\Yeni klas\u00F6r\\SinavSistemi\\SinavSistem\\SinavSistem\\Kisitlar.cs",
-              "RelativeToolTip": "SinavSistem\\Kisitlar.cs",
-              "ViewState": "AgIAADAAAAAAAAAAAAAAAGoAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-23T09:42:22.415Z",
-              "EditorCaption": ""
-            }
-          ]
-        }
-      ]
+      "DocumentGroups": []
     }
   ]
 }

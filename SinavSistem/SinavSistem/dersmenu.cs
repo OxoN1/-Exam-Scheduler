@@ -10,7 +10,7 @@ namespace SinavSistem
     {
         private List<Ders> _dersler;
         private string _bolum;
-        private string connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=freddyk123;";
+        private string connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=12345;";
 
         private Dictionary<int, string> _listBox1IndexToKod = new(); // index -> kod eşlemesi
         private Dictionary<string, List<string>> _kodToBolumler = new(); // kod -> bölümler

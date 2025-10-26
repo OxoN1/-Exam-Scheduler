@@ -17,7 +17,7 @@ namespace SinavSistem
     public partial class DerslikEkle : Form
     {
         private string _bolum;
-        string connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=freddyk123;";
+        string connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=12345;";
         public DerslikEkle(string bolum)
         {
             InitializeComponent();
@@ -120,6 +120,7 @@ namespace SinavSistem
             string sirayapisi = textBox4.Text.Trim();
             string enine = textBox5.Text.Trim();
             string boyuna = textBox6.Text.Trim();
+            string kapasiteManuel = textBox7.Text.Trim();
 
             if (derslikkodu == "" || derslikadi == "" || sirayapisi == "" || enine == "" || boyuna == "")
             {
@@ -139,7 +140,16 @@ namespace SinavSistem
                     int boyunaInt = int.TryParse(boyuna, out int b) ? b : 0;
                     int sirayapisiInt = int.TryParse(sirayapisi, out int s) ? s : 0;
 
-                    int kapasite = (int)(enineInt * boyunaInt * Math.Ceiling(sirayapisiInt / 2.0));
+                    // Manuel kapasite girildiyse onu kullan, girilmediyse otomatik hesapla
+                    int kapasite;
+                    if (!string.IsNullOrEmpty(kapasiteManuel) && int.TryParse(kapasiteManuel, out int k))
+                    {
+                        kapasite = k;
+                    }
+                    else
+                    {
+                        kapasite = (int)(enineInt * boyunaInt * Math.Ceiling(sirayapisiInt / 2.0));
+                    }
 
                     using (MySqlCommand cmd = new MySqlCommand(query, conn))
                     {

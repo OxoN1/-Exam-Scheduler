@@ -33,6 +33,7 @@
             textBox4 = new TextBox();
             textBox5 = new TextBox();
             textBox6 = new TextBox();
+            textBox7 = new TextBox();
             button1 = new Button();
             comboBox1 = new ComboBox();
             listBox1 = new ListBox();
@@ -64,7 +65,7 @@
             textBox4.Name = "textBox4";
             textBox4.PlaceholderText = "Sıra yapısı";
             textBox4.Size = new Size(261, 26);
-            textBox4.TabIndex = 3;
+            textBox4.TabIndex = 5;
             // 
             // textBox5
             // 
@@ -73,7 +74,7 @@
             textBox5.Name = "textBox5";
             textBox5.PlaceholderText = "Enine Sıra Sayısı";
             textBox5.Size = new Size(261, 26);
-            textBox5.TabIndex = 4;
+            textBox5.TabIndex = 3;
             // 
             // textBox6
             // 
@@ -82,11 +83,20 @@
             textBox6.Name = "textBox6";
             textBox6.PlaceholderText = "Boyuna Sıra Sayısı";
             textBox6.Size = new Size(261, 26);
-            textBox6.TabIndex = 5;
+            textBox6.TabIndex = 4;
+            // 
+            // textBox7
+            // 
+            textBox7.Location = new Point(198, 354);
+            textBox7.Margin = new Padding(2);
+            textBox7.Name = "textBox7";
+            textBox7.PlaceholderText = "Kapasite (Opsiyonel)";
+            textBox7.Size = new Size(261, 26);
+            textBox7.TabIndex = 6;
             // 
             // button1
             // 
-            button1.Location = new Point(370, 370);
+            button1.Location = new Point(370, 400);
             button1.Margin = new Padding(2);
             button1.Name = "button1";
             button1.Size = new Size(89, 32);
@@ -115,7 +125,7 @@
             // 
             // button2
             // 
-            button2.Location = new Point(370, 407);
+            button2.Location = new Point(370, 437);
             button2.Name = "button2";
             button2.Size = new Size(89, 32);
             button2.TabIndex = 10;
@@ -132,6 +142,7 @@
             Controls.Add(listBox1);
             Controls.Add(comboBox1);
             Controls.Add(button1);
+            Controls.Add(textBox7);
             Controls.Add(textBox6);
             Controls.Add(textBox5);
             Controls.Add(textBox4);
@@ -151,6 +162,7 @@
         private TextBox textBox4;
         private TextBox textBox5;
         private TextBox textBox6;
+        private TextBox textBox7;
         private Button button1;
         private ComboBox comboBox1;
         private ListBox listBox1;
