@@ -43,11 +43,20 @@ namespace SinavSistem
             bool ayni = checkBox1.Checked;
             string sureText = textBox3.Text;
             string bitis = textBox4.Text;
+            DateTime programBaslangicTarihi = dateTimePickerBaslangic.Value.Date;
+            DateTime programBitisTarihi = dateTimePickerBitis.Value.Date;
 
             // textBox3.Text geçerli bir sayı mı kontrol et
             if (!int.TryParse(sureText, out int sure))
             {
                 MessageBox.Show("Lütfen geçerli bir sınav süresi girin.");
+                return;
+            }
+
+            // Tarih doğrulaması
+            if (programBitisTarihi < programBaslangicTarihi)
+            {
+                MessageBox.Show("Bitiş tarihi başlangıç tarihinden önce olamaz.");
                 return;
             }
 
@@ -79,8 +88,20 @@ namespace SinavSistem
                 return;
             }
 
-            // DersDuzenleme formunu aç ve değerleri aktar
-            DersDuzenleme dersDuzenlemeForm = new DersDuzenleme(_dersler, _ogrenciler, _bolum, baslangic, bekleme, ayni, sureText, bitis, sinavTur, secilenGunler);
+            // DersDuzenleme formunu aç ve değerleri aktar (program başlangıç/bitiş tarihleri ile)
+            DersDuzenleme dersDuzenlemeForm = new DersDuzenleme(
+                _dersler,
+                _ogrenciler,
+                _bolum,
+                baslangic,
+                bekleme,
+                ayni,
+                sureText,
+                bitis,
+                sinavTur,
+                secilenGunler,
+                programBaslangicTarihi,
+                programBitisTarihi);
             dersDuzenlemeForm.Show();
 
             this.Hide();

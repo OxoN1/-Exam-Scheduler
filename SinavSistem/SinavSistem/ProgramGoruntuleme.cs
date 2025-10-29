@@ -24,6 +24,8 @@ namespace SinavSistem
 
         private string _sinavTur; // Yeni alan
         private List<DayOfWeek> _secilenGunler; // Seçilen günler
+        private DateTime _programBaslangicTarihi;
+        private DateTime _programBitisTarihi;
 
         private class RowInfo
         {
@@ -41,7 +43,9 @@ namespace SinavSistem
             bool ayni,
             string bitis,
             string sinavTur,
-            List<DayOfWeek> secilenGunler)
+            List<DayOfWeek> secilenGunler,
+            DateTime programBaslangicTarihi,
+            DateTime programBitisTarihi)
         {
             InitializeComponent();
 
@@ -54,6 +58,8 @@ namespace SinavSistem
             _bitis = bitis;
             _sinavTur = sinavTur;
             _secilenGunler = secilenGunler;
+            _programBaslangicTarihi = programBaslangicTarihi.Date;
+            _programBitisTarihi = programBitisTarihi.Date;
         }
 
         private void ProgramGoruntuleme_Load(object sender, EventArgs e)
@@ -80,7 +86,7 @@ namespace SinavSistem
 
             TimeSpan baslangicSaat = TimeSpan.Parse(_baslangic);
             TimeSpan gunSonu = TimeSpan.Parse(_bitis);
-            DateTime currentTime = GetNextMonday(DateTime.Today).Date + baslangicSaat;
+            DateTime currentTime = _programBaslangicTarihi.Date + baslangicSaat;
 
             List<Tuple<DateTime, DateTime>> bloklar = new List<Tuple<DateTime, DateTime>>();
             var derslikler = GetDerslikler(_bolum);
@@ -126,6 +132,11 @@ namespace SinavSistem
                     var grup = kvp.Value;
                     
                     if (grup.Count == 0) continue;
+                    if (currentTime.Date > _programBitisTarihi)
+                    {
+                        MessageBox.Show("Bitiş tarihinden sonra sınav yerleştirilemez. Kalan dersler programa eklenemedi.", "Tarih Aralığı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
+                    }
 
                     // Aynı saatte aynı sınıfın arka arkaya gelmesini engelle (_ayni=false durumunda)
                     if (!_ayni && sonIslenenSinif != null && sinif == sonIslenenSinif)
@@ -146,6 +157,13 @@ namespace SinavSistem
                         bitis = baslangic.AddMinutes(sure);
                     }
 
+                    // Başlangıç tarihi aralığı kontrolü
+                    if (baslangic.Date < _programBaslangicTarihi)
+                    {
+                        baslangic = _programBaslangicTarihi.Date + baslangicSaat;
+                        bitis = baslangic.AddMinutes(sure);
+                    }
+
                     // Seçilen günlere ait kontrol - eğer bugün seçilmemişse sonraki seçilen güne geç
                     while (_secilenGunler != null && !_secilenGunler.Contains(baslangic.DayOfWeek))
                     {
@@ -157,6 +175,11 @@ namespace SinavSistem
                         {
                             baslangic = baslangic.AddDays(1).Date + baslangicSaat;
                             bitis = baslangic.AddMinutes(sure);
+                        }
+                        if (baslangic.Date > _programBitisTarihi)
+                        {
+                            MessageBox.Show("Bitiş tarihinden sonra sınav yerleştirilemez. Kalan dersler programa eklenemedi.", "Tarih Aralığı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            return;
                         }
                     }
 
@@ -189,6 +212,16 @@ namespace SinavSistem
                                     baslangic = baslangic.AddDays(1).Date + baslangicSaat;
                                     bitis = baslangic.AddMinutes(sure);
                                 }
+                                if (baslangic.Date > _programBitisTarihi)
+                                {
+                                    MessageBox.Show("Bitiş tarihinden sonra sınav yerleştirilemez. Kalan dersler programa eklenemedi.", "Tarih Aralığı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                                    return;
+                                }
+                            }
+                            if (baslangic.Date > _programBitisTarihi)
+                            {
+                                MessageBox.Show("Bitiş tarihinden sonra sınav yerleştirilemez. Kalan dersler programa eklenemedi.", "Tarih Aralığı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                                return;
                             }
                         }
                     }
@@ -237,6 +270,11 @@ namespace SinavSistem
                         {
                             currentTime = currentTime.AddDays(1).Date + baslangicSaat;
                         }
+                        if (currentTime.Date > _programBitisTarihi)
+                        {
+                            MessageBox.Show("Bitiş tarihinden sonra sınav yerleştirilemez. Kalan dersler programa eklenemedi.", "Tarih Aralığı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                            return;
+                        }
                     }
 
                     // Tek tıklamada detay form aç (handler bir kez eklenir)
@@ -256,6 +294,11 @@ namespace SinavSistem
                     while (_secilenGunler != null && !_secilenGunler.Contains(currentTime.DayOfWeek))
                     {
                         currentTime = currentTime.AddDays(1).Date + baslangicSaat;
+                    }
+                    if (currentTime.Date > _programBitisTarihi)
+                    {
+                        MessageBox.Show("Bitiş tarihinden sonra sınav yerleştirilemez. Kalan dersler programa eklenemedi.", "Tarih Aralığı", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                        return;
                     }
                 }
             }

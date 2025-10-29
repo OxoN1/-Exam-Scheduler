@@ -48,6 +48,10 @@
             checkBoxCumartesi = new CheckBox();
             checkBoxPazar = new CheckBox();
             label6 = new Label();
+            label7 = new Label();
+            label8 = new Label();
+            dateTimePickerBaslangic = new DateTimePicker();
+            dateTimePickerBitis = new DateTimePicker();
             SuspendLayout();
             // 
             // checkBox1
@@ -86,7 +90,7 @@
             // 
             // button2
             // 
-            button2.Location = new Point(138, 245);
+            button2.Location = new Point(138, 311);
             button2.Margin = new Padding(2, 2, 2, 2);
             button2.Name = "button2";
             button2.Size = new Size(90, 26);
@@ -266,12 +270,51 @@
             label6.Size = new Size(167, 19);
             label6.TabIndex = 22;
             label6.Text = "Sınav Yapılacak Günler:";
+
+            // 
+            // label7
+            // 
+            label7.AutoSize = true;
+            label7.Location = new Point(143, 20);
+            label7.Name = "label7";
+            label7.Size = new Size(157, 19);
+            label7.TabIndex = 23;
+            label7.Text = "Program Başlangıç Tarihi";
+            // 
+            // label8
+            // 
+            label8.AutoSize = true;
+            label8.Location = new Point(143, 50);
+            label8.Name = "label8";
+            label8.Size = new Size(135, 19);
+            label8.TabIndex = 24;
+            label8.Text = "Program Bitiş Tarihi";
+            // 
+            // dateTimePickerBaslangic
+            // 
+            dateTimePickerBaslangic.Format = DateTimePickerFormat.Short;
+            dateTimePickerBaslangic.Location = new Point(306, 16);
+            dateTimePickerBaslangic.Name = "dateTimePickerBaslangic";
+            dateTimePickerBaslangic.Size = new Size(156, 26);
+            dateTimePickerBaslangic.TabIndex = 25;
+            // 
+            // dateTimePickerBitis
+            // 
+            dateTimePickerBitis.Format = DateTimePickerFormat.Short;
+            dateTimePickerBitis.Location = new Point(306, 46);
+            dateTimePickerBitis.Name = "dateTimePickerBitis";
+            dateTimePickerBitis.Size = new Size(156, 26);
+            dateTimePickerBitis.TabIndex = 26;
             // 
             // Kisitlar
             // 
             AutoScaleDimensions = new SizeF(8F, 19F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(809, 446);
+            Controls.Add(dateTimePickerBitis);
+            Controls.Add(dateTimePickerBaslangic);
+            Controls.Add(label8);
+            Controls.Add(label7);
             Controls.Add(label6);
             Controls.Add(checkBoxPazar);
             Controls.Add(checkBoxCumartesi);
@@ -322,5 +365,9 @@
         private CheckBox checkBoxCumartesi;
         private CheckBox checkBoxPazar;
         private Label label6;
+        private Label label7;
+        private Label label8;
+        private DateTimePicker dateTimePickerBaslangic;
+        private DateTimePicker dateTimePickerBitis;
     }
 }
