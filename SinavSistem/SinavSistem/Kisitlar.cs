@@ -62,8 +62,25 @@ namespace SinavSistem
             if (comboBox1 != null && comboBox1.SelectedItem != null)
                 sinavTur = comboBox1.SelectedItem.ToString();
 
-            // DersDuzenleme formunu aç ve değerleri aktar (yeni parametre sinavTur eklendi)
-            DersDuzenleme dersDuzenlemeForm = new DersDuzenleme(_dersler, _ogrenciler, _bolum, baslangic, bekleme, ayni, sureText, bitis, sinavTur);
+            // Seçilen günleri al
+            List<DayOfWeek> secilenGunler = new List<DayOfWeek>();
+            if (checkBoxPazartesi.Checked) secilenGunler.Add(DayOfWeek.Monday);
+            if (checkBoxSali.Checked) secilenGunler.Add(DayOfWeek.Tuesday);
+            if (checkBoxCarsamba.Checked) secilenGunler.Add(DayOfWeek.Wednesday);
+            if (checkBoxPersembe.Checked) secilenGunler.Add(DayOfWeek.Thursday);
+            if (checkBoxCuma.Checked) secilenGunler.Add(DayOfWeek.Friday);
+            if (checkBoxCumartesi.Checked) secilenGunler.Add(DayOfWeek.Saturday);
+            if (checkBoxPazar.Checked) secilenGunler.Add(DayOfWeek.Sunday);
+
+            // En az bir gün seçilmiş olmalı
+            if (secilenGunler.Count == 0)
+            {
+                MessageBox.Show("Lütfen en az bir gün seçin!");
+                return;
+            }
+
+            // DersDuzenleme formunu aç ve değerleri aktar
+            DersDuzenleme dersDuzenlemeForm = new DersDuzenleme(_dersler, _ogrenciler, _bolum, baslangic, bekleme, ayni, sureText, bitis, sinavTur, secilenGunler);
             dersDuzenlemeForm.Show();
 
             this.Hide();

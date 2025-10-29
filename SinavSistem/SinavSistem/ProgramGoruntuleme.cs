@@ -23,6 +23,7 @@ namespace SinavSistem
         public bool _ayni { get; set; }
 
         private string _sinavTur; // Yeni alan
+        private List<DayOfWeek> _secilenGunler; // Seçilen günler
 
         private class RowInfo
         {
@@ -30,7 +31,7 @@ namespace SinavSistem
             public DateTime Baslangic { get; set; }
         }
 
-        // Yapıcıya sinavTur parametresi eklendi (en son parametre)
+        // Yapıcıya sinavTur ve secilenGunler parametresi eklendi
         public ProgramGoruntuleme(
             List<Ders> dersler,
             List<Ogrenci> ogrenciler,
@@ -39,7 +40,8 @@ namespace SinavSistem
             string bekleme,
             bool ayni,
             string bitis,
-            string sinavTur)
+            string sinavTur,
+            List<DayOfWeek> secilenGunler)
         {
             InitializeComponent();
 
@@ -51,6 +53,7 @@ namespace SinavSistem
             _ayni = ayni;
             _bitis = bitis;
             _sinavTur = sinavTur;
+            _secilenGunler = secilenGunler;
         }
 
         private void ProgramGoruntuleme_Load(object sender, EventArgs e)
@@ -143,6 +146,20 @@ namespace SinavSistem
                         bitis = baslangic.AddMinutes(sure);
                     }
 
+                    // Seçilen günlere ait kontrol - eğer bugün seçilmemişse sonraki seçilen güne geç
+                    while (_secilenGunler != null && !_secilenGunler.Contains(baslangic.DayOfWeek))
+                    {
+                        baslangic = baslangic.AddDays(1).Date + baslangicSaat;
+                        bitis = baslangic.AddMinutes(sure);
+                        
+                        // Gün sonu kontrolünü de yap
+                        if (bitis.TimeOfDay > gunSonu)
+                        {
+                            baslangic = baslangic.AddDays(1).Date + baslangicSaat;
+                            bitis = baslangic.AddMinutes(sure);
+                        }
+                    }
+
                     // Çakışma kontrolü - sadece _ayni true ise (checkbox işaretli ise)
                     if (_ayni)
                     {
@@ -159,6 +176,19 @@ namespace SinavSistem
                             {
                                 baslangic = baslangic.AddDays(1).Date + baslangicSaat;
                                 bitis = baslangic.AddMinutes(sure);
+                            }
+                            
+                            // Seçilen günlere ait kontrol
+                            while (_secilenGunler != null && !_secilenGunler.Contains(baslangic.DayOfWeek))
+                            {
+                                baslangic = baslangic.AddDays(1).Date + baslangicSaat;
+                                bitis = baslangic.AddMinutes(sure);
+                                
+                                if (bitis.TimeOfDay > gunSonu)
+                                {
+                                    baslangic = baslangic.AddDays(1).Date + baslangicSaat;
+                                    bitis = baslangic.AddMinutes(sure);
+                                }
                             }
                         }
                     }
@@ -201,6 +231,12 @@ namespace SinavSistem
                         currentTime = bitis.AddMinutes(int.Parse(_bekleme));
                         if (currentTime.TimeOfDay > gunSonu)
                             currentTime = currentTime.AddDays(1).Date + baslangicSaat;
+                        
+                        // Seçilen günlere ait kontrol - currentTime güncellemesinde
+                        while (_secilenGunler != null && !_secilenGunler.Contains(currentTime.DayOfWeek))
+                        {
+                            currentTime = currentTime.AddDays(1).Date + baslangicSaat;
+                        }
                     }
 
                     // Tek tıklamada detay form aç (handler bir kez eklenir)
@@ -215,6 +251,12 @@ namespace SinavSistem
                     currentTime = currentTime.AddMinutes(sure + int.Parse(_bekleme));
                     if (currentTime.TimeOfDay > gunSonu)
                         currentTime = currentTime.AddDays(1).Date + baslangicSaat;
+                    
+                    // Seçilen günlere ait kontrol - currentTime güncellemesinde (_ayni=false durumu)
+                    while (_secilenGunler != null && !_secilenGunler.Contains(currentTime.DayOfWeek))
+                    {
+                        currentTime = currentTime.AddDays(1).Date + baslangicSaat;
+                    }
                 }
             }
         }

@@ -40,6 +40,14 @@
             textBox4 = new TextBox();
             comboBox1 = new ComboBox();
             label5 = new Label();
+            checkBoxPazartesi = new CheckBox();
+            checkBoxSali = new CheckBox();
+            checkBoxCarsamba = new CheckBox();
+            checkBoxPersembe = new CheckBox();
+            checkBoxCuma = new CheckBox();
+            checkBoxCumartesi = new CheckBox();
+            checkBoxPazar = new CheckBox();
+            label6 = new Label();
             SuspendLayout();
             // 
             // checkBox1
@@ -166,11 +174,112 @@
             label5.TabIndex = 14;
             label5.Text = "Sınavın Türü";
             // 
+            // checkBoxPazartesi
+            // 
+            checkBoxPazartesi.AutoSize = true;
+            checkBoxPazartesi.Checked = true;
+            checkBoxPazartesi.CheckState = CheckState.Checked;
+            checkBoxPazartesi.Location = new Point(484, 88);
+            checkBoxPazartesi.Name = "checkBoxPazartesi";
+            checkBoxPazartesi.Size = new Size(92, 23);
+            checkBoxPazartesi.TabIndex = 15;
+            checkBoxPazartesi.Text = "Pazartesi";
+            checkBoxPazartesi.UseVisualStyleBackColor = true;
+            // 
+            // checkBoxSali
+            // 
+            checkBoxSali.AutoSize = true;
+            checkBoxSali.Checked = true;
+            checkBoxSali.CheckState = CheckState.Checked;
+            checkBoxSali.Location = new Point(484, 117);
+            checkBoxSali.Name = "checkBoxSali";
+            checkBoxSali.Size = new Size(64, 23);
+            checkBoxSali.TabIndex = 16;
+            checkBoxSali.Text = "Salı";
+            checkBoxSali.UseVisualStyleBackColor = true;
+            // 
+            // checkBoxCarsamba
+            // 
+            checkBoxCarsamba.AutoSize = true;
+            checkBoxCarsamba.Checked = true;
+            checkBoxCarsamba.CheckState = CheckState.Checked;
+            checkBoxCarsamba.Location = new Point(484, 146);
+            checkBoxCarsamba.Name = "checkBoxCarsamba";
+            checkBoxCarsamba.Size = new Size(90, 23);
+            checkBoxCarsamba.TabIndex = 17;
+            checkBoxCarsamba.Text = "Çarşamba";
+            checkBoxCarsamba.UseVisualStyleBackColor = true;
+            // 
+            // checkBoxPersembe
+            // 
+            checkBoxPersembe.AutoSize = true;
+            checkBoxPersembe.Checked = true;
+            checkBoxPersembe.CheckState = CheckState.Checked;
+            checkBoxPersembe.Location = new Point(484, 175);
+            checkBoxPersembe.Name = "checkBoxPersembe";
+            checkBoxPersembe.Size = new Size(90, 23);
+            checkBoxPersembe.TabIndex = 18;
+            checkBoxPersembe.Text = "Perşembe";
+            checkBoxPersembe.UseVisualStyleBackColor = true;
+            // 
+            // checkBoxCuma
+            // 
+            checkBoxCuma.AutoSize = true;
+            checkBoxCuma.Checked = true;
+            checkBoxCuma.CheckState = CheckState.Checked;
+            checkBoxCuma.Location = new Point(484, 204);
+            checkBoxCuma.Name = "checkBoxCuma";
+            checkBoxCuma.Size = new Size(68, 23);
+            checkBoxCuma.TabIndex = 19;
+            checkBoxCuma.Text = "Cuma";
+            checkBoxCuma.UseVisualStyleBackColor = true;
+            // 
+            // checkBoxCumartesi
+            // 
+            checkBoxCumartesi.AutoSize = true;
+            checkBoxCumartesi.Checked = true;
+            checkBoxCumartesi.CheckState = CheckState.Checked;
+            checkBoxCumartesi.Location = new Point(484, 233);
+            checkBoxCumartesi.Name = "checkBoxCumartesi";
+            checkBoxCumartesi.Size = new Size(99, 23);
+            checkBoxCumartesi.TabIndex = 20;
+            checkBoxCumartesi.Text = "Cumartesi";
+            checkBoxCumartesi.UseVisualStyleBackColor = true;
+            // 
+            // checkBoxPazar
+            // 
+            checkBoxPazar.AutoSize = true;
+            checkBoxPazar.Checked = true;
+            checkBoxPazar.CheckState = CheckState.Checked;
+            checkBoxPazar.Location = new Point(484, 262);
+            checkBoxPazar.Name = "checkBoxPazar";
+            checkBoxPazar.Size = new Size(64, 23);
+            checkBoxPazar.TabIndex = 21;
+            checkBoxPazar.Text = "Pazar";
+            checkBoxPazar.UseVisualStyleBackColor = true;
+            // 
+            // label6
+            // 
+            label6.AutoSize = true;
+            label6.Location = new Point(484, 56);
+            label6.Name = "label6";
+            label6.Size = new Size(167, 19);
+            label6.TabIndex = 22;
+            label6.Text = "Sınav Yapılacak Günler:";
+            // 
             // Kisitlar
             // 
             AutoScaleDimensions = new SizeF(8F, 19F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(809, 446);
+            Controls.Add(label6);
+            Controls.Add(checkBoxPazar);
+            Controls.Add(checkBoxCumartesi);
+            Controls.Add(checkBoxCuma);
+            Controls.Add(checkBoxPersembe);
+            Controls.Add(checkBoxCarsamba);
+            Controls.Add(checkBoxSali);
+            Controls.Add(checkBoxPazartesi);
             Controls.Add(label5);
             Controls.Add(comboBox1);
             Controls.Add(textBox4);
@@ -205,5 +314,13 @@
         private TextBox textBox4;
         private ComboBox comboBox1;
         private Label label5;
+        private CheckBox checkBoxPazartesi;
+        private CheckBox checkBoxSali;
+        private CheckBox checkBoxCarsamba;
+        private CheckBox checkBoxPersembe;
+        private CheckBox checkBoxCuma;
+        private CheckBox checkBoxCumartesi;
+        private CheckBox checkBoxPazar;
+        private Label label6;
     }
 }
