@@ -12,7 +12,7 @@ namespace SinavSistem
         private List<Ogrenci> _uniqueOgrenciler; // Eklendi: Tekil öğrenciler için
         private List<Ogrenci> _aramaSonucuOgrenciler; // Arama sonrası gösterilen öğrenciler
         private string _bolum;
-        private string connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=12345;";
+        private string connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=freddyk123;";
 
         public ogrencimenu(string bolum)
         {

@@ -17,7 +17,7 @@ namespace SinavSistem
 		private readonly List<Ogrenci> _tumOgrenciler;
 		private readonly Dictionary<string, Derslik> _derslikHarita; // derslikKodu -> Derslik
 		private readonly Dictionary<string, int> _derslikSiraYapisi; // derslikKodu -> sira_yapisi (bir sırada kaç kişi)
-		private readonly string _connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=12345;";
+		private readonly string _connectionString = "Server=localhost;Database=sinavsistemi;Uid=root;Pwd=freddyk123;";
 		private TabControl _tab;
 
 		public AtananOgrencilerForm(
@@ -371,90 +371,191 @@ namespace SinavSistem
 						// PDF oluştur
 						using (var doc = new PdfDocument())
 						{
-							var page = doc.AddPage();
-							page.Orientation = PdfSharp.PageOrientation.Landscape;
-							var gfx = XGraphics.FromPdfPage(page);
-
+							// Sabitler
 							const double margin = 40;
-							double availW = page.Width.Point - 2 * margin;
-							double availH = page.Height.Point - 2 * margin;
-
-							// PDF için layout hesaplama (bench gap daha geniş)
 							double pdfBenchGapExtra = 20;
 							double pdfSeatGap = 8;
+							const double minBoxSize = 22; // okunabilir minimum; gerekirse arttırılabilir
 
-							int colsCount = benchesCount * seatsPerBench;
-							double totalBenchGaps = (benchesCount - 1) * pdfBenchGapExtra;
-							double totalSeatGaps = (colsCount + 1) * pdfSeatGap;
-							double boxW = (availW - totalBenchGaps - totalSeatGaps) / Math.Max(1, colsCount);
-							double boxH = (availH - (rowsCount + 1) * pdfSeatGap) / Math.Max(1, rowsCount);
-							double boxSize = Math.Max(20, Math.Min(boxW, boxH)); // minimum okunabilir boyut
+							// İlk sayfadan önce sayfa boyutunu al (A4 landscape kullanılıyor)
+							// Sayfa yaratıp ölçü alacağız ama asıl içeriği sayfa başına bölerek ekleyeceğiz.
+							// Bunun için döngü içerisinde yeni sayfa oluşturacağız.
 
-							// table background
-							var tableRect = new XRect(margin, margin, availW, availH);
-							gfx.DrawRectangle(XBrushes.LightGray, tableRect);
+							// Bu helper kombinasyon aramasını yapar: benchesPerPage ve rowsPerPage belirlenir
+							int chosenBenchesPerPage = 1;
+							int chosenRowsPerPage = 1;
+							double chosenBoxSize = minBoxSize;
 
-							// fontlar
-							var headFont = new XFont("Arial", Math.Max(8, boxSize * 0.12), XFontStyleEx.Bold);
-							var titleFont = new XFont("Arial", 14, XFontStyleEx.Bold);
+							// Deneme yapabilmek için bir "örnek sayfa" oluşturup ölçü alıyoruz
+							var tmpPage = doc.AddPage();
+							tmpPage.Orientation = PdfSharp.PageOrientation.Landscape;
+							double availW = tmpPage.Width.Point - 2 * margin;
+							double availH = tmpPage.Height.Point - 2 * margin;
+							doc.Pages.RemoveAt(0); // geçici sayfayı kaldır
 
-							// yardımcı: font yüksekliği almak için güvenli çağrı kullanacağız
-							double headFontHeight = GetFontHeight(headFont, gfx);
-
-							for (int r = 0; r < rowsCount; r++)
+							bool found = false;
+							// Öncelik: daha fazla bench ve daha fazla row içeren kombinasyonları tercih et
+							for (int bpp = benchesCount; bpp >= 1 && !found; bpp--)
 							{
-								for (int b = 0; b < benchesCount; b++)
+								for (int rpp = rowsCount; rpp >= 1; rpp--)
 								{
-									for (int p = 0; p < seatsPerBench; p++)
+									int colsCountPage = bpp * seatsPerBench;
+									double totalBenchGapsPage = Math.Max(0, (bpp - 1)) * pdfBenchGapExtra;
+									double totalSeatGapsPage = (colsCountPage + 1) * pdfSeatGap;
+									double boxW = (availW - totalBenchGapsPage - totalSeatGapsPage) / Math.Max(1, colsCountPage);
+
+									double totalRowSeatGaps = (rpp + 1) * pdfSeatGap;
+									double boxH = (availH - totalRowSeatGaps) / Math.Max(1, rpp);
+
+									double boxSize = Math.Min(boxW, boxH);
+
+									if (boxSize >= minBoxSize)
 									{
-										int visualColIndex = b * seatsPerBench + p;
-										double x = margin + pdfSeatGap + visualColIndex * (boxSize + pdfSeatGap) + b * pdfBenchGapExtra;
-										double y = margin + pdfSeatGap + r * (boxSize + pdfSeatGap);
+										chosenBenchesPerPage = bpp;
+										chosenRowsPerPage = rpp;
+										chosenBoxSize = boxSize;
+										found = true;
+										break;
+									}
+								}
+							}
 
-										var seatRect = new XRect(x, y, boxSize, boxSize);
-										gfx.DrawRectangle(XPens.Black, XBrushes.White, seatRect);
+							// Eğer hiçbir kombinasyon minBoxSize'a ulaşmadıysa en uygun (en büyük) kombinasyonu seçelim:
+							if (!found)
+							{
+								double bestScore = -1;
+								for (int bpp = benchesCount; bpp >= 1; bpp--)
+								{
+									for (int rpp = rowsCount; rpp >= 1; rpp--)
+									{
+										int colsCountPage = bpp * seatsPerBench;
+										double totalBenchGapsPage = Math.Max(0, (bpp - 1)) * pdfBenchGapExtra;
+										double totalSeatGapsPage = (colsCountPage + 1) * pdfSeatGap;
+										double boxW = (availW - totalBenchGapsPage - totalSeatGapsPage) / Math.Max(1, colsCountPage);
 
-										// başlık küçük
-										string headText = $"{r + 1}-{b + 1}.";
-										gfx.DrawString(headText, headFont, XBrushes.Black,
-											new XRect(x + 2, y + 2, boxSize - 4, headFontHeight), XStringFormats.TopCenter);
+										double totalRowSeatGaps = (rpp + 1) * pdfSeatGap;
+										double boxH = (availH - totalRowSeatGaps) / Math.Max(1, rpp);
 
-										// içerik
-										if (assign.TryGetValue((r, b, p), out var no))
+										double boxSize = Math.Min(boxW, boxH);
+										// score: daha büyük boxSize ve daha az sayfa tercih edilsin
+										double hPages = Math.Ceiling((double)benchesCount / bpp);
+										double vPages = Math.Ceiling((double)rowsCount / rpp);
+										double pages = hPages * vPages;
+										double score = boxSize - pages * 0.5;
+										if (score > bestScore)
 										{
-											var o = _tumOgrenciler.FirstOrDefault(x => string.Equals(x.OgrenciNo, no, StringComparison.OrdinalIgnoreCase));
-											string nameLine = o != null && !string.IsNullOrWhiteSpace(o.AdSoyad) ? $"{o.AdSoyad}\n{no}" : no;
-
-											var lines = nameLine.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries);
-											double textAreaTop = y + headFontHeight + 4;
-											double textAreaHeight = boxSize - headFontHeight - 8;
-											double fontSize = Math.Max(6, Math.Min(boxSize * 0.14, 12));
-											XFont currentFont = new XFont("Arial", fontSize, XFontStyleEx.Regular);
-
-											double lineHeight = GetFontHeight(currentFont, gfx);
-
-											while (lineHeight * lines.Length > textAreaHeight && fontSize > 4)
-											{
-												fontSize *= 0.9;
-												currentFont = new XFont("Arial", fontSize, XFontStyleEx.Regular);
-												lineHeight = GetFontHeight(currentFont, gfx);
-											}
-
-											double totalLinesHeight = lineHeight * lines.Length;
-											double startY = textAreaTop + Math.Max(0, (textAreaHeight - totalLinesHeight) / 2.0);
-
-											for (int li = 0; li < lines.Length; li++)
-											{
-												gfx.DrawString(lines[li].Trim(), currentFont, XBrushes.Black,
-													new XRect(x + 4, startY + li * lineHeight, boxSize - 8, lineHeight), XStringFormats.Center);
-											}
+											bestScore = score;
+											chosenBenchesPerPage = bpp;
+											chosenRowsPerPage = rpp;
+											chosenBoxSize = boxSize;
 										}
 									}
 								}
 							}
 
-							// Üst bilgilendirme
-							gfx.DrawString($"{_ders.Kod} - {_ders.Ad}  |  Derslik: {derslikKodu}", titleFont, XBrushes.Black, new XRect(margin, 10, page.Width.Point - 2 * margin, 24), XStringFormats.TopLeft);
+							// Hesaplanan değerlerle kaç sayfa olacağını belirle
+							int horizPages = (int)Math.Ceiling((double)benchesCount / chosenBenchesPerPage);
+							int vertPages = (int)Math.Ceiling((double)rowsCount / chosenRowsPerPage);
+							int totalPages = horizPages * vertPages;
+
+							// Fontlar için küçük ayar (boxSize'a bağlı)
+							// sayfa döngüsü
+							int globalPageIndex = 0;
+							for (int py = 0; py < vertPages; py++)
+							{
+								for (int px = 0; px < horizPages; px++)
+								{
+									globalPageIndex++;
+									var page = doc.AddPage();
+									page.Orientation = PdfSharp.PageOrientation.Landscape;
+									var gfx = XGraphics.FromPdfPage(page);
+
+									double availW2 = page.Width.Point - 2 * margin;
+									double availH2 = page.Height.Point - 2 * margin;
+
+									// bu sayfada hangi bench ve row'lar var
+									int startBench = px * chosenBenchesPerPage;
+									int endBenchExcluded = Math.Min(benchesCount, startBench + chosenBenchesPerPage);
+									int startRow = py * chosenRowsPerPage;
+									int endRowExcluded = Math.Min(rowsCount, startRow + chosenRowsPerPage);
+
+									int colsCountPage = (endBenchExcluded - startBench) * seatsPerBench;
+									double totalBenchGapsPage = Math.Max(0, (endBenchExcluded - startBench - 1)) * pdfBenchGapExtra;
+									double totalSeatGapsPage = (colsCountPage + 1) * pdfSeatGap;
+									double boxW = (availW2 - totalBenchGapsPage - totalSeatGapsPage) / Math.Max(1, colsCountPage);
+
+									double totalRowSeatGaps = ( (endRowExcluded - startRow) + 1) * pdfSeatGap;
+									double boxH = (availH2 - totalRowSeatGaps) / Math.Max(1, (endRowExcluded - startRow));
+
+									double boxSize = Math.Max(6, Math.Min(boxW, boxH)); // küçük bir alt limit
+									// table background
+									var tableRect = new XRect(margin, margin, availW2, availH2);
+									gfx.DrawRectangle(XBrushes.LightGray, tableRect);
+
+									// fontlar
+									var headFont = new XFont("Arial", Math.Max(7, boxSize * 0.12), XFontStyleEx.Bold);
+									var titleFont = new XFont("Arial", 12, XFontStyleEx.Bold);
+
+									double headFontHeight = GetFontHeight(headFont, gfx);
+
+									// Başlık (ders bilgisi + sayfa no)
+									gfx.DrawString($"{_ders.Kod} - {_ders.Ad}  |  Derslik: {derslikKodu}    Sayfa: {globalPageIndex}/{totalPages}", titleFont, XBrushes.Black,
+										new XRect(margin, 10, page.Width.Point - 2 * margin, 24), XStringFormats.TopLeft);
+
+									// çizimler: sadece startRow..endRow-1 ve startBench..endBench-1
+									for (int r = startRow; r < endRowExcluded; r++)
+									{
+										for (int b = startBench; b < endBenchExcluded; b++)
+										{
+											for (int p = 0; p < seatsPerBench; p++)
+											{
+												int visualColIndex = (b - startBench) * seatsPerBench + p;
+												double x = margin + pdfSeatGap + visualColIndex * (boxSize + pdfSeatGap) + (b - startBench) * pdfBenchGapExtra;
+												double y = margin + pdfSeatGap + (r - startRow) * (boxSize + pdfSeatGap);
+
+												var seatRect = new XRect(x, y, boxSize, boxSize);
+												gfx.DrawRectangle(XPens.Black, XBrushes.White, seatRect);
+
+												// başlık küçük
+												string headText = $"{r + 1}-{b + 1}.";
+												gfx.DrawString(headText, headFont, XBrushes.Black,
+													new XRect(x + 2, y + 2, boxSize - 4, headFontHeight), XStringFormats.TopCenter);
+
+												// içerik
+												if (assign.TryGetValue((r, b, p), out var no))
+												{
+													var o = _tumOgrenciler.FirstOrDefault(xk => string.Equals(xk.OgrenciNo, no, StringComparison.OrdinalIgnoreCase));
+													string nameLine = o != null && !string.IsNullOrWhiteSpace(o.AdSoyad) ? $"{o.AdSoyad}\n{no}" : no;
+
+													var lines = nameLine.Split(new[] { '\n' }, StringSplitOptions.RemoveEmptyEntries);
+													double textAreaTop = y + headFontHeight + 4;
+													double textAreaHeight = boxSize - headFontHeight - 8;
+													double fontSize = Math.Max(6, Math.Min(boxSize * 0.14, 12));
+													XFont currentFont = new XFont("Arial", fontSize, XFontStyleEx.Regular);
+
+													double lineHeight = GetFontHeight(currentFont, gfx);
+
+													while (lineHeight * lines.Length > textAreaHeight && fontSize > 4)
+													{
+														fontSize *= 0.9;
+														currentFont = new XFont("Arial", fontSize, XFontStyleEx.Regular);
+														lineHeight = GetFontHeight(currentFont, gfx);
+													}
+
+													double totalLinesHeight = lineHeight * lines.Length;
+													double startY = textAreaTop + Math.Max(0, (textAreaHeight - totalLinesHeight) / 2.0);
+
+													for (int li = 0; li < lines.Length; li++)
+													{
+														gfx.DrawString(lines[li].Trim(), currentFont, XBrushes.Black,
+															new XRect(x + 4, startY + li * lineHeight, boxSize - 8, lineHeight), XStringFormats.Center);
+													}
+												}
+											}
+										}
+									}
+								}
+							}
 
 							// Dosyayı kaydet
 							string fileName = $"{safeDers}_{safeDerslik}_OturmaDuzeni.pdf";
@@ -523,44 +624,34 @@ namespace SinavSistem
 			return Math.Min(seats, (int)Math.Ceiling(seats / 2.0));
 		}
 
-		// Bench içindeki dolu pozisyonları döndürür.
-		// Özel durum: 4'lü sıralarda kesinlikle dolu-boş-dolu-boş olacak şekilde [0,2] döndürülür.
-		private List<int> GetPositionsForBench(int seats)
-		{
-			var positions = new List<int>();
-			int occ = DetermineOccupiedCount(seats);
-			if (occ <= 0) return positions;
-			if (occ >= seats)
-			{
-				for (int i = 0; i < seats; i++) positions.Add(i);
-				return positions;
-			}
+        // Bench içindeki dolu pozisyonları döndürür.
+        // Yeni davranış: her zaman alternasyon (dolu-boş-dolu-boş...) öncelikli — 0,2,4,... ile başlar.
+        private List<int> GetPositionsForBench(int seats)
+        {
+            var positions = new List<int>();
+            int occ = DetermineOccupiedCount(seats);
+            if (occ <= 0) return positions;
+            if (occ >= seats)
+            {
+                for (int i = 0; i < seats; i++) positions.Add(i);
+                return positions;
+            }
 
-			// Özel kural: 4'lü sıra -> dolu-boş-dolu-boş
-			if (seats == 4 && occ == 2)
-			{
-				positions.Add(0);
-				positions.Add(2);
-				return positions;
-			}
+            // Öncelik: çift indeksler -> 0,2,4,... (dolu-boş-dolu)
+            for (int i = 0; positions.Count < occ && i < seats; i += 2)
+            {
+                positions.Add(i);
+            }
 
-			// Genel: eşit aralıkla dağılım (s+1)/(occ+1) kuralı
-			for (int i = 0; i < occ; i++)
-			{
-				double raw = (double)(i + 1) * (seats + 1) / (occ + 1);
-				int pos = Math.Max(0, Math.Min(seats - 1, (int)Math.Round(raw) - 1));
-				if (!positions.Contains(pos)) positions.Add(pos);
-			}
+            // Eğer hala eksik varsa tek indekslerle tamamla (nadiren gerekir)
+            for (int i = 1; positions.Count < occ && i < seats; i += 2)
+            {
+                if (!positions.Contains(i)) positions.Add(i);
+            }
 
-			// Eğer yuvarlama sebebiyle pozisyonlar eksikse kenarlardan doldur
-			for (int i = 0; positions.Count < occ && i < seats; i++)
-			{
-				if (!positions.Contains(i)) positions.Add(i);
-			}
-
-			positions.Sort();
-			return positions;
-		}
+            positions.Sort();
+            return positions;
+        }
 
 		// Güvenli font yüksekliği alıcı
 		private double GetFontHeight(XFont font, XGraphics gfx)
