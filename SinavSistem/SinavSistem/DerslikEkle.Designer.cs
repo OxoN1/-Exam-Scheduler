@@ -150,6 +150,7 @@
             Controls.Add(textBox2);
             Margin = new Padding(2);
             Name = "DerslikEkle";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "DerslikEkle";
             Load += DerslikEkle_Load_1;
             ResumeLayout(false);

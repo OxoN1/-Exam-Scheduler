@@ -38,7 +38,7 @@
             // 
             listBox1.FormattingEnabled = true;
             listBox1.Location = new Point(90, 56);
-            listBox1.Margin = new Padding(2, 2, 2, 2);
+            listBox1.Margin = new Padding(2);
             listBox1.Name = "listBox1";
             listBox1.Size = new Size(379, 403);
             listBox1.TabIndex = 0;
@@ -47,7 +47,7 @@
             // 
             listBox2.FormattingEnabled = true;
             listBox2.Location = new Point(551, 56);
-            listBox2.Margin = new Padding(2, 2, 2, 2);
+            listBox2.Margin = new Padding(2);
             listBox2.Name = "listBox2";
             listBox2.Size = new Size(390, 403);
             listBox2.TabIndex = 1;
@@ -79,8 +79,9 @@
             Controls.Add(textBox1);
             Controls.Add(listBox2);
             Controls.Add(listBox1);
-            Margin = new Padding(2, 2, 2, 2);
+            Margin = new Padding(2);
             Name = "ogrencimenu";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "ogrencimenu";
             Load += ogrencimenu_Load;
             ResumeLayout(false);

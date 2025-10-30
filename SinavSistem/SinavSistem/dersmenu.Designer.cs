@@ -60,6 +60,7 @@
             Controls.Add(listBox1);
             Margin = new Padding(2);
             Name = "dersmenu";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "dersmenu";
             Load += dersmenu_Load;
             ResumeLayout(false);

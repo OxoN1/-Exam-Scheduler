@@ -432,6 +432,7 @@ namespace SinavSistem
         {
             DersListesiYukle2 dersListesi2Form = new DersListesiYukle2(dersler, ogrenciler, _bolum);
             dersListesi2Form.Show();
+            this.Hide();
         }
 
         private void comboBox1_SelectedIndexChanged(object sender, EventArgs e)

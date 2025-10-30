@@ -38,9 +38,10 @@
             // 
             // button1
             // 
-            button1.Location = new Point(621, 488);
+            button1.Location = new Point(497, 371);
+            button1.Margin = new Padding(2);
             button1.Name = "button1";
-            button1.Size = new Size(111, 33);
+            button1.Size = new Size(89, 25);
             button1.TabIndex = 15;
             button1.Text = "Kaydet";
             button1.UseVisualStyleBackColor = true;
@@ -48,59 +49,64 @@
             // 
             // textBox4
             // 
-            textBox4.Location = new Point(409, 362);
+            textBox4.Location = new Point(327, 275);
+            textBox4.Margin = new Padding(2);
             textBox4.Name = "textBox4";
             textBox4.PlaceholderText = "Şifre";
-            textBox4.Size = new Size(325, 31);
+            textBox4.Size = new Size(261, 26);
             textBox4.TabIndex = 11;
             // 
             // textBox3
             // 
-            textBox3.Location = new Point(409, 317);
+            textBox3.Location = new Point(327, 241);
+            textBox3.Margin = new Padding(2);
             textBox3.Name = "textBox3";
             textBox3.PlaceholderText = "Eposta";
-            textBox3.Size = new Size(325, 31);
+            textBox3.Size = new Size(261, 26);
             textBox3.TabIndex = 10;
             // 
             // textBox2
             // 
-            textBox2.Location = new Point(409, 272);
+            textBox2.Location = new Point(327, 207);
+            textBox2.Margin = new Padding(2);
             textBox2.Name = "textBox2";
             textBox2.PlaceholderText = "Soyad";
-            textBox2.Size = new Size(325, 31);
+            textBox2.Size = new Size(261, 26);
             textBox2.TabIndex = 9;
             // 
             // textBox1
             // 
-            textBox1.Location = new Point(406, 227);
+            textBox1.Location = new Point(325, 173);
+            textBox1.Margin = new Padding(2);
             textBox1.Name = "textBox1";
             textBox1.PlaceholderText = "Ad";
-            textBox1.Size = new Size(325, 31);
+            textBox1.Size = new Size(261, 26);
             textBox1.TabIndex = 8;
             // 
             // comboBox1
             // 
             comboBox1.FormattingEnabled = true;
-            comboBox1.Location = new Point(409, 408);
-            comboBox1.Margin = new Padding(4, 5, 4, 5);
+            comboBox1.Location = new Point(327, 310);
+            comboBox1.Margin = new Padding(3, 4, 3, 4);
             comboBox1.Name = "comboBox1";
-            comboBox1.Size = new Size(325, 33);
+            comboBox1.Size = new Size(261, 27);
             comboBox1.TabIndex = 16;
             // 
             // Form3
             // 
-            AutoScaleDimensions = new SizeF(10F, 25F);
+            AutoScaleDimensions = new SizeF(8F, 19F);
             AutoScaleMode = AutoScaleMode.Font;
-            ClientSize = new Size(1143, 750);
+            ClientSize = new Size(914, 570);
             Controls.Add(comboBox1);
             Controls.Add(button1);
             Controls.Add(textBox4);
             Controls.Add(textBox3);
             Controls.Add(textBox2);
             Controls.Add(textBox1);
-            Margin = new Padding(4, 5, 4, 5);
+            Margin = new Padding(3, 4, 3, 4);
             Name = "Form3";
-            Text = "Form3";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Kordinatör Ekle";
             Load += Form3_Load_1;
             ResumeLayout(false);
             PerformLayout();

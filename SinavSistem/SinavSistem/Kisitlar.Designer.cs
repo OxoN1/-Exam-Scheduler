@@ -58,10 +58,10 @@
             // 
             checkBox1.AutoSize = true;
             checkBox1.CheckAlign = ContentAlignment.MiddleRight;
-            checkBox1.Location = new Point(143, 211);
-            checkBox1.Margin = new Padding(2, 2, 2, 2);
+            checkBox1.Location = new Point(144, 207);
+            checkBox1.Margin = new Padding(2);
             checkBox1.Name = "checkBox1";
-            checkBox1.Size = new Size(206, 23);
+            checkBox1.Size = new Size(185, 23);
             checkBox1.TabIndex = 0;
             checkBox1.Text = "Çakışma Kontrolü Yapılsın";
             checkBox1.TextAlign = ContentAlignment.TopLeft;
@@ -71,7 +71,7 @@
             // textBox2
             // 
             textBox2.Location = new Point(306, 116);
-            textBox2.Margin = new Padding(2, 2, 2, 2);
+            textBox2.Margin = new Padding(2);
             textBox2.Name = "textBox2";
             textBox2.Size = new Size(156, 26);
             textBox2.TabIndex = 3;
@@ -91,7 +91,7 @@
             // button2
             // 
             button2.Location = new Point(138, 311);
-            button2.Margin = new Padding(2, 2, 2, 2);
+            button2.Margin = new Padding(2);
             button2.Name = "button2";
             button2.Size = new Size(90, 26);
             button2.TabIndex = 6;
@@ -113,7 +113,7 @@
             // textBox1
             // 
             textBox1.Location = new Point(306, 88);
-            textBox1.Margin = new Padding(2, 2, 2, 2);
+            textBox1.Margin = new Padding(2);
             textBox1.Name = "textBox1";
             textBox1.Size = new Size(156, 26);
             textBox1.TabIndex = 8;
@@ -133,7 +133,7 @@
             // textBox3
             // 
             textBox3.Location = new Point(306, 147);
-            textBox3.Margin = new Padding(2, 2, 2, 2);
+            textBox3.Margin = new Padding(2);
             textBox3.Name = "textBox3";
             textBox3.Size = new Size(156, 26);
             textBox3.TabIndex = 10;
@@ -153,7 +153,7 @@
             // textBox4
             // 
             textBox4.Location = new Point(306, 177);
-            textBox4.Margin = new Padding(2, 2, 2, 2);
+            textBox4.Margin = new Padding(2);
             textBox4.Name = "textBox4";
             textBox4.Size = new Size(156, 26);
             textBox4.TabIndex = 12;
@@ -185,7 +185,7 @@
             checkBoxPazartesi.CheckState = CheckState.Checked;
             checkBoxPazartesi.Location = new Point(484, 88);
             checkBoxPazartesi.Name = "checkBoxPazartesi";
-            checkBoxPazartesi.Size = new Size(92, 23);
+            checkBoxPazartesi.Size = new Size(82, 23);
             checkBoxPazartesi.TabIndex = 15;
             checkBoxPazartesi.Text = "Pazartesi";
             checkBoxPazartesi.UseVisualStyleBackColor = true;
@@ -197,7 +197,7 @@
             checkBoxSali.CheckState = CheckState.Checked;
             checkBoxSali.Location = new Point(484, 117);
             checkBoxSali.Name = "checkBoxSali";
-            checkBoxSali.Size = new Size(64, 23);
+            checkBoxSali.Size = new Size(48, 23);
             checkBoxSali.TabIndex = 16;
             checkBoxSali.Text = "Salı";
             checkBoxSali.UseVisualStyleBackColor = true;
@@ -209,7 +209,7 @@
             checkBoxCarsamba.CheckState = CheckState.Checked;
             checkBoxCarsamba.Location = new Point(484, 146);
             checkBoxCarsamba.Name = "checkBoxCarsamba";
-            checkBoxCarsamba.Size = new Size(90, 23);
+            checkBoxCarsamba.Size = new Size(89, 23);
             checkBoxCarsamba.TabIndex = 17;
             checkBoxCarsamba.Text = "Çarşamba";
             checkBoxCarsamba.UseVisualStyleBackColor = true;
@@ -221,7 +221,7 @@
             checkBoxPersembe.CheckState = CheckState.Checked;
             checkBoxPersembe.Location = new Point(484, 175);
             checkBoxPersembe.Name = "checkBoxPersembe";
-            checkBoxPersembe.Size = new Size(90, 23);
+            checkBoxPersembe.Size = new Size(87, 23);
             checkBoxPersembe.TabIndex = 18;
             checkBoxPersembe.Text = "Perşembe";
             checkBoxPersembe.UseVisualStyleBackColor = true;
@@ -233,7 +233,7 @@
             checkBoxCuma.CheckState = CheckState.Checked;
             checkBoxCuma.Location = new Point(484, 204);
             checkBoxCuma.Name = "checkBoxCuma";
-            checkBoxCuma.Size = new Size(68, 23);
+            checkBoxCuma.Size = new Size(64, 23);
             checkBoxCuma.TabIndex = 19;
             checkBoxCuma.Text = "Cuma";
             checkBoxCuma.UseVisualStyleBackColor = true;
@@ -245,7 +245,7 @@
             checkBoxCumartesi.CheckState = CheckState.Checked;
             checkBoxCumartesi.Location = new Point(484, 233);
             checkBoxCumartesi.Name = "checkBoxCumartesi";
-            checkBoxCumartesi.Size = new Size(99, 23);
+            checkBoxCumartesi.Size = new Size(90, 23);
             checkBoxCumartesi.TabIndex = 20;
             checkBoxCumartesi.Text = "Cumartesi";
             checkBoxCumartesi.UseVisualStyleBackColor = true;
@@ -257,7 +257,7 @@
             checkBoxPazar.CheckState = CheckState.Checked;
             checkBoxPazar.Location = new Point(484, 262);
             checkBoxPazar.Name = "checkBoxPazar";
-            checkBoxPazar.Size = new Size(64, 23);
+            checkBoxPazar.Size = new Size(61, 23);
             checkBoxPazar.TabIndex = 21;
             checkBoxPazar.Text = "Pazar";
             checkBoxPazar.UseVisualStyleBackColor = true;
@@ -267,15 +267,14 @@
             label6.AutoSize = true;
             label6.Location = new Point(484, 56);
             label6.Name = "label6";
-            label6.Size = new Size(167, 19);
+            label6.Size = new Size(148, 19);
             label6.TabIndex = 22;
             label6.Text = "Sınav Yapılacak Günler:";
-
             // 
             // label7
             // 
             label7.AutoSize = true;
-            label7.Location = new Point(143, 20);
+            label7.Location = new Point(144, 239);
             label7.Name = "label7";
             label7.Size = new Size(157, 19);
             label7.TabIndex = 23;
@@ -284,16 +283,16 @@
             // label8
             // 
             label8.AutoSize = true;
-            label8.Location = new Point(143, 50);
+            label8.Location = new Point(144, 271);
             label8.Name = "label8";
-            label8.Size = new Size(135, 19);
+            label8.Size = new Size(126, 19);
             label8.TabIndex = 24;
             label8.Text = "Program Bitiş Tarihi";
             // 
             // dateTimePickerBaslangic
             // 
             dateTimePickerBaslangic.Format = DateTimePickerFormat.Short;
-            dateTimePickerBaslangic.Location = new Point(306, 16);
+            dateTimePickerBaslangic.Location = new Point(306, 239);
             dateTimePickerBaslangic.Name = "dateTimePickerBaslangic";
             dateTimePickerBaslangic.Size = new Size(156, 26);
             dateTimePickerBaslangic.TabIndex = 25;
@@ -301,7 +300,7 @@
             // dateTimePickerBitis
             // 
             dateTimePickerBitis.Format = DateTimePickerFormat.Short;
-            dateTimePickerBitis.Location = new Point(306, 46);
+            dateTimePickerBitis.Location = new Point(306, 271);
             dateTimePickerBitis.Name = "dateTimePickerBitis";
             dateTimePickerBitis.Size = new Size(156, 26);
             dateTimePickerBitis.TabIndex = 26;
@@ -335,8 +334,9 @@
             Controls.Add(label2);
             Controls.Add(textBox2);
             Controls.Add(checkBox1);
-            Margin = new Padding(2, 2, 2, 2);
+            Margin = new Padding(2);
             Name = "Kisitlar";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Kisitlar";
             Load += Kisitlar_Load;
             ResumeLayout(false);

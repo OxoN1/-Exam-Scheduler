@@ -127,7 +127,8 @@
             Controls.Add(textBox3);
             Controls.Add(textBox2);
             Name = "FormDerslikDuzenle";
-            Text = "Form4";
+            StartPosition = FormStartPosition.CenterScreen;
+            Text = "Derslik Düzenle";
             ResumeLayout(false);
             PerformLayout();
         }
