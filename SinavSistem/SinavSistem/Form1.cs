@@ -59,7 +59,6 @@ namespace SinavSistem
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            // Form boyutlandırma olaylarını ayarla
             this.Resize += Form1_Resize;
             CenterControls();
         }
@@ -71,9 +70,8 @@ namespace SinavSistem
 
         private void CenterControls()
         {
-            // Kontrolleri formun ortasına yerleştir
             int centerX = (this.ClientSize.Width - textBox1.Width) / 2;
-            int centerY = (this.ClientSize.Height - 120) / 2; // 120 = toplam yükseklik
+            int centerY = (this.ClientSize.Height - 120) / 2;
 
             textBox1.Location = new Point(centerX, centerY);
             textBox2.Location = new Point(centerX, centerY + 50);
