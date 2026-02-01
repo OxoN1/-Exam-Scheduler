@@ -1,38 +1,10 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\Yuars\\SinavSistemi\\SinavSistem\\",
+  "WorkspaceRootPath": "C:\\Users\\Toprak\\Documents\\GitHub\\Yeni klas\u00F6r\\SinavSistemi\\SinavSistem\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{09E6BF99-F834-4283-8BFE-231B7BCAFC44}|SinavSistem\\SinavSistem.csproj|c:\\users\\yuars\\sinavsistemi\\sinavsistem\\sinavsistem\\programgoruntuleme.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{09E6BF99-F834-4283-8BFE-231B7BCAFC44}|SinavSistem\\SinavSistem.csproj|solutionrelative:sinavsistem\\programgoruntuleme.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09E6BF99-F834-4283-8BFE-231B7BCAFC44}|SinavSistem\\SinavSistem.csproj|C:\\Users\\Yuars\\SinavSistemi\\SinavSistem\\sinavsistem\\programgoruntuleme.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{09E6BF99-F834-4283-8BFE-231B7BCAFC44}|SinavSistem\\SinavSistem.csproj|solutionrelative:sinavsistem\\programgoruntuleme.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09E6BF99-F834-4283-8BFE-231B7BCAFC44}|SinavSistem\\SinavSistem.csproj|c:\\users\\yuars\\sinavsistemi\\sinavsistem\\sinavsistem\\dersduzenleme.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{09E6BF99-F834-4283-8BFE-231B7BCAFC44}|SinavSistem\\SinavSistem.csproj|solutionrelative:sinavsistem\\dersduzenleme.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09E6BF99-F834-4283-8BFE-231B7BCAFC44}|SinavSistem\\SinavSistem.csproj|c:\\users\\yuars\\sinavsistemi\\sinavsistem\\sinavsistem\\dersduzenleme.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{09E6BF99-F834-4283-8BFE-231B7BCAFC44}|SinavSistem\\SinavSistem.csproj|solutionrelative:sinavsistem\\dersduzenleme.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09E6BF99-F834-4283-8BFE-231B7BCAFC44}|SinavSistem\\SinavSistem.csproj|c:\\users\\yuars\\sinavsistemi\\sinavsistem\\sinavsistem\\kisitlar.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{09E6BF99-F834-4283-8BFE-231B7BCAFC44}|SinavSistem\\SinavSistem.csproj|solutionrelative:sinavsistem\\kisitlar.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09E6BF99-F834-4283-8BFE-231B7BCAFC44}|SinavSistem\\SinavSistem.csproj|c:\\users\\yuars\\sinavsistemi\\sinavsistem\\sinavsistem\\kisitlar.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{09E6BF99-F834-4283-8BFE-231B7BCAFC44}|SinavSistem\\SinavSistem.csproj|solutionrelative:sinavsistem\\kisitlar.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09E6BF99-F834-4283-8BFE-231B7BCAFC44}|SinavSistem\\SinavSistem.csproj|c:\\users\\yuars\\sinavsistemi\\sinavsistem\\sinavsistem\\derslistesiyukle2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{09E6BF99-F834-4283-8BFE-231B7BCAFC44}|SinavSistem\\SinavSistem.csproj|solutionrelative:sinavsistem\\derslistesiyukle2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{09E6BF99-F834-4283-8BFE-231B7BCAFC44}|SinavSistem\\SinavSistem.csproj|c:\\users\\yuars\\sinavsistemi\\sinavsistem\\sinavsistem\\derslistesiyukle2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form",
-      "RelativeMoniker": "D:0:0:{09E6BF99-F834-4283-8BFE-231B7BCAFC44}|SinavSistem\\SinavSistem.csproj|solutionrelative:sinavsistem\\derslistesiyukle2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}|Form"
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Toprak\\Documents\\GitHub\\Yeni klas\u00F6r\\SinavSistemi\\SinavSistem\\README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|",
+      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:README.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|"
     }
   ],
   "DocumentGroupContainers": [
@@ -47,102 +19,15 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
-              "Title": "ProgramGoruntuleme.cs",
-              "DocumentMoniker": "C:\\Users\\Yuars\\SinavSistemi\\SinavSistem\\SinavSistem\\ProgramGoruntuleme.cs",
-              "RelativeDocumentMoniker": "SinavSistem\\ProgramGoruntuleme.cs",
-              "ToolTip": "C:\\Users\\Yuars\\SinavSistemi\\SinavSistem\\SinavSistem\\ProgramGoruntuleme.cs",
-              "RelativeToolTip": "SinavSistem\\ProgramGoruntuleme.cs",
-              "ViewState": "AgIAAIEAAAAAAAAAAAAkwEIAAAAMAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-06T21:51:46.771Z",
+              "Title": "README.md",
+              "DocumentMoniker": "C:\\Users\\Toprak\\Documents\\GitHub\\Yeni klas\u00F6r\\SinavSistemi\\SinavSistem\\README.md",
+              "RelativeDocumentMoniker": "README.md",
+              "ToolTip": "C:\\Users\\Toprak\\Documents\\GitHub\\Yeni klas\u00F6r\\SinavSistemi\\SinavSistem\\README.md",
+              "RelativeToolTip": "README.md",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAA4AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-02-01T11:16:08.027Z",
               "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 1,
-              "Title": "ProgramGoruntuleme.cs [Tasar\u0131m]",
-              "DocumentMoniker": "C:\\Users\\Yuars\\SinavSistemi\\SinavSistem\\SinavSistem\\ProgramGoruntuleme.cs",
-              "RelativeDocumentMoniker": "SinavSistem\\ProgramGoruntuleme.cs",
-              "ToolTip": "C:\\Users\\Yuars\\SinavSistemi\\SinavSistem\\SinavSistem\\ProgramGoruntuleme.cs [Tasar\u0131m]",
-              "RelativeToolTip": "SinavSistem\\ProgramGoruntuleme.cs [Tasar\u0131m]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-10-29T18:49:34.939Z",
-              "EditorCaption": " [Tasar\u0131m]"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
-              "Title": "DersDuzenleme.cs",
-              "DocumentMoniker": "C:\\Users\\Yuars\\SinavSistemi\\SinavSistem\\SinavSistem\\DersDuzenleme.cs",
-              "RelativeDocumentMoniker": "SinavSistem\\DersDuzenleme.cs",
-              "ToolTip": "C:\\Users\\Yuars\\SinavSistemi\\SinavSistem\\SinavSistem\\DersDuzenleme.cs",
-              "RelativeToolTip": "SinavSistem\\DersDuzenleme.cs",
-              "ViewState": "AgIAAMYAAAAAAAAAAIAwwOUAAAAAAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-06T21:46:30.336Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "DersDuzenleme.cs [Tasar\u0131m]",
-              "DocumentMoniker": "C:\\Users\\Yuars\\SinavSistemi\\SinavSistem\\SinavSistem\\DersDuzenleme.cs",
-              "RelativeDocumentMoniker": "SinavSistem\\DersDuzenleme.cs",
-              "ToolTip": "C:\\Users\\Yuars\\SinavSistemi\\SinavSistem\\SinavSistem\\DersDuzenleme.cs [Tasar\u0131m]",
-              "RelativeToolTip": "SinavSistem\\DersDuzenleme.cs [Tasar\u0131m]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-06T21:46:20.418Z",
-              "EditorCaption": " [Tasar\u0131m]"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 4,
-              "Title": "Kisitlar.cs",
-              "DocumentMoniker": "C:\\Users\\Yuars\\SinavSistemi\\SinavSistem\\SinavSistem\\Kisitlar.cs",
-              "RelativeDocumentMoniker": "SinavSistem\\Kisitlar.cs",
-              "ToolTip": "C:\\Users\\Yuars\\SinavSistemi\\SinavSistem\\SinavSistem\\Kisitlar.cs",
-              "RelativeToolTip": "SinavSistem\\Kisitlar.cs",
-              "ViewState": "AgIAAEUAAAAAAAAAAAAjwGsAAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-06T21:43:53.412Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 5,
-              "Title": "Kisitlar.cs [Tasar\u0131m]",
-              "DocumentMoniker": "C:\\Users\\Yuars\\SinavSistemi\\SinavSistem\\SinavSistem\\Kisitlar.cs",
-              "RelativeDocumentMoniker": "SinavSistem\\Kisitlar.cs",
-              "ToolTip": "C:\\Users\\Yuars\\SinavSistemi\\SinavSistem\\SinavSistem\\Kisitlar.cs [Tasar\u0131m]",
-              "RelativeToolTip": "SinavSistem\\Kisitlar.cs [Tasar\u0131m]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-06T21:43:14.439Z",
-              "EditorCaption": " [Tasar\u0131m]"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "DersListesiYukle2.cs",
-              "DocumentMoniker": "C:\\Users\\Yuars\\SinavSistemi\\SinavSistem\\SinavSistem\\DersListesiYukle2.cs",
-              "RelativeDocumentMoniker": "SinavSistem\\DersListesiYukle2.cs",
-              "ToolTip": "C:\\Users\\Yuars\\SinavSistemi\\SinavSistem\\SinavSistem\\DersListesiYukle2.cs",
-              "RelativeToolTip": "SinavSistem\\DersListesiYukle2.cs",
-              "ViewState": "AgIAACYAAAAAAAAAAAAjwDsAAAAMAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-06T21:43:10.237Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
-              "Title": "DersListesiYukle2.cs [Tasar\u0131m]",
-              "DocumentMoniker": "C:\\Users\\Yuars\\SinavSistemi\\SinavSistem\\SinavSistem\\DersListesiYukle2.cs",
-              "RelativeDocumentMoniker": "SinavSistem\\DersListesiYukle2.cs",
-              "ToolTip": "C:\\Users\\Yuars\\SinavSistemi\\SinavSistem\\SinavSistem\\DersListesiYukle2.cs [Tasar\u0131m]",
-              "RelativeToolTip": "SinavSistem\\DersListesiYukle2.cs [Tasar\u0131m]",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-11-06T21:40:24.194Z",
-              "EditorCaption": " [Tasar\u0131m]"
             }
           ]
         }

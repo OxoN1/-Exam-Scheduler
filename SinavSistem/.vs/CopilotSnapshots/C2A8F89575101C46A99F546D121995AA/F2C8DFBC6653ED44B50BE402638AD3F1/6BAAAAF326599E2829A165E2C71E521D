@@ -1,0 +1,323 @@
+﻿# YazLab2 - Sosyal Medya Platformu / YazLab2 - Social Media Platform
+
+## Türkçe
+
+### 📋 Proje Hakkında
+YazLab2, kullanıcıların film, kitap ve anime içeriklerini keşfedebileceği, değerlendirebileceği ve paylaşabileceği sosyal bir medya platformudur. Kullanıcılar kendi kütüphanelerini oluşturabilir, özel listeler yapabilir, diğer kullanıcıları takip ederek aktivitelerle etkileşime geçebilir.
+
+### ✨ Temel Özellikler
+- 🎬 Film Keşfi: TMDB API ile popüler filmleri görüntüleme, arama ve detayları gösterme
+- 📚 Kitap Kütüphanesi: Google Books API ile kitap arama, detay görüntüleme ve kişisel kütüphane yönetimi
+- 🎌 Anime Takibi: MyAnimeList API entegrasyonu ile anime keşif ve takip
+- 👥 Sosyal Etkileşim: Takip et/takipten çık, aktivite akışı, beğeni ve yorum
+- 📝 Liste Yönetimi: Özel listeler oluşturma, paylaşma
+- 🔐 Kullanıcı Yönetimi: Kayıt, giriş, şifre sıfırlama, e-posta doğrulama
+- 📊 Profil Sayfası: Kişisel kütüphane, takipçiler ve takip edilenler
+
+---
+
+### 🛠️ Teknolojiler
+Backend
+- ASP.NET Core 10.0
+- C#
+- MySQL
+- NuGet paketleri: `MySql.Data`, `Swashbuckle.AspNetCore` (Swagger), vb.
+- HttpClient (dış API çağrıları)
+
+Frontend
+- React 19.2.0
+- Vite 7.2.4
+- React Router DOM 7.9.6
+- React Google reCAPTCHA 3.1.0
+- ESLint, Prettier (opsiyonel)
+
+Dış API'ler
+- TMDB (film verileri)
+- Google Books (kitap verileri)
+- MyAnimeList (anime verileri)
+
+---
+
+### 📁 Proje Yapısı (Örnek)
+YazLab2/
+```
+├── YazLab2.sln
+├── README.md
+└── YazLab2/
+    ├── YazLab2.csproj
+    ├── appsettings.json
+    ├── run.bat
+    ├── BackEnd/
+    │   ├── Program.cs
+    │   ├── Database.cs
+    │   ├── MailSender.cs
+    │   └── Controllers/
+    │       ├── AuthController.cs
+    │       ├── FilmControllers.cs
+    │       └── ...
+    └── FrontEnd/
+        ├── package.json
+        └── src/
+            ├── main.jsx
+            ├── App.jsx
+            └── components/...
+```
+
+> Not: Proje klasör yapısı repoda küçük farklılıklar gösterebilir. Yukarıdaki yapı projenin genel mimarisini özetlemektedir.
+
+---
+
+### 🚀 Kurulum
+Gereksinimler:
+- .NET SDK (proje için belirtilen sürüm, örn. .NET 10.0 veya üzerinde)
+- Node.js 18+ ve npm
+- MySQL Server 8.0+
+- Git
+
+1) Depoyu klonlayın
+```bash
+git clone https://github.com/KaganKTK/YazLab2.git
+cd YazLab2
+```
+
+2) Veritabanı ayarları
+- `appsettings.json` içindeki bağlantı dizelerini (connection string) kendi MySQL bilgilerinize göre güncelleyin. Örnek:
+```json
+{
+  "ConnectionStrings": {
+    "MyConnection": "Server=localhost;User=root;Password=YOUR_PASSWORD;",
+    "MyDatabaseConnection": "Server=localhost;Database=SosyalMedya;User=root;Password=YOUR_PASSWORD;"
+  }
+}
+```
+Not: Projenin veritabanı migration veya başlangıç scriptleri varsa ilk çalıştırmada tablolar otomatik oluşturulur; yoksa README altındaki örnek şema veya migration kullanın.
+
+3) API anahtarları
+- `appsettings.json` veya çevresel değişkenlere aşağıdaki anahtarları ekleyin:
+```json
+{
+  "TMDB": { "ApiKey": "TMDB_API_KEY" },
+  "GoogleBooks": { "ApiKey": "GOOGLE_BOOKS_API_KEY" },
+  "MyAnimeList": { "ClientId": "MAL_CLIENT_ID" }
+}
+```
+API anahtarlarını almak için:
+- TMDB: https://www.themoviedb.org/settings/api
+- Google Books: https://console.cloud.google.com/apis/library/books.googleapis.com
+- MyAnimeList: https://myanimelist.net/apiconfig
+
+4) Backend'i kurma ve çalıştırma
+```bash
+cd YazLab2
+dotnet restore
+dotnet build
+dotnet run
+```
+Varsayılan olarak: `https://localhost:5001` veya `http://localhost:5000`
+
+5) Frontend'i kurma ve çalıştırma
+```bash
+cd YazLab2/FrontEnd
+npm install
+npm run dev
+```
+Varsayılan olarak: `http://localhost:5173`
+
+6) Swagger (API dokümantasyonu)
+- Backend çalışırken: `https://localhost:5001/swagger`
+
+---
+
+### 🔑 Kullanım & Ana İş Akışları
+- Kayıt: Kullanıcı e-posta ile kayıt olur; e-posta doğrulama linki/şifresi kullanılır.
+- Giriş: JWT veya cookie tabanlı oturum (projeye göre değişir).
+- İçerik keşfi: Ana sayfada popüler ve önerilen film/kitap/anime gösterimi.
+- Kütüphane: İçerik ekle/çıkar, durum (izlendi/okundu/izlenecek), puanlama ve yorum.
+- Sosyal: Takip et, aktiviteleri akışta göster, yorum/beğeni.
+
+---
+
+### 🗄️ Örnek Veritabanı Şeması (Özet)
+- `Kullanici` (Id, Eposta, SifreHash, AdSoyad, ProfilResmi, Dogrulandi, CreatedAt)
+- `Icerik` (Id, Tip[Film/Kitap/Anime], KaynakId, Baslik, Ozellikler...)
+- `Kutuphane` (Id, KullaniciId, IcerikId, Durum, Puan, EklenmeTarihi)
+- `Aktiviteler` (Id, KullaniciId, Tur, IcerikId, Veri, Tarih)
+- `Takip` (FollowerId, FollowingId)
+- `Listeler` (Id, KullaniciId, Baslik, Aciklama, Public)
+- `ListeOgeleri` (Id, ListeId, IcerikId, Sira)
+- `Yorumlar` (Id, KullaniciId, AktifiteId, IcerikId, Metin, Tarih)
+- `Reaksiyonlar` (Id, KullaniciId, AktiviteId, Tip)
+
+(Not: Gerçek tablo yapıları projede mevcut migration/SQL dosyalarına göre belirlenmelidir.)
+
+---
+
+### 🔐 Güvenlik
+- reCAPTCHA v3 ile bot koruması
+- Parola saklama: Güçlü hash (PBKDF2/BCrypt/Argon2) kullanılmalı
+- E-posta doğrulama & parola sıfırlama tokenları
+- CORS politikaları ve input validation (SQL injection/XSS koruması)
+- HTTPS zorunlu (üretimde TLS konfigürasyonu)
+
+---
+
+### 🤝 Katkıda Bulunma
+1. Depoyu fork edin
+2. Yeni bir branch oluşturun: `git checkout -b feature/benim-ozelligim`
+3. Değişikliklerinizi commit edin: `git commit -m "Açıklama"`
+4. Branch'i push edin: `git push origin feature/benim-ozelligim`
+5. Pull request açın
+
+Lütfen PR açıklamasında test adımlarını ve varsa migration/seed değişikliklerini belirtin.
+
+---
+
+### 📝 Lisans
+Bu proje eğitim amaçlı geliştirildi. İstiyorsanız açık bir lisans ekleyin (ör. MIT) — lisans dosyası (`LICENSE`) ekleyin.
+
+---
+
+### 👥 Geliştiriciler
+- Kağan Burhan - `KaganKTK`
+- Toprak - `OxoN1`
+
+### 📧 İletişim
+- Issue açarak sorun bildirebilir veya PR gönderebilirsiniz.
+
+### 🙏 Teşekkürler
+- TMDB, Google Books, MyAnimeList
+- React, ASP.NET Core ve açık kaynak topluluğu
+
+---
+
+## English
+
+### 📋 Project Overview
+YazLab2 is a social media platform where users can discover, rate and share movies, books and anime. Users can build personal libraries, create and share lists, follow other users and interact through activities.
+
+### ✨ Key Features
+- 🎬 Movie discovery using TMDB API (search, details)
+- 📚 Book library via Google Books API
+- 🎌 Anime tracking via MyAnimeList API
+- 👥 Social features: follow/unfollow, activity feed, likes and comments
+- 📝 Custom lists: create and share
+- 🔐 User management: registration, login, password reset, email verification
+- 📊 Profile page with library, followers and following
+
+---
+
+### 🛠️ Tech Stack
+Backend
+- ASP.NET Core 10.0
+- C#
+- MySQL
+- MySql.Data, Swashbuckle (Swagger), HttpClient
+
+Frontend
+- React 19.2.0
+- Vite 7.2.4
+- React Router DOM 7.9.6
+- reCAPTCHA v3
+
+External APIs
+- TMDB, Google Books, MyAnimeList
+
+---
+
+### 📁 Project Structure (Example)
+See the Turkish section for a sample tree. Backend and Frontend are separated; controllers, services and React components live in their respective folders.
+
+---
+
+### 🚀 Installation
+Requirements:
+- .NET SDK matching the project (e.g. .NET 10.0)
+- Node.js 18+ and npm
+- MySQL Server 8+
+- Git
+
+1) Clone
+```bash
+git clone https://github.com/KaganKTK/YazLab2.git
+cd YazLab2
+```
+
+2) Database
+Update connection strings in `appsettings.json`:
+```json
+{
+  "ConnectionStrings": {
+    "MyConnection": "Server=localhost;User=root;Password=YOUR_PASSWORD;",
+    "MyDatabaseConnection": "Server=localhost;Database=SosyalMedya;User=root;Password=YOUR_PASSWORD;"
+  }
+}
+```
+
+3) API keys
+Add keys to `appsettings.json` or env vars:
+```json
+{
+  "TMDB": { "ApiKey": "TMDB_API_KEY" },
+  "GoogleBooks": { "ApiKey": "GOOGLE_BOOKS_API_KEY" },
+  "MyAnimeList": { "ClientId": "MAL_CLIENT_ID" }
+}
+```
+
+4) Backend
+```bash
+cd YazLab2
+dotnet restore
+dotnet build
+dotnet run
+```
+
+5) Frontend
+```bash
+cd YazLab2/FrontEnd
+npm install
+npm run dev
+```
+
+6) Swagger
+Open `https://localhost:5001/swagger` while backend is running.
+
+---
+
+### 🗄️ Database Schema (Summary)
+See Turkish section for schema outline. Use migrations or provided SQL files where available.
+
+---
+
+### 🔐 Security
+- reCAPTCHA v3
+- Secure password hashing (PBKDF2/BCrypt/Argon2)
+- Email verification and secure reset tokens
+- CORS and input validation
+- Use HTTPS in production
+
+---
+
+### 🤝 Contributing
+Fork, create a branch, commit, push and open a Pull Request. Include tests and migration notes.
+
+---
+
+### 📝 License
+Educational project — add a license file (e.g., MIT) if you want to publish.
+
+---
+
+### 👥 Authors
+- Kağan Burhan - `KaganKTK`
+- Toprak - `OxoN1`
+
+### 📧 Contact
+Open an issue or send a PR for questions and contributions.
+
+---
+
+If you want, I can also:
+- add example SQL create table scripts
+- generate a minimal `appsettings.json.example` with placeholders
+- create a CONTRIBUTING.md or a LICENSE file
+

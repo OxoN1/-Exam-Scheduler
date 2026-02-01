@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\Yuars\\SinavSistemi\\SinavSistem\\SinavSistem\\SinavSistem.csproj": {}
+    "C:\\Users\\Toprak\\Documents\\GitHub\\Yeni klasör\\SinavSistemi\\SinavSistem\\SinavSistem\\SinavSistem.csproj": {}
   },
   "projects": {
-    "C:\\Users\\Yuars\\SinavSistemi\\SinavSistem\\SinavSistem\\SinavSistem.csproj": {
+    "C:\\Users\\Toprak\\Documents\\GitHub\\Yeni klasör\\SinavSistemi\\SinavSistem\\SinavSistem\\SinavSistem.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\Yuars\\SinavSistemi\\SinavSistem\\SinavSistem\\SinavSistem.csproj",
+        "projectUniqueName": "C:\\Users\\Toprak\\Documents\\GitHub\\Yeni klasör\\SinavSistemi\\SinavSistem\\SinavSistem\\SinavSistem.csproj",
         "projectName": "SinavSistem",
-        "projectPath": "C:\\Users\\Yuars\\SinavSistemi\\SinavSistem\\SinavSistem\\SinavSistem.csproj",
-        "packagesPath": "C:\\Users\\Yuars\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\Yuars\\SinavSistemi\\SinavSistem\\SinavSistem\\obj\\",
+        "projectPath": "C:\\Users\\Toprak\\Documents\\GitHub\\Yeni klasör\\SinavSistemi\\SinavSistem\\SinavSistem\\SinavSistem.csproj",
+        "packagesPath": "C:\\Users\\Toprak\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\Toprak\\Documents\\GitHub\\Yeni klasör\\SinavSistemi\\SinavSistem\\SinavSistem\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Yuars\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\Toprak\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -82,7 +82,7 @@
               "privateAssets": "none"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.306/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.308/PortableRuntimeIdentifierGraph.json"
         }
       }
     }

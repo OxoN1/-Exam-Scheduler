@@ -12,8 +12,8 @@
       }
     ],
     "additionalProbingPaths": [
-      "C:\\Users\\Yuars\\.dotnet\\store\\|arch|\\|tfm|",
-      "C:\\Users\\Yuars\\.nuget\\packages",
+      "C:\\Users\\Toprak\\.dotnet\\store\\|arch|\\|tfm|",
+      "C:\\Users\\Toprak\\.nuget\\packages",
       "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
     ],
     "configProperties": {
